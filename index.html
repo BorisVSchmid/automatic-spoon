@@ -82,7 +82,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <dl>
         <dt>Room</dt><dd>207 × 231–233, ceiling 231 (RAL 9010, approx.)</dd>
         <dt>Door</dt><dd>75 clear, opens to landing; white frame to the ceiling with a fanlight</dd>
-        <dt>Window</dt><dd>frame painted white; frosted film on the lower three quarters (to 176)</dd>
+        <dt>Window</dt><dd>left light up to the ceiling, right light to 212; frame painted white; frosted film up to 176</dd>
         <dt>Shower</dt><dd>95 wide × 100 deep, open to the south</dd>
         <dt>Glass</dt><dd>100 wide × 200 high, reeded; frame, end post and bar in stainless steel</dd>
         <dt>Drain</dt><dd>channel, 5 from party wall</dd>
@@ -128,7 +128,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>Where the tiling starts is my guess; the tiler sets that out.</li>
         <li>Floor slope, the 2 cm skew of the door wall and the WC drain are left out.</li>
         <li>Light is approximate: the ceiling and the wall above the tiles are balanced to three photos of the room, not measured.</li>
-        <li>The acacia is drawn as a stave panel (glued strips). The vent position is read from a photo; the film's top edge at 176 is three quarters of the glass.</li>
+        <li>The acacia is drawn as a stave panel (glued strips). The vent position and the 4 cm frame head of the left window light are read from photos.</li>
       </ul>
     </section>
     <section class="card">
@@ -421,7 +421,7 @@ plane(19.5,TH,tileM(19.5,TH),[189,TH/2,9.75],-Math.PI/2);plane(18,TH,tileM(18,TH
 // party wall
 plane(SHD-19.5,TH,tileM(SHD-19.5,TH),[RW,TH/2,(19.5+SHD)/2],-Math.PI/2);wpiece(travE,RD,SHD,RD,0,TH,[RW,TH/2,(SHD+RD)/2],-Math.PI/2);plane(RD-19.5,RH-TH,paint,[RW,(RH+TH)/2,(19.5+RD)/2],-Math.PI/2);
 // window wall
-wpiece(travNS,RW,0,RW,0,WIN0,[RW/2,WIN0/2,RD-0.05],Math.PI);plane(RW,RH-WIN1,paint,[RW/2,(RH+WIN1)/2,RD],Math.PI);
+wpiece(travNS,RW,0,RW,0,WIN0,[RW/2,WIN0/2,RD-0.05],Math.PI);plane(RW/2-3,RH-WIN1,paint,[(RW/2-3)/2,(RH+WIN1)/2,RD],Math.PI);   // plaster only above the right-hand light; the left one runs up to the ceiling
 // outside: sky dome, ground (house is assumed one storey up, ground 280 below this floor) and a mixed forest
 const GROUND=-280;
 const skyT=canvasTex(4,100,4,(g,w,h)=>{const gd=g.createLinearGradient(0,0,0,h);gd.addColorStop(0,'#7fa9d1');gd.addColorStop(0.42,'#c9dcea');gd.addColorStop(0.5,'#e4ebe6');gd.addColorStop(1,'#a9b6a2');g.fillStyle=gd;g.fillRect(0,0,w,h);});
@@ -451,7 +451,11 @@ grass.material.map.wrapS=grass.material.map.wrapT=THREE.RepeatWrapping;grass.mat
    o.boundingSphere=new THREE.Sphere(new THREE.Vector3(RW/2,GROUND+1000,RD+2100),3400);o.frustumCulled=true;scene.add(o);});}
 scene.fog=new THREE.Fog('#d3ddd9',1000,3600);
 // window frame, painted white (2026-12-09), with the wood grain showing through the paint
-woodBox(0,RW,WIN0,WIN0+6,RD,RD+8,wpaint);woodBox(0,RW,WIN1-6,WIN1,RD,RD+8,wpaint);woodBox(0,6,WIN0+6,WIN1-6,RD,RD+8,wpaint);woodBox(RW-6,RW,WIN0+6,WIN1-6,RD,RD+8,wpaint);woodBox(RW/2-3,RW/2+3,WIN0+6,WIN1-6,RD,RD+8,wpaint);
+// Boris 2026-12-09: the left light as seen from inside (east, fixed) reaches the ceiling; the right light (the casement) stops at 212,
+// where a ventilation flap used to sit above it. WINL: underside of the slim head under the ceiling (4 cm, estimated from his photo).
+const WINL=RH-4,MX0=RW/2-3,MX1=RW/2+3;
+woodBox(0,RW,WIN0,WIN0+6,RD,RD+8,wpaint);woodBox(0,MX0,WIN1-6,WIN1,RD,RD+8,wpaint);woodBox(MX1,RW,WINL,RH,RD,RD+8,wpaint);
+woodBox(0,6,WIN0+6,WIN1-6,RD,RD+8,wpaint);woodBox(RW-6,RW,WIN0+6,WINL,RD,RD+8,wpaint);woodBox(MX0,MX1,WIN0+6,RH,RD,RD+8,wpaint);
 box(0,RW,WIN0-1.5,WIN0+0.5,RD-4,RD+1,M({color:'#d7d3cc'}));
 // glazing. The sheen band is what makes a pane read as glass rather than as a hole in the wall;
 // alpha lives in the texture, so one transparent plane per light is the whole cost.
@@ -463,10 +467,10 @@ box(0,RW,WIN0-1.5,WIN0+0.5,RD-4,RD+1,M({color:'#d7d3cc'}));
    g.fillStyle=gd;g.fillRect(0,0,w,h);});
  const glazM=new THREE.MeshStandardMaterial({color:'#eef5f6',map:glazT,transparent:true,roughness:0.03,metalness:0,side:THREE.DoubleSide,depthWrite:false});glazM.userData.thru=true;
  const pane=(x0,x1,y0,y1,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,y1-y0),glazM);m.position.set((x0+x1)/2,(y0+y1)/2,z);m.rotation.y=Math.PI;scene.add(m);return m;};
- pane(0.5,RW-0.5,WIN0+0.5,WIN1-0.5,RD+7.2);                     // the outer glazing line, closing the whole opening
+ pane(0.5,RW/2,WIN0+0.5,WIN1-0.5,RD+7.2);pane(RW/2,RW-0.5,WIN0+0.5,RH-0.5,RD+7.2);   // the outer glazing line: right light to 212, left light to the ceiling
  pane(6,81,FAN0,FAN1,-5);                                        // the fanlight above the bathroom door
- // frosted film planned on the lower three quarters of the window, so nobody can look in. Top edge at 176 = three quarters of
- // the 121 cm of glass in the fixed light, carried across both lights. Backlit by daylight, so unlit; seen from the inside only,
+ // frosted film planned on the lower part of the window, so nobody can look in. Top edge at 176 on both lights: first taken as three
+ // quarters of the glass, then kept there by Boris when the left light turned out taller. Backlit by daylight, so unlit; seen from the inside only,
  // like the walls, so the overview from outside still looks into the room.
  const FILM=176,filmT=canvasTex(8,92,2,(g,w,h)=>{const gd=g.createLinearGradient(0,0,0,h);gd.addColorStop(0,'#dfe5e2');gd.addColorStop(0.5,'#d2dad3');gd.addColorStop(1,'#bfc9be');g.fillStyle=gd;g.fillRect(0,0,w,h);});
  const filmM=new THREE.MeshBasicMaterial({map:filmT,color:new THREE.Color(0.8,0.8,0.8),transparent:true,opacity:0.9,depthWrite:false});filmM.userData.thru=true;
