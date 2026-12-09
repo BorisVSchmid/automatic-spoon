@@ -199,7 +199,7 @@ function travTex(wcm,hcm,ppc,o){return dataTex(canvasTex(wcm,hcm,ppc,(g,w,h)=>{g
 // stick mosaic: columns from the left, rows from the bottom. o.flat lays the sticks down (WC box top).
 function mosaic(wcm,hcm,o){o=o||{};return dataTex(canvasTex(wcm,hcm,7,(g,w,h)=>{g.fillStyle='rgb(128,0,128)';g.fillRect(0,0,w,h);
   const px=o.flat?MOS.PY:MOS.PX,py=o.flat?MOS.PX:MOS.PY,j=MOS.J/2,ox=o.ox||0;
-  for(let c=Math.floor(-ox/px);ox+c*px<w;c++)for(let r=0;r*py<h;r++){const x0=ox+c*px+j,y0=h-(r+1)*py+j,bw=px-2*j,bh=py-2*j;
+  for(let c=Math.floor(-ox/px);ox+c*px<w;c++)for(let r=0;r*py<h;r++){const x0=ox+c*px+j,y0=(o.fromTop?r*py:h-(r+1)*py)+j,bw=px-2*j,bh=py-2*j;
     const R=Math.round(128+(rnd()-0.5)*58),B=Math.round(128+(rnd()-0.5)*80);
     const ins=(d,rr,bb)=>{g.fillStyle=`rgb(${Math.max(0,rr)},255,${bb})`;g.fillRect(x0+d,y0+d,bw-2*d,bh-2*d);};
     ins(0,R-112,70);ins(0.13,R-52,B-20);ins(0.30,R-16,B);                                 // the glaze runs thin and dark at the rim
@@ -584,7 +584,9 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
  sock.position.set(0.5,103,RD-12);scene.add(sock);}
 // WC box in stick mosaic, switchable separately from the shower (faces: +x,-x,+y,-y,+z,-z)
 // box runs from 28 north of the WC centre up to the window wall (flush with it)
-{const WB0=WCZ-28,WB1=RD-0.1,WBW=WB1-WB0,front=tileM(WBW,78,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true}),plain=paint;
+// 2026-12-09: the sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge
+// (they used to start from the window end, leaving the two grids about 3.5 cm out of step); the cut sticks sit at the window wall
+{const WB0=WCZ-28,WB1=RD-0.1,WBW=WB1-WB0,front=tileM(WBW,78,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),plain=paint;
  const m=new THREE.Mesh(new THREE.BoxGeometry(20,78,WBW),[plain,front,top,plain,plain,tileM(20,78,{wc:true})]);m.position.set(197,39,(WB0+WB1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
 box(193,201,78,78.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
 // fold-up grab bar (stainless, U-shape) on the party wall beside the WC, shown folded down; axis 35 from WC centre, top 79
