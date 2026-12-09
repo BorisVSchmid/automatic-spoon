@@ -303,6 +303,7 @@ plane(189-GX,TH,tileM(189-GX,TH),[(GX+189)/2,TH/2,0.05]);
 // a fanlight of 20 above it (the pane is added with the other glazing) and a top rail under the ceiling
 const FAN0=207.5,FAN1=RH-3.5;
 woodBox(0,6,0,RH,-10,0.5,wpaint);woodBox(81,87,0,RH,-10,0.5,wpaint);woodBox(6,81,201.5,FAN0,-10,0.5,wpaint);woodBox(6,81,FAN1,RH,-10,0.5,wpaint);
+box(6,81,-1,0.25,-10.6,0.3,M({color:'#d8d2c6',roughness:0.6}),false);   // threshold under the door: a plain placeholder, nothing has been chosen for it
 // ---- landing (overloop 1.01) taken from the architect's floorplan, 2026-11-04
 // L-shaped: a strip beside the stair in the bathroom's own column, and a corridor running west past the douche.
 // Walls at z=-7 (to 1.02/1.03), z=-217 (to 1.05/1.06); the stair is 90 wide against the party wall. Ceiling 2800 +P.
