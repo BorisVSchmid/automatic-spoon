@@ -73,7 +73,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <button type="button" id="btnVR" disabled>Enter VR</button>
       </div>
     </div>
-    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone, tap = the other tap</div>
+    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone, tap = the next tap</div>
   </div>
   <p class="sub" id="vrNote">Checking for a VR headset…</p>
 
@@ -105,8 +105,8 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Shelf above WC</dt><dd>robinia like the counter, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>steamed robinia panel from Ecohout, 3.8 thick, staves about 4 wide; two planks of 133 × 50 with a slanted end, tops at 78 and 30, both to the window wall</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
-        <dt>Tap</dt><dd><button type="button" class="mos" id="opt-tap"><span class="nm">Grohe Essence, chrome</span></button></dd>
-        <dt>Tap size</dt><dd><span id="tapsize">L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim</span>; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
+        <dt>Tap</dt><dd><button type="button" class="mos" id="opt-tap"><span class="nm">BWS Colorato, wall</span></button></dd>
+        <dt>Tap size</dt><dd><span id="tapsize">out of the wall</span></dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
         <dt>Radiator</dt><dd>towel rail 60 wide, 60–200 high</dd>
         <dt>Light</dt><dd>one LED disc in the middle of the ceiling, 40 across (size assumed), 2700 K</dd>
@@ -147,7 +147,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the other tap. A tag at the pointer says what the trigger will do.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
     </section>
@@ -669,11 +669,12 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
 // Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
 const DYN=[];
 function dyn(geos,mat,pick,zone){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
-// basin tap: two to choose from, standing where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
-// 0: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
+// basin tap: three to choose from. 0 comes out of the wall (WALLTAP, below). 1 and 2 stand on the counter where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
+// 1: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
 // of the body is measured in the drawing; the height of the lever's axis (6.7) is read from the photo. The body is set with the lever along the wall towards the
 // door and the spout swivelled 34 degrees to the waste: with the lever square to the spout, its handle would hit the basin when pushed forward.
-// 1: the plain tall mixer that was here before, in brushed steel, not a product; outlet 14.3 out and 17.5 up.
+// 2: the plain tall mixer that was here before, in brushed steel, not a product; outlet 14.3 out and 17.5 up.
+const WALLTAP={y:78+BRIM+15.7,z:BZ};   // axis of the wall tap: height above the floor and place of the spout
 let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vertexColors:true});
 {const TX=7,TZ=BZ-14,TA=Math.atan2(BZ-TZ,BX-TX),V=(x,y)=>new THREE.Vector3(x,y,0),place=(g,turn)=>g.rotateY(turn?-TA:0).translate(TX,78,TZ);
  const G=[],add=(g,col,turn)=>G.push([place(g,turn),col]),CH='#ffffff',DK='#3c4043',arc=(cx,cy,r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=a0+(a1-a0)*i/n;return V(cx+r*Math.cos(a),cy+r*Math.sin(a));});
@@ -686,15 +687,29 @@ let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vert
  cyl(1.84,0.5,4.5,CH);cyl(1.78,4.5,4.58,DK);cyl(1.99,4.58,7.4,CH);
  add(new THREE.CylinderGeometry(0.33,0.33,5.6,10).translate(0,11.2,-6.65),CH);add(new THREE.CylinderGeometry(0.41,0.41,1.3,10).translate(0,13.5,-6.65),CH);
  [['#d2453a',-0.25],['#2b78bd',0.35]].forEach(([c,t])=>add(new THREE.BoxGeometry(0.5,0.02,0.09).translate(0,1.85,0).rotateZ(-t).translate(0,6.7,-4.25),c));
- const all=mergeGeos(G.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
- for(const [g,hex] of G){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
- all.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const tinted=L=>{const all=mergeGeos(L.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
+  for(const [g,hex] of L){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
+  all.setAttribute('color',new THREE.BufferAttribute(col,3));return all;};
+ // 0: BWS Colorato, chrome, wall-mounted. From its dimension drawing: 12 between spout and lever (lever to the right), spout 2.4, its collar 3.17 and the lever body 4.78
+ // across. The drawing is not to scale with its own 227, so the reach comes from the photo (camera fitted to the round plates, 2 px off on average): outlet 16.0 out of
+ // the tile, lever body 6.7 out, lever 8 below the axis. 227 is then the length including about 5.5 behind the tile face. Spout straight above the waste's line;
+ // axis at WALLTAP.y, which leaves 10 between the outlet and the basin rim (a rule of thumb of the shop: at least 10).
+ const WT=[],wall=(g,c,z)=>WT.push([g.translate(0,WALLTAP.y,z),c]),out=(r,x0,x1,z,c)=>wall(new THREE.CylinderGeometry(r,r,x1-x0,28).rotateZ(-H).translate((x0+x1)/2,0,0),c||CH,z);
+ const zs=WALLTAP.z,zl=WALLTAP.z-12,Q=H*8/9,R0=4.44,bx=11.3,ex=bx+R0*Math.sin(Q),ey=-R0*(1-Math.cos(Q)),lx=Math.cos(Q),ly=-Math.sin(Q),L0=1.86;
+ for(const z of [zs,zl]){out(2.95,0,0.65,z);}
+ out(1.585,0.65,2.68,zs);out(1.6,2.66,2.76,zs,DK);out(1.585,2.75,4.1,zs);
+ wall(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(4,0),V(7.5,0),...arc(bx,-R0,R0,H,H-Q,9),V(ex+lx*L0/2,ey+ly*L0/2),V(ex+lx*L0,ey+ly*L0)],false,'centripetal'),40,1.2,16),CH,zs);
+ for(const [r,o,c] of [[1.2,0,CH],[0.95,0.03,DK]])wall(new THREE.CircleGeometry(r,18).rotateY(H).rotateZ(-Q).translate(ex+lx*(L0+o),ey+ly*(L0+o),0),c,zs);
+ out(2.36,0.65,2.9,zl);out(2.435,2.9,3,zl,DK);out(2.42,2.98,6.7,zl);
+ wall(new THREE.CylinderGeometry(0.5,0.5,5.9,12).translate(6.1,-5.15,0),CH,zl);
+ const wb=(w,h,x,y,z)=>[new THREE.BoxGeometry(w,h,5.6).translate(x,WALLTAP.y+y,z)];
+ const all=tinted(G);
  const cy=(r,h,y)=>[place(new THREE.CylinderGeometry(r,r,h,20).translate(0,y+h/2-78,0))];
  const old=mergeGeos([cy(2.4,0.8,78),cy(2.1,26.4,78.8),cy(2.05,0.3,105.2),cy(2.3,5,105.5),
   [place(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0,23),V(6.3,23.3),V(11.8,21.8),V(14.3,17.5)]),16,1.1,10),true)],
   [place(new THREE.CylinderGeometry(0.45,0.5,7.5,10).rotateZ(0.12).rotateX(H-0.35).translate(0.6,30.4,5.2),true)]]);
  const b=(w,h,d,x,y,z,turn)=>[place(new THREE.BoxGeometry(w,h,d).translate(x,y,z),turn)];
- tapMesh=dyn([all,old],chrome,[mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true)])],'tap');}
+ tapMesh=dyn([tinted(WT),all,old],chrome,[mergeGeos([wb(17.6,9.6,8.8,-1.7,zs),wb(7.4,11.6,3.7,-2.7,zl)]),mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true)])],'tap');}
 const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
 {const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
  // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
@@ -1077,13 +1092,17 @@ function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
 const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0};
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
 const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
+const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
+  TAPTXT=['out of the wall: spout at 168 and lever at 156 from the door wall, middle at '+WALLTAP.y.toFixed(1)+' high (position assumed); outlet about 16 out, read from the photo, and 10 above the rim. The part inside the wall takes about 5.5 behind the tile face',
+    'L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim'+TAPSPOT,'32.5 high, outlet 14.3 out and 5.5 above the rim (not a product)'+TAPSPOT];
 const OPTS={
   toptile:{label:'Shower tiles',names:TOPT.map(topN),apply:i=>{U.topTile.value=topV(TOPT[i]);}},
   toptrav:{label:'Wall tiles',names:TOPW.map(topN),apply:i=>{U.topTrav.value=topV(TOPW[i]);}},
   box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
   wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)},
   bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}},
-  tap:{label:'Basin tap',names:['Grohe Essence, chrome','plain mixer, brushed'],apply:i=>{swapDyn(tapMesh,i);tapMesh.material=i?steel:chrome;document.getElementById('tapsize').textContent=i?'32.5 high, outlet 14.3 out and 5.5 above the rim (not a product)':'L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim';}}};
+  tap:{label:'Basin tap',names:['BWS Colorato in the wall, chrome','Grohe Essence, chrome','plain mixer, brushed'],short:['BWS Colorato, wall','Grohe Essence, chrome','plain mixer, brushed'],
+    apply:i=>{swapDyn(tapMesh,i);tapMesh.material=i===2?steel:chrome;document.getElementById('tapsize').textContent=TAPTXT[i];}}};
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
   const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
   renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
