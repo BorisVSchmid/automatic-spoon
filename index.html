@@ -73,7 +73,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <button type="button" id="btnVR" disabled>Enter VR</button>
       </div>
     </div>
-    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover</div>
+    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone</div>
   </div>
   <p class="sub" id="vrNote">Checking for a VR headset…</p>
 
@@ -100,7 +100,8 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>WC box height</dt><dd><button type="button" class="mos" id="opt-box"><span class="nm">115 high</span></button></dd>
         <dt>WC box</dt><dd>58.5 wide, 20 deep, mosaic, <span id="boxframe">for the ViConnect frame 92246100 (112 high)</span>; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
         <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
-        <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
+        <dt>Support bar</dt><dd><button type="button" class="mos" id="opt-bar"><span class="nm">horizontal</span></button></dd>
+        <dt>Bar when down</dt><dd>35 from WC centre, top 79, 82 out from the wall; folded up about 23 out and 156 high (hinge position assumed)</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>two tops of 160 × 50 × 3.8, each cut to 133 × 50 with a slanted end; tops at 78 and 30, both to the window wall. Drawn as the vidaXL acacia top; the species is still open</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
@@ -118,13 +119,13 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Walls</dt><dd>long side horizontal, straight stack</dd>
         <dt>Shower tiles</dt><dd><button type="button" class="mos" id="opt-toptile"><span class="nm">up to the ceiling</span></button></dd>
         <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">up to the ceiling</span></button></dd>
-        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200, the top row is cut to about 32), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
+        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200 the top row is cut to about 32, at 207 to about 39), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
         <dt>Shower, WC box</dt><dd>stick mosaic, sheets 29.1 × 29.7, sticks upright</dd>
         <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
         <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
         <dt>Mosaic top</dt><dd>15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
       </dl>
-      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Above 200 a click sets the tile height instead; stopped at 200, the wall above is white plaster.</p>
+      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Above 200 a click sets the tile height instead: the shower has two heights, the other walls three. Above the tiles the wall is white plaster.</p>
     </section>
     <section class="card">
       <h2>Simplified in this model</h2>
@@ -145,7 +146,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover. A tag at the pointer says what the trigger will do.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back). A tag at the pointer says what the trigger will do.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
     </section>
@@ -259,7 +260,7 @@ function mergeGeos(list){const keys=['position','normal','uv'];let total=0;
   let off=0;for(const c of parts){const n=c.attributes.position.count;
     keys.forEach(k=>{const a=c.attributes[k];if(a)arr[k].set(a.array,off*(k==='uv'?2:3));});off+=n;c.dispose();}
   keys.forEach(k=>out.setAttribute(k,new THREE.BufferAttribute(arr[k],k==='uv'?2:3)));return out;}
-const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav)
+const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav); the travertine also at 207
 // rows: the cut row at the floor is chosen so that a joint falls on the underside of the window frame; the next ones then end 0.8 above the
 // top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
 const ROW0=WIN0-2*(TRAV.W+TRAV.J);
@@ -677,7 +678,7 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
 // the niche. The two ends share one tile material.
 // Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
 const DYN=[];
-function dyn(geos,mat,pick){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos};scene.add(o);DYN.push(o);return o;}
+function dyn(geos,mat,pick,zone){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
 const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
 {const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
  // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
@@ -698,13 +699,20 @@ const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
  all.setAttribute('color',new THREE.BufferAttribute(col,3));
  const pm=M({vertexColors:true,roughness:0.45});pm.userData.cat='tilewc';
  const pl=dyn([all.clone().translate(187,PLY,WCZ),all.clone().rotateZ(-Math.PI/2).translate(197,BOXV[1].h,WCZ)],pm);pl.castShadow=false;boxParts.push(pl);}
-// fold-up grab bar (stainless, U-shape) on the party wall beside the WC, shown folded down; axis 35 from WC centre, top 79
-{const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,pts=[];
- for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(203-(203-XE)*i/20,YT,GZ));
- for(let i=1;i<16;i++){const a=Math.PI/2+Math.PI*i/16;pts.push(new THREE.Vector3(XE+R*Math.cos(a),YB+R+R*Math.sin(a),GZ));}
- for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(XE+(199-XE)*i/20,YB,GZ));
- const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),64,1.6,10),steel);t.castShadow=true;scene.add(t);
- box(205.4,RW,52,96,GZ-4.5,GZ+4.5,steel);box(198,205.4,61,83,GZ-2.6,GZ+2.6,steel);}
+// fold-up support bar (stainless, U-shape) on the party wall beside the WC; axis 35 from WC centre, top 79 when it is down.
+// 2026-12-22: three states, down, folded up and gone. No product is chosen: the hinge is assumed on the axis of the upper tube, 7 from the wall. The bar then
+// stands 77 above the hinge (top at 156) and 23 from the wall. When it is gone, the piece of wall where its plate was brings it back.
+let barMesh=null;
+{const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,PX=200,pts=[],bx=(x0,x1,y0,y1,h)=>[new THREE.BoxGeometry(x1-x0,y1-y0,2*h),[(x0+x1)/2,(y0+y1)/2,GZ]];
+ for(let i=0;i<=20;i++)pts.push([203-(203-XE)*i/20,YT]);
+ for(let i=1;i<16;i++){const a=Math.PI/2+Math.PI*i/16;pts.push([XE+R*Math.cos(a),YB+R+R*Math.sin(a)]);}
+ for(let i=0;i<=20;i++)pts.push([XE+(199-XE)*i/20,YB]);
+ const tube=f=>[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...f(p),GZ)),false,'centripetal'),64,1.6,10)];
+ const plate=[bx(205.4,RW,52,96,4.5),bx(198,205.4,61,83,2.6)],down=mergeGeos([tube(p=>p),...plate]);
+ const up=mergeGeos([tube(p=>[PX+p[1]-YT,YT+PX-p[0]]),bx(184.6,201.4,77,81.5,1.4),...plate]);   // turned a quarter about the hinge; the small box is the yoke between the tubes
+ barMesh=dyn([down,up,down],steel,
+  // to point at: the tubes a little thicker than they are, but with the gap between them open, so that the toilet box behind can still be clicked
+  [mergeGeos([bx(125,205,76.2,81.8,2.8),bx(125,205,62.2,67.8,2.8),bx(122.2,129,62.2,81.8,2.8),bx(198,RW,52,96,4.5)]),mergeGeos([bx(183.2,202.8,75,157,2.8),bx(198,RW,52,96,4.5)]),mergeGeos([bx(RW-0.6,RW+0.4,45,105,9)])],'bar');}
 // shelf above WC, top at 170, 56 wide and centred on the WC, 1.25 narrower on each side than the box below it
 woodBox(187,RW,167,170,WCZ-28,WCZ+28,acaM);
 // three toilet rolls on the shelf (two standing, one on top)
@@ -919,7 +927,7 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
    const mat=!vc?m0:m0.isMeshBasicMaterial?new THREE.MeshBasicMaterial({vertexColors:true,side:m0.side,toneMapped:m0.toneMapped}):new THREE.MeshStandardMaterial({vertexColors:true,side:m0.side,roughness:+k.split('|')[2],metalness:0});
    const fl=k.split('|'),sh=fl[fl.length-2],mesh=new THREE.Mesh(g,mat);mesh.castShadow=sh[0]==='1';mesh.receiveShadow=sh[1]==='1';mesh.renderOrder=+fl[fl.length-1];world.add(mesh);}
  drop.forEach(o=>{o.parent.remove(o);o.geometry.dispose();});
- DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.material);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
+ DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.userData.dyn.hit);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
  pickRoot.updateMatrixWorld(true);}
 try{const pm=new THREE.PMREMGenerator(renderer);world.position.set(-RW/2,-120,-RD/2);world.updateMatrixWorld(true);
   const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);steel.envMap=env;steel.envMapIntensity=1.0;steel.needsUpdate=true;
@@ -1042,14 +1050,15 @@ function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%
 function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
 ['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,MOS0);});
 // ---------- everything a click or trigger can switch, by the part of the room that is pointed at (see zoneOf) ----------
-const optSel={toptile:0,toptrav:0,box:0,wc:0};
+const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0};
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
-const TOPS=['up to the ceiling','stop at 200'],topV=i=>i?GH/TH:2;
+const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const OPTS={
-  toptile:{label:'Shower tiles',names:TOPS,apply:i=>{U.topTile.value=topV(i);}},
-  toptrav:{label:'Wall tiles',names:TOPS,apply:i=>{U.topTrav.value=topV(i);}},
+  toptile:{label:'Shower tiles',names:TOPT.map(topN),apply:i=>{U.topTile.value=topV(TOPT[i]);}},
+  toptrav:{label:'Wall tiles',names:TOPW.map(topN),apply:i=>{U.topTrav.value=topV(TOPW[i]);}},
   box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
-  wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)}};
+  wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)},
+  bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}}};
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
   const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
   renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
