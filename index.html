@@ -85,7 +85,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Window</dt><dd>left light up to the ceiling, right light to 212; frame painted white; frosted film up to 176</dd>
         <dt>Shower</dt><dd>95 wide × 100 deep, open to the south</dd>
         <dt>Glass</dt><dd>100 wide × 200 high, reeded; frame, end post and bar in stainless steel</dd>
-        <dt>Drain</dt><dd>channel, 5 from party wall</dd>
+        <dt>Drain</dt><dd>channel 70 long along the door wall (the wall to the stairs), 5 clear of it</dd>
         <dt>Thermostat</dt><dd>party wall, centre 45, h 105</dd>
         <dt>Shower set</dt><dd>round steel rail 90 (110–200) + hand shower, no rain head</dd>
         <dt>Extraction</dt><dd>ceiling valve in the shower corner, about 30 from the party wall and 32 from the door wall</dd>
@@ -94,8 +94,9 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
     <section class="card">
       <h2>WC and basin</h2>
       <dl>
-        <dt>WC</dt><dd>wall-hung, 37 × 56, top 41.5; centre 40 from window wall</dd>
-        <dt>WC box</dt><dd><span id="wbh">78</span> high, 56 wide, 20 deep, mosaic; stops 12 before the window wall, with an open niche for the toilet brush beside it</dd>
+        <dt>WC</dt><dd>Villeroy &amp; Boch Subway 2.0 in Stone White, 37 × 56, rim 41.5, closed seat 45.7; centre 40 from window wall</dd>
+        <dt>WC box</dt><dd>about <span id="wbh">115</span> high and 58.5 wide, 20 deep, mosaic, for the ViConnect frame 92246100; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
+        <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, on the front, centre 99 high</dd>
         <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>acacia, 50 deep, top 78, second plank at 30, both to the window wall</dd>
@@ -103,7 +104,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Tap</dt><dd>tall mixer where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
         <dt>Radiator</dt><dd>towel rail 60 wide, 60–200 high</dd>
-        <dt>Lights</dt><dd>4 ceiling spots, 2700 K</dd>
+        <dt>Light</dt><dd>one LED disc in the middle of the ceiling, 40 across (size assumed), 2700 K</dd>
       </dl>
     </section>
     <section class="card">
@@ -112,12 +113,12 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Floor and walls</dt><dd>Aleluia Pure Travertine Ivory, 44.3 × 88.8, matt</dd>
         <dt>Floor</dt><dd>long side door → window, half-bond</dd>
         <dt>Walls</dt><dd>long side horizontal, straight stack</dd>
-        <dt>Tile height</dt><dd>200, the top of the glass; 4 rows + a half tile</dd>
-        <dt>Above the tiles</dt><dd>white water-resistant plaster</dd>
+        <dt>Tile height</dt><dd>up to the ceiling (231) on all walls</dd>
+        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling, so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
         <dt>Shower, WC box</dt><dd>stick mosaic, sheets 29.1 × 29.7, sticks upright</dd>
         <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">deep blue</span></button></dd>
         <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">deep blue</span></button></dd>
-        <dt>Mosaic top</dt><dd>cut at 200; whole sticks end at 189 or 204</dd>
+        <dt>Mosaic top</dt><dd>15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
       </dl>
       <p class="note">Two mosaics are in the running. Click the shower wall or the WC box in the model, or the buttons here, to switch each one between deep blue and light blue-green.</p>
     </section>
@@ -128,9 +129,10 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>Joint colours are placeholders: tone-on-tone for the travertine, light grey for the mosaic.</li>
         <li>Where the tiling starts is my guess; the tiler sets that out.</li>
         <li>Floor slope, the 2 cm skew of the door wall and the WC drain are left out.</li>
-        <li>Light is approximate: the ceiling and the wall above the tiles are balanced to three photos of the room, not measured.</li>
+        <li>Light is approximate: the ceiling is balanced to three photos of the room, and the strength of the LED disc is a guess.</li>
         <li>The acacia is drawn as a stave panel (glued strips). The vent position and the 4 cm frame head of the left window light are read from photos.</li>
         <li>Basin and WC follow the maker's dimension drawings; their curves in between the given sizes are estimated.</li>
+        <li>The flush plate and its buttons have the maker's sizes; that the buttons sit in the upper half, the wide one on the left, is not confirmed by a photo. The Stone White colour is approximate.</li>
       </ul>
     </section>
     <section class="card">
@@ -169,8 +171,9 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
 const RW=207,RD=233,RH=231,GX=112,GLEN=100,GH=200,WCZ=193,BZ=168,WIN0=79,WIN1=212;
 const SHD=100;   // shower depth from the door wall towards the window (the ordered glass panel is 90, so the last 10 is open)
 const CD=50;     // counter depth at its widest (2026-12-09; it was 45)
-const WBH=78;    // height of the WC box: the frame plus about 3 (75 cm frame: 78; 82 cm frame: about 85). Everything on the box follows this number
-const WB0=WCZ-28,WB1=WCZ+28;   // the box is centred on the WC and as wide as the shelf above it; it ends 12 before the window wall
+const WBH=115;   // height of the WC box: V&B ViConnect 92246100 is 112 high, plus about 3 for board and tile. Everything on the box follows this number
+const WB0=WCZ-29.25,WB1=WCZ+29.25;   // the box is centred on the WC: frame 52.5 wide plus 3 each side; it ends 10.75 before the window wall
+const PLY=99;    // centre of the flush plate above the floor (V&B drawing 922461: 35.5 + 63.5)
 document.getElementById('wbh').textContent=WBH;
 // a standalone headset pays for every extra texture tap, and 8-fold anisotropic filtering was about a fifth of the shading work
 const HMD=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent),ANISO=HMD?2:8;
@@ -244,17 +247,20 @@ function mergeGeos(list){const keys=['position','normal','uv'];let total=0;
   let off=0;for(const c of parts){const n=c.attributes.position.count;
     keys.forEach(k=>{const a=c.attributes[k];if(a)arr[k].set(a.array,off*(k==='uv'?2:3));});off+=n;c.dispose();}
   keys.forEach(k=>out.setAttribute(k,new THREE.BufferAttribute(arr[k],k==='uv'?2:3)));return out;}
-const TH=GH;   // 2026-12-09: ALL wall tiles stop at the top of the glass screen (200); water-resistant white plaster above
+const TH=RH;   // 2026-12-22: ALL wall tiles run up to the ceiling (they stopped at 200, the top of the glass)
+// rows: the cut row at the floor is chosen so that a joint falls on the underside of the window frame; the next ones then end 0.8 above the
+// top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
+const ROW0=WIN0-2*(TRAV.W+TRAV.J);
 const mosMats=[];   // glazed: these get the room reflection map further down
 const tileM=(w,h,o)=>{const wc=!!(o&&o.wc),u=wc?U.tilewc:U.tile,m=recolourable(M({map:mosaic(w,h,o),roughness:0.2}),u.c,U.tileGrout,wc?'tilewc':'tile',u.k);mosMats.push(m);return m;};
 // travertine walls: ONE texture per wall length, every wall piece shows its own part of it, so the joints run on across door and window
-const travWall=W=>recolourable(M({map:travTex(W,TH,5,{long:'x',a0:(W-TRAV.L-TRAV.J)/2}),roughness:0.62}),U.floor,U.floorGrout,'floor');   // same tile as the floor, so the same colour
+const travWall=W=>recolourable(M({map:travTex(W,TH,5,{long:'x',a0:(W-TRAV.L-TRAV.J)/2,c0:ROW0}),roughness:0.62}),U.floor,U.floorGrout,'floor');   // same tile as the floor, so the same colour
 function wpiece(mat,W,u0,u1,v0,v1,pos,rotY){const m=plane(u1-u0,v1-v0,mat,pos,rotY),uv=m.geometry.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(u0+uv.getX(i)*(u1-u0))/W,(v0+uv.getY(i)*(v1-v0))/TH);uv.needsUpdate=true;return m;}
 const wallT=canvasTex(100,100,3.4,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
   for(let i=0;i<22000;i++){const x=rnd()*w,y=rnd()*h;g.fillStyle=rnd()<0.5?'rgba(0,0,0,0.016)':'rgba(255,255,255,0.022)';g.beginPath();g.arc(x,y,0.08+rnd()*0.18,0,Math.PI*2);g.fill();}});
 wallT.wrapS=wallT.wrapT=THREE.RepeatWrapping;wallT.repeat.set(2,2);
-const paint=M({color:DEF.wall,map:wallT,roughness:0.92});paint.userData.cat='wall';   // now the white plaster above the tiles
+const paint=M({color:DEF.wall,map:wallT,roughness:0.92});paint.userData.cat='wall';   // plain white (only on hidden faces since the tiles run up to the ceiling)
 const travNS=travWall(RW),travE=travWall(RD),travW=travWall(RD);   // door + window wall share one (both 207 long); party wall; inner wall
 const white=M({color:'#f7f7f5',roughness:0.25}),black=M({color:'#1d1d1f',roughness:0.45,metalness:0.4});
 const ceramic=M({color:'#fbfbfa',roughness:0.12});
@@ -312,7 +318,6 @@ const ceilT=canvasTex(4,RD,1,(g,w,h)=>{const gd=g.createLinearGradient(0,0,0,h);
 const ceil=plane(RW,RD,M({color:'#f2efe8',map:ceilT,emissive:'#f1ece1',emissiveIntensity:0.06}),[RW/2,RH,RD/2]);ceil.rotation.x=Math.PI/2;
 // north wall (door wall)
 wpiece(travNS,RW,0,6,0,TH,[3,TH/2,0]);wpiece(travNS,RW,81,GX,0,TH,[(81+GX)/2,TH/2,0]);
-plane(189-87,RH-TH,paint,[(87+189)/2,(RH+TH)/2,0]);   // plaster above the tiles
 plane(189-GX,TH,tileM(189-GX,TH),[(GX+189)/2,TH/2,0.05]);
 // door frame in white-painted wood, running up to the ceiling as in the photo: transom over the door (201.5-207.5),
 // a fanlight of 20 above it (the pane is added with the other glazing) and a top rail under the ceiling
@@ -433,13 +438,14 @@ box(6,81,-1,0.25,-10.6,0.3,M({color:'#d8d2c6',roughness:0.6}),false);   // thres
   flat(37,14,B('#f7f5f0'),[DE+0.6,152,-150],Math.PI/2);flat(34,11,new THREE.MeshBasicMaterial({map:art,color:hc('#ffffff')}),[DE+1,152,-150],Math.PI/2);}
 }
 // kolf
-plane(19.5,TH,tileM(19.5,TH),[189,TH/2,9.75],-Math.PI/2);plane(18,TH,tileM(18,TH),[198,TH/2,19.5]);plane(19.5,RH-TH,paint,[189,(RH+TH)/2,9.75],-Math.PI/2);plane(18,RH-TH,paint,[198,(RH+TH)/2,19.5]);
+plane(19.5,TH,tileM(19.5,TH),[189,TH/2,9.75],-Math.PI/2);plane(18,TH,tileM(18,TH),[198,TH/2,19.5]);
 // party wall
-plane(SHD-19.5,TH,tileM(SHD-19.5,TH),[RW,TH/2,(19.5+SHD)/2],-Math.PI/2);wpiece(travE,RD,SHD,RD,0,TH,[RW,TH/2,(SHD+RD)/2],-Math.PI/2);plane(RD-19.5,RH-TH,paint,[RW,(RH+TH)/2,(19.5+RD)/2],-Math.PI/2);
+plane(SHD-19.5,TH,tileM(SHD-19.5,TH),[RW,TH/2,(19.5+SHD)/2],-Math.PI/2);wpiece(travE,RD,SHD,RD,0,TH,[RW,TH/2,(SHD+RD)/2],-Math.PI/2);
 // window wall
-wpiece(travNS,RW,0,RW,0,WIN0,[RW/2,WIN0/2,RD-0.05],Math.PI);plane(RW/2-3,RH-WIN1,paint,[(RW/2-3)/2,(RH+WIN1)/2,RD],Math.PI);   // plaster only above the right-hand light; the left one runs up to the ceiling
+wpiece(travNS,RW,0,RW,0,WIN0,[RW/2,WIN0/2,RD-0.05],Math.PI);wpiece(travNS,RW,RW/2+3,RW,WIN1,RH,[(RW/2-3)/2,(RH+WIN1)/2,RD],Math.PI);   // tiles above the right-hand light; the left one runs up to the ceiling
 // outside: sky dome, ground (house is assumed one storey up, ground 280 below this floor) and a mixed forest
 const GROUND=-280;
+seed=1632240243;   // keeps the trees where they were, however many random numbers the tiles above have used
 const skyT=canvasTex(4,100,4,(g,w,h)=>{const gd=g.createLinearGradient(0,0,0,h);gd.addColorStop(0,'#7fa9d1');gd.addColorStop(0.42,'#c9dcea');gd.addColorStop(0.5,'#e4ebe6');gd.addColorStop(1,'#a9b6a2');g.fillStyle=gd;g.fillRect(0,0,w,h);});
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(7000,24,12),new THREE.MeshBasicMaterial({map:skyT,side:THREE.BackSide,fog:false,depthWrite:false}));
 skyDome.position.set(RW/2,0,RD/2);skyDome.renderOrder=-1;scene.add(skyDome);
@@ -505,7 +511,7 @@ box(0,RW,WIN0-1.5,WIN0+0.5,RD-4,RD+1,M({color:'#d7d3cc'}));
    hw.push([new THREE.SphereGeometry(1.1,10,8),[X1-3,133.6,ZA-2.2]]);
    scene.add(new THREE.Mesh(mergeGeos(hw),steel));}}}
 // inner (west) wall
-wpiece(travW,RD,0,RD,0,TH,[0,TH/2,RD/2],Math.PI/2);plane(RD,RH-TH,paint,[0,(RH+TH)/2,RD/2],Math.PI/2);
+wpiece(travW,RD,0,RD,0,TH,[0,TH/2,RD/2],Math.PI/2);
 // white grab bar in the shower, on the door (north) wall, 50 long at 100 high
 {const pts=[new THREE.Vector3(132,100,1.6),new THREE.Vector3(137,100,6.5),new THREE.Vector3(177,100,6.5),new THREE.Vector3(182,100,1.6)];
  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),28,1.8,10),white);t.castShadow=true;scene.add(t);
@@ -620,12 +626,22 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
  const sock=new THREE.Mesh(new THREE.BoxGeometry(1,15.5,8),[M({map:t,roughness:0.35}),paint,M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'})]);
  sock.position.set(0.5,103,RD-12);scene.add(sock);}
 // WC box in stick mosaic, switchable separately from the shower (faces: +x,-x,+y,-y,+z,-z)
-// 2026-12-22: the box no longer runs up to the window wall. It stops 12 short of it, and that strip is open back to the party wall.
+// 2026-12-22: the box no longer runs up to the window wall. It stops 10.75 short of it, and that strip is open back to the party wall.
 // The sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge; the cut sticks sit at
 // the niche. The two ends share one tile material, so the extra tiled side costs no extra draw call.
 {const WBW=WB1-WB0,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true}),plain=paint;
  const m=new THREE.Mesh(new THREE.BoxGeometry(20,WBH,WBW),[plain,front,top,plain,end,end]);m.position.set(197,WBH/2,(WB0+WB1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
-box(193,201,WBH,WBH+0.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
+// flush plate V&B ViConnect 92249069 (matt chrome) on the front. Sizes from V&B's drawing: 25.3 x 14.5 x 1, corners R2.4; the two buttons, 14.4 and
+// 7.2 wide and 3.6 high with corners R0.6, lie side by side 1.7 in from one long edge. That this is the UPPER edge, and that the wide button is on
+// the left, is my reading of the CAD data, not confirmed by a photo.
+{const rr=(w,h,r,d,y,z,x)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0,false);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2,false);
+   s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI,false);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5,false);
+   return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:5}).rotateY(-Math.PI/2).translate(x,y,z);};   // extruded towards the room
+ const add=(g,m)=>{const o=new THREE.Mesh(g,m);o.castShadow=false;o.receiveShadow=true;scene.add(o);},BY=PLY+7.25-1.7-1.8,L=WCZ-12.65,R=WCZ+12.65,   // seen from the room the window is on the right
+  mc=M({color:'#a6b0ba',roughness:0.45}),mb=M({color:'#b3bdc7',roughness:0.45});   // matt chrome as plain greys: a mirroring metal showed the beige room and came out brown
+ add(rr(25.3,14.5,2.4,1,PLY,WCZ,187),mc);
+ add(rr(21.98,3.9,0.75,0.03,BY,WCZ,186),M({color:'#3a3d40',roughness:0.6}));                                     // the slot around the buttons
+ add(rr(14.4,3.6,0.6,0.12,BY,L+1.77+7.2,186),mb);add(rr(7.2,3.6,0.6,0.12,BY,R-1.77-3.6,186),mb);}
 // fold-up grab bar (stainless, U-shape) on the party wall beside the WC, shown folded down; axis 35 from WC centre, top 79
 {const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,pts=[];
  for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(203-(203-XE)*i/20,YT,GZ));
@@ -633,8 +649,8 @@ box(193,201,WBH,WBH+0.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
  for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(XE+(199-XE)*i/20,YB,GZ));
  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),64,1.6,10),steel);t.castShadow=true;scene.add(t);
  box(205.4,RW,52,96,GZ-4.5,GZ+4.5,steel);box(198,205.4,61,83,GZ-2.6,GZ+2.6,steel);}
-// shelf above WC, top at 170, as wide as the box below it (kept off the window)
-woodBox(187,RW,167,170,WB0,WB1,acaM);
+// shelf above WC, top at 170, 56 wide and centred on the WC, 1.25 narrower on each side than the box below it
+woodBox(187,RW,167,170,WCZ-28,WCZ+28,acaM);
 // three toilet rolls on the shelf (two standing, one on top)
 {const rollM=M({color:'#fbfaf7',roughness:0.95}),coreM=M({color:'#a88a66',roughness:0.9});
  const roll=(x,y,z,lying)=>{const g=new THREE.Group();const r=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,10,20),rollM);const c=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,10.1,12),coreM);g.add(r,c);
@@ -663,10 +679,12 @@ function weaveTex(wcm,hcm,front){return canvasTex(wcm,hcm,10,(g,w,h)=>{
    const pl=(w,h,mat,x,y,z,ry,rx)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);m.castShadow=true;m.receiveShadow=true;g.add(m);};
    pl(BW,BH,frontM,BD/2,BH/2,0,Math.PI/2);pl(BW,BH,frontM,-BD/2,BH/2,0,-Math.PI/2);pl(BD,BH,sideM,0,BH/2,BW/2,0);pl(BD,BH,sideM,0,BH/2,-BW/2,Math.PI);pl(BD,BW,botM,0,0.3,0,0,-Math.PI/2);
    g.position.set(23,30,zc);g.rotation.y=(rnd()-0.5)*0.06;scene.add(g);}}
-// wall-hung WC after the maker's dimension drawing (2026-12-09): 37 wide, 56 out from the box, top at 41.5. Seen from the front the bowl
+// wall-hung WC after the maker's dimension drawing (V&B Subway 2.0, 5614R0): 37 wide, 56 out from the box, ceramic rim at 41.5 from front to back;
+// on it the seat 8M42S1: 37.4 wide, 43.8 long, 4.2 high (closed 45.7). Both Stone White, a matt off-white; the screen colour is my approximation.
+// Seen from the front the bowl
 // tapers from 37 at the top to 26 at 15 above the floor; seen from the side its front runs back by 12 over that height; the trap hangs to 6.
 // a: distance out from the box face, b: sideways from the WC centre. Each ring is a D: straight along the sides, half an ellipse in front.
-{const X0=187,NS=5,NA=14,H0=14.8,H1=39.2,A0=10.6;
+{const X0=187,NS=5,NA=14,H0=14.8,H1=41.5,A0=56-43.8,stone=M({color:'#eeebe4',roughness:0.45});
  const dring=(w,L,d,h,a0)=>{const r=[],k=a0||0;
    for(let i=0;i<=NS;i++){const a=k+(L-d-k)*i/NS;r.push([a,-(w-0.55*Math.max(0,1-a/(L-d))),h]);}
    for(let i=1;i<NA;i++){const f=Math.PI*i/NA;r.push([L-d+d*Math.sin(f),-w*Math.cos(f),h]);}
@@ -680,13 +698,12 @@ function weaveTex(wcm,hcm,front){return canvasTex(wcm,hcm,10,(g,w,h)=>{
  const add=(g,mat)=>{const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
  const body=[dring(11.6,42.6,11.6,H0)];
  for(const s of [0.035,0.14,0.3,0.5,0.7,0.88,1])body.push(dring(13+5.5*Math.pow(s,0.8),44+12*Math.pow(s,0.85),13+6.5*s,H0+(H1-H0)*s));
- add(loft(body,false,false,true),ceramic);
- box(X0-A0,X0,H1,41.5,WCZ-17.9,WCZ+17.9,ceramic);                                    // the raised ceramic strip against the box, behind the lid
- const lid=[dring(18.5,56,19.5,H1,A0+0.25),dring(18.5,56,19.5,41,A0+0.25),dring(17.9,55.4,18.9,41.5,A0+0.85)];
- add(loft(lid,true,true,false),white);                                               // seat and lid as one slab
- const tr=add(new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI/2,Math.PI/2),ceramic);tr.scale.set(11,8.8,5.4);tr.position.set(X0-23,H0+0.3,WCZ);}   // trap under the bowl
+ add(loft(body,false,true,true),stone);
+ const lid=[dring(18.3,55.6,19.3,H1,A0+0.2),dring(18.3,55.6,19.3,H1+0.25,A0+0.2),dring(18.7,56,19.5,H1+0.3,A0),dring(18.7,56,19.5,H1+3.6,A0),dring(18.1,55.4,18.9,H1+4.2,A0+0.6)];
+ add(loft(lid,true,true,false),stone);                                               // seat and lid as one slab
+ const tr=add(new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI/2,Math.PI/2),stone);tr.scale.set(11,8.8,5.4);tr.position.set(X0-23,H0+0.3,WCZ);}   // trap under the bowl
 // shower fittings in brushed steel: drain grate, bar thermostat (centre 45 from door wall, h 105), rail, hose, hand shower
-box(197,202,0,0.4,21,SHD-2,steel,false);   // drain channel, 5 cm clear of the party wall
+box(116.4,186.4,0,0.4,5,10,steel,false);   // drain channel along the door wall (2026-12-22), 5 clear of it, 70 long, centred between the glass casing and the flue
 {const C=(r,len,x,y,z,ax)=>{const g=new THREE.CylinderGeometry(r,r,len,16);if(ax==='z')g.rotateX(Math.PI/2);if(ax==='x')g.rotateZ(Math.PI/2);const m=new THREE.Mesh(g,steel);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;};
  const TY=105,TXW=200.5;
  C(2.7,20,TXW,TY,45,'z');C(2.85,5.5,TXW,TY,32.3,'z');C(2.85,5.5,TXW,TY,57.7,'z');           // body + two end knobs
@@ -709,11 +726,11 @@ box(197,202,0,0.4,21,SHD-2,steel,false);   // drain channel, 5 cm clear of the p
  const b=new THREE.Mesh(new THREE.CylinderGeometry(8,7.6,22,20),wm);b.position.set(PX,11,PZ);b.castShadow=true;b.receiveShadow=true;scene.add(b);
  const l=new THREE.Mesh(new THREE.CylinderGeometry(8.2,8.2,3,20),wm);l.position.set(PX,23.5,PZ);l.castShadow=true;scene.add(l);
  const ped=new THREE.Mesh(new THREE.BoxGeometry(5,1.6,3.4),black);ped.position.set(PX+5,1.2,PZ+5.5);scene.add(ped);}
-// brushed-steel toilet brush, in the open niche between the WC box and the window wall (holder 10 across in a strip of 12)
+// brushed-steel toilet brush, in the open niche between the WC box and the window wall (holder 9 across in a strip of 10.75)
 {const TX=195,TZ=(WB1+RD)/2;
- const cup=new THREE.Mesh(new THREE.CylinderGeometry(5,4.6,13,24),steel);cup.position.set(TX,6.5,TZ);cup.castShadow=true;cup.receiveShadow=true;scene.add(cup);
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.2,13,24),steel);cup.position.set(TX,6.5,TZ);cup.castShadow=true;cup.receiveShadow=true;scene.add(cup);
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,34,12),steel);rod.position.set(TX,27,TZ);rod.castShadow=true;scene.add(rod);
- const head=new THREE.Mesh(new THREE.SphereGeometry(4,14,10),M({color:'#2a2a2c',roughness:0.95}));head.scale.set(1,0.6,1);head.position.set(TX,11.5,TZ);scene.add(head);}
+ const head=new THREE.Mesh(new THREE.SphereGeometry(3.7,14,10),M({color:'#2a2a2c',roughness:0.95}));head.scale.set(1,0.6,1);head.position.set(TX,11.5,TZ);scene.add(head);}
 // light switch and floor-heating panel on the door wall, between the door frame (87) and the glass (112)
 {const plate=M({color:'#f4f3ef',roughness:0.4}),rock=M({color:'#f8f7f4',roughness:0.35}),scr=M({color:'#20242a',roughness:0.3,metalness:0.2});
  box(94.8,102.8,101,109,0.05,1.05,plate,false);box(95.6,102,101.8,108.2,1.05,1.5,rock,false);      // single rocker, centre 105
@@ -734,7 +751,8 @@ const reedMat=new THREE.MeshStandardMaterial({map:reedT,normalMap:reedN,normalSc
 const glass=new THREE.Group();
 const gp=new THREE.Mesh(new THREE.PlaneGeometry(GLEN,GH),reedMat);
 gp.position.set(GX,GH/2+0.5,GLEN/2);gp.rotation.y=Math.PI/2;gp.renderOrder=5;glass.add(gp);
-const prof2=new THREE.Mesh(new THREE.BoxGeometry(3.5,GH,3.5),steel);   // 2026-12-09: the casing of the glass is stainless (RVS), no black and no oakprof2.position.set(GX,GH/2,1.75);prof2.castShadow=true;glass.add(prof2);
+const prof2=new THREE.Mesh(new THREE.BoxGeometry(3.5,GH,3.5),steel);   // 2026-12-09: the casing of the glass is stainless (RVS), no black and no oak
+prof2.position.set(GX,GH/2,1.75);prof2.castShadow=true;glass.add(prof2);
 {const SY=GH-6,len=RW-GX;
  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,len,12).rotateZ(Math.PI/2),steel);st.position.set(GX+len/2,SY,GLEN-1.8);glass.add(st);
  const clamp=new THREE.Mesh(new THREE.BoxGeometry(3.2,4.4,4.4),steel);clamp.position.set(GX,SY,GLEN-1.8);glass.add(clamp);
@@ -754,14 +772,15 @@ const prof2=new THREE.Mesh(new THREE.BoxGeometry(3.5,GH,3.5),steel);   // 2026-1
   const rm=new THREE.Mesh(mergeGeos(rings),steel);glass.add(rm);}}
 scene.add(glass);
 // ceiling lamp + lights
-// four recessed ceiling spots, 2700 K (approx. sRGB #ffad66), plus muted daylight from the window
-const lamp=new THREE.Group(),spots3=[],lampM=new THREE.MeshBasicMaterial({color:'#fff1dc'}),ringM=M({color:'#f2f2f0'});
-for(const [sx,sz] of [[52,58],[156,58],[52,176],[156,176]]){
-  const d=new THREE.Mesh(new THREE.CylinderGeometry(4,4,0.6,20),lampM);d.position.set(sx,RH-0.3,sz);lamp.add(d);
-  const r=new THREE.Mesh(new THREE.TorusGeometry(4.6,0.5,6,20).rotateX(Math.PI/2),ringM);r.position.set(sx,RH-0.2,sz);lamp.add(r);
-  const sp=new THREE.SpotLight('#ffad66',0.95,0,0.68,0.65,0);sp.position.set(sx,RH-2,sz);sp.target.position.set(sx,0,sz);
-  sp.castShadow=true;sp.shadow.mapSize.set(512,512);sp.shadow.camera.near=2;sp.shadow.camera.far=300;sp.shadow.bias=-0.0008;
-  scene.add(sp);scene.add(sp.target);spots3.push(sp);}
+// 2026-12-22: one LED disc in the middle of the ceiling instead of four spots; 2700 K as before (approx. sRGB #ffad66). 40 across and 4 high are my
+// assumption. One wide spotlight stands in for the disc: it fades towards the sides like a flat panel does, and its shadows are left soft.
+const lamp=new THREE.Group(),spots3=[],lampM=new THREE.MeshBasicMaterial({color:'#fff4e2'}),ringM=M({color:'#f2f2f0'});
+{const LX=RW/2,LZ=RD/2,LR=20;
+ const d=new THREE.Mesh(new THREE.CylinderGeometry(LR-0.8,LR-1.2,0.6,40),lampM);d.position.set(LX,RH-4,LZ);lamp.add(d);
+ const r=new THREE.Mesh(new THREE.CylinderGeometry(LR,LR,3.8,40),ringM);r.position.set(LX,RH-1.9,LZ);lamp.add(r);
+ const sp=new THREE.SpotLight('#ffad66',1.9,0,1.35,1,0);sp.position.set(LX,RH-5,LZ);sp.target.position.set(LX,0,LZ+0.01);
+ sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.radius=5;sp.shadow.camera.near=2;sp.shadow.camera.far=300;sp.shadow.bias=-0.0012;
+ scene.add(sp);scene.add(sp.target);spots3.push(sp);}
 scene.add(lamp);
 // extraction valve in the ceiling of the shower corner. Position read from a photo, not measured: about 30 from the party wall
 // and 32 from the door wall, diagonally off the corner of the chimney breast; ring about 16 across.
@@ -771,7 +790,7 @@ scene.add(lamp);
  const hole=new THREE.Mesh(new THREE.CircleGeometry(5.75,28).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:'#2c2e2f'}));hole.position.set(VX,RH-0.72,VZ);scene.add(hole);}
 // Fill light. A room this small and this pale is lit mostly by light bouncing off its own surfaces, which is why in the photos the
 // ceiling and the wall above the tiles are about equally light. An even ambient term carries that; the hemisphere light adds only
-// a mild difference between up- and down-facing surfaces (it used to make the plaster band bluish grey under a cream ceiling).
+// a mild difference between up- and down-facing surfaces (it used to make white plaster bluish grey under a cream ceiling).
 scene.add(new THREE.AmbientLight('#f7f3ea',0.50));
 scene.add(new THREE.HemisphereLight('#eef0ee','#e9e5dc',1.0));
 const dl=new THREE.DirectionalLight('#f3f1e8',0.58);dl.position.set(120,330,RD+260);dl.target.position.set(100,40,120);scene.add(dl.target);
@@ -1015,7 +1034,7 @@ function setVRScale(on){
   camera.near=on?0.1:1;camera.far=on?150:15000;camera.updateProjectionMatrix();
   scene.fog.near=1000*(on?S:1);scene.fog.far=3600*(on?S:1);
   const k=on?S:1;Object.assign(dl.shadow.camera,{left:-200*k,right:200*k,top:200*k,bottom:-200*k,near:10*k,far:900*k});dl.shadow.camera.updateProjectionMatrix();
-  spots3.forEach(sp=>{sp.castShadow=!on;sp.shadow.camera.near=2*k;sp.shadow.camera.far=300*k;sp.shadow.camera.updateProjectionMatrix();});   // in VR the four spots light without casting shadows
+  spots3.forEach(sp=>{sp.castShadow=!on;sp.shadow.camera.near=2*k;sp.shadow.camera.far=300*k;sp.shadow.camera.updateProjectionMatrix();});   // in VR the disc lights without casting shadows
   renderer.shadowMap.needsUpdate=true;}
 // everything that differs between the page and the headset: scale, frozen shadow maps, and the 4-tap shadow filter
 function vrMode(on){setVRScale(on);
