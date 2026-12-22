@@ -73,7 +73,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <button type="button" id="btnVR" disabled>Enter VR</button>
       </div>
     </div>
-    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone</div>
+    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone, tap = the other tap</div>
   </div>
   <p class="sub" id="vrNote">Checking for a VR headset…</p>
 
@@ -101,11 +101,12 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>WC box</dt><dd>58.5 wide, 20 deep, mosaic, <span id="boxframe">for the ViConnect frame 92246100 (112 high)</span>; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
         <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
         <dt>Support bar</dt><dd><button type="button" class="mos" id="opt-bar"><span class="nm">horizontal</span></button></dd>
-        <dt>Bar when down</dt><dd>35 from WC centre, top 79, 82 out from the wall; folded up about 23 out and 156 high (hinge position assumed)</dd>
+        <dt>Bar</dt><dd>Villeroy &amp; Boch ViCare 92172668, white, 85 long, 36 from WC centre, top 79; folded up about 20 out and 158 high (hinge position assumed)</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>two tops of 160 × 50 × 3.8, each cut to 133 × 50 with a slanted end; tops at 78 and 30, both to the window wall. Drawn as the vidaXL acacia top; the species is still open</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
-        <dt>Tap</dt><dd>tall mixer where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
+        <dt>Tap</dt><dd><button type="button" class="mos" id="opt-tap"><span class="nm">Grohe Essence, chrome</span></button></dd>
+        <dt>Tap size</dt><dd><span id="tapsize">L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim</span>; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
         <dt>Radiator</dt><dd>towel rail 60 wide, 60–200 high</dd>
         <dt>Light</dt><dd>one LED disc in the middle of the ceiling, 40 across (size assumed), 2700 K</dd>
@@ -146,7 +147,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back). A tag at the pointer says what the trigger will do.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the other tap. A tag at the pointer says what the trigger will do.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
     </section>
@@ -606,20 +607,13 @@ function vesselBasin(){const NT=56,H=BRIM,c=[];for(let i=0;i<BAS.length;i+=2)c.p
   for(let r=0;r<NR-1;r++)for(let i=0;i<NT;i++){const a=r*NT+i,b=r*NT+(i+1)%NT,e=a+NT,d=b+NT;idx.push(a,e,b,b,e,d);}
   for(let i=0;i<NT;i++){const a=(NR-1)*NT+i,b=(NR-1)*NT+(i+1)%NT;idx.push(a,NR*NT,b);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
-{const bm=new THREE.Mesh(vesselBasin(),solid);bm.position.set(BX,78,BZ);bm.castShadow=true;bm.receiveShadow=true;scene.add(bm);
+{const bm=new THREE.Mesh(vesselBasin(),solid),bo=[];for(let i=0;i<BAS.length;i+=6)bo.push(new THREE.Vector2(BAS[i+1],BAS[i]));
+ bm.userData.fast=new THREE.ExtrudeGeometry(new THREE.Shape(bo),{depth:BRIM,bevelEnabled:false}).rotateX(-Math.PI/2).translate(BX,78,BZ);bm.position.set(BX,78,BZ);bm.castShadow=true;bm.receiveShadow=true;scene.add(bm);
  const dr=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.1,0.5,20),ceramic);dr.position.set(BX,78+BRIM-10.5+0.1,BZ);scene.add(dr);}   // ceramic waste cover, as in the maker's photo
 // trap
 // bottle trap under the basin, waste pipe straight into the inner wall (keeps the lower shelf free for the baskets)
 {const cy=(r,h,x,y,z,rx,rz)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),steel);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;m.castShadow=true;scene.add(m);};
  cy(1.6,12,BX,68,BZ);cy(3,9,BX,61.5,BZ);cy(1.6,BX,BX/2,62,BZ,0,Math.PI/2);cy(3.4,0.8,0.4,62,BZ,0,Math.PI/2);}
-// tall single-lever basin mixer in brushed steel, on the counter. 2026-12-09: it stands where the basin narrows, 7 from the wall and 14
-// towards the door from the waste, turned to pour at the waste. That spot is my placement: about 4.5 clear of the rim and of the wall.
-// It is 3 lower than before, like the rim, so the outlet is still 5.5 above the rim.
-{const TX=7,TZ=BZ-14,tg=new THREE.Group();tg.position.set(TX,0,TZ);tg.rotation.y=-Math.atan2(BZ-TZ,BX-TX);
- const cyl=(r,h,y)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),steel);m.position.y=y+h/2;m.castShadow=true;tg.add(m);};
- cyl(2.4,0.8,78);cyl(2.1,26.4,78.8);cyl(2.05,0.3,105.2);cyl(2.3,5,105.5);
- const sp=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,101,0),new THREE.Vector3(6.3,101.3,0),new THREE.Vector3(11.8,99.8,0),new THREE.Vector3(14.3,95.5,0)]),16,1.1,10),steel);sp.castShadow=true;tg.add(sp);
- const lv=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.5,7.5,10),steel);lv.position.set(0.6,108.4,5.2);lv.rotation.x=Math.PI/2-0.35;lv.rotation.z=0.12;tg.add(lv);scene.add(tg);}
 // mirror: a real planar reflection (port of three.js r160 examples Reflector, MIT licence)
 // The reflection is rendered into a texture BEFORE the main frame (one texture per eye in VR), never in the middle of
 // an eye's draw pass: switching render targets mid-pass inside a WebXR frame caused heavy flicker on the Quest.
@@ -679,6 +673,32 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
 // Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
 const DYN=[];
 function dyn(geos,mat,pick,zone){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
+// basin tap: two to choose from, standing where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
+// 0: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
+// of the body is measured in the drawing; the height of the lever's axis (6.7) is read from the photo. The body is set with the lever along the wall towards the
+// door and the spout swivelled 34 degrees to the waste: with the lever square to the spout, its handle would hit the basin when pushed forward.
+// 1: the plain tall mixer that was here before, in brushed steel, not a product; outlet 14.3 out and 17.5 up.
+let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vertexColors:true});
+{const TX=7,TZ=BZ-14,TA=Math.atan2(BZ-TZ,BX-TX),V=(x,y)=>new THREE.Vector3(x,y,0),place=(g,turn)=>g.rotateY(turn?-TA:0).translate(TX,78,TZ);
+ const G=[],add=(g,col,turn)=>G.push([place(g,turn),col]),CH='#ffffff',DK='#3c4043',arc=(cx,cy,r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=a0+(a1-a0)*i/n;return V(cx+r*Math.cos(a),cy+r*Math.sin(a));});
+ add(new THREE.LatheGeometry([[0,0],[2.4,0],[2.4,0.55],[2.16,0.57],[2.16,7.6],[2.1,8.1],[1.9,9],[1.71,10],[1.52,10.9],[1.33,11.9],[1.2,13.1],[1.17,13.95]].map(p=>new THREE.Vector2(...p)),24),CH);
+ add(new THREE.CylinderGeometry(1.13,1.13,0.08,20).translate(0,13.98,0),DK);                                   // the joint above which the spout turns
+ const H=Math.PI/2,path=[V(0,14),V(0,17),...arc(2.9,20.33,2.9,2*H,H,7),V(6.5,23.23),...arc(9.7,20.05,3.18,H,H/3,6),V(12.7,21.2)];
+ add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path,false,'centripetal'),44,1.17,14),CH,true);
+ for(const [r,o,c] of [[1.17,0,CH],[0.92,0.03,DK]])add(new THREE.CircleGeometry(r,18).rotateY(H).rotateZ(-H*2/3).translate(12.7+0.5*o,21.2-0.87*o,0),c,true);       // the outlet, 30 degrees off the vertical
+ const cyl=(r,z0,z1,c)=>add(new THREE.CylinderGeometry(r,r,z1-z0,24).rotateX(H).translate(0,6.7,-(z0+z1)/2),c);
+ cyl(1.84,0.5,4.5,CH);cyl(1.78,4.5,4.58,DK);cyl(1.99,4.58,7.4,CH);
+ add(new THREE.CylinderGeometry(0.33,0.33,5.6,10).translate(0,11.2,-6.65),CH);add(new THREE.CylinderGeometry(0.41,0.41,1.3,10).translate(0,13.5,-6.65),CH);
+ [['#d2453a',-0.25],['#2b78bd',0.35]].forEach(([c,t])=>add(new THREE.BoxGeometry(0.5,0.02,0.09).translate(0,1.85,0).rotateZ(-t).translate(0,6.7,-4.25),c));
+ const all=mergeGeos(G.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
+ for(const [g,hex] of G){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
+ all.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const cy=(r,h,y)=>[place(new THREE.CylinderGeometry(r,r,h,20).translate(0,y+h/2-78,0))];
+ const old=mergeGeos([cy(2.4,0.8,78),cy(2.1,26.4,78.8),cy(2.05,0.3,105.2),cy(2.3,5,105.5),
+  [place(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0,23),V(6.3,23.3),V(11.8,21.8),V(14.3,17.5)]),16,1.1,10),true)],
+  [place(new THREE.CylinderGeometry(0.45,0.5,7.5,10).rotateZ(0.12).rotateX(H-0.35).translate(0.6,30.4,5.2),true)]]);
+ const b=(w,h,d,x,y,z,turn)=>[place(new THREE.BoxGeometry(w,h,d).translate(x,y,z),turn)];
+ tapMesh=dyn([all,old],chrome,[mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true)])],'tap');}
 const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
 {const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
  // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
@@ -699,20 +719,28 @@ const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
  all.setAttribute('color',new THREE.BufferAttribute(col,3));
  const pm=M({vertexColors:true,roughness:0.45});pm.userData.cat='tilewc';
  const pl=dyn([all.clone().translate(187,PLY,WCZ),all.clone().rotateZ(-Math.PI/2).translate(197,BOXV[1].h,WCZ)],pm);pl.castShadow=false;boxParts.push(pl);}
-// fold-up support bar (stainless, U-shape) on the party wall beside the WC; axis 35 from WC centre, top 79 when it is down.
-// 2026-12-22: three states, down, folded up and gone. No product is chosen: the hinge is assumed on the axis of the upper tube, 7 from the wall. The bar then
-// stands 77 above the hinge (top at 156) and 23 from the wall. When it is gone, the piece of wall where its plate was brings it back.
+// fold-up support bar beside the WC: V&B ViCare Function 92172668, white, chosen by Boris on 2026-12-22. Three states: down, folded up and gone (it does not lift off
+// without tools; gone is there to compare). From V&B's sheet: 85 long, wall plate 10 x 28 and 1.5 thick, tube 3.2; the 17.7 and 20.0 on that sheet are read as the
+// height over both tubes and the depth when folded up (I had the numbers, not the picture; the 14.5 between the tubes that follows agrees with the shop photo, which
+// gives about 14). Rounded plate, half-circle front, strut 9 from the wall and the places of the tubes on the plate are estimated from that photo. The hinge is assumed on
+// the axis of the upper tube; folded up the bar then reaches 158. Top at 79. Its middle is 36 from the WC centre (was 35), which leaves 1.75 between plate and box.
+// When it is gone, the piece of wall where its plate was brings it back.
 let barMesh=null;
-{const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,PX=200,pts=[],bx=(x0,x1,y0,y1,h)=>[new THREE.BoxGeometry(x1-x0,y1-y0,2*h),[(x0+x1)/2,(y0+y1)/2,GZ]];
- for(let i=0;i<=20;i++)pts.push([203-(203-XE)*i/20,YT]);
- for(let i=1;i<16;i++){const a=Math.PI/2+Math.PI*i/16;pts.push([XE+R*Math.cos(a),YB+R+R*Math.sin(a)]);}
- for(let i=0;i<=20;i++)pts.push([XE+(199-XE)*i/20,YB]);
- const tube=f=>[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...f(p),GZ)),false,'centripetal'),64,1.6,10)];
- const plate=[bx(205.4,RW,52,96,4.5),bx(198,205.4,61,83,2.6)],down=mergeGeos([tube(p=>p),...plate]);
- const up=mergeGeos([tube(p=>[PX+p[1]-YT,YT+PX-p[0]]),bx(184.6,201.4,77,81.5,1.4),...plate]);   // turned a quarter about the hinge; the small box is the yoke between the tubes
- barMesh=dyn([down,up,down],steel,
-  // to point at: the tubes a little thicker than they are, but with the gap between them open, so that the toilet box behind can still be clicked
-  [mergeGeos([bx(125,205,76.2,81.8,2.8),bx(125,205,62.2,67.8,2.8),bx(122.2,129,62.2,81.8,2.8),bx(198,RW,52,96,4.5)]),mergeGeos([bx(183.2,202.8,75,157,2.8),bx(198,RW,52,96,4.5)]),mergeGeos([bx(RW-0.6,RW+0.4,45,105,9)])],'bar');}
+{const GZ=WCZ-36,YT=79-1.6,YB=YT-14.5,R=(YT-YB)/2,XE=RW-85+1.6+R,PX=RW-20+1.6+14.5,P1=YT+7.75,P0=P1-28,pts=[],H=Math.PI/2,bx=(x0,x1,y0,y1,h)=>[new THREE.BoxGeometry(x1-x0,y1-y0,2*h),[(x0+x1)/2,(y0+y1)/2,GZ]];
+ for(let i=0;i<=20;i++)pts.push([205-(205-XE)*i/20,YT]);
+ for(let i=1;i<16;i++){const a=H+Math.PI*i/16;pts.push([XE+R*Math.cos(a),YB+R+R*Math.sin(a)]);}
+ for(let i=0;i<=20;i++)pts.push([XE+(204.6-XE)*i/20,YB]);
+ const V=p=>new THREE.Vector3(...p,GZ),tube=(q,f,n,r,m)=>[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q.map(p=>V(f(p))),false,'centripetal'),n,r,m)];
+ const bar=(f,turned)=>[tube(pts,f,64,1.6,10),tube([[198,YB+1],[198,YB+7],[198,YT-1]],f,2,0.7,8),
+   [new THREE.CylinderGeometry(1.6,1.6,0.1,14).rotateZ(turned?0:H),[...f([204.6,YB]),GZ]]];                       // the U, its strut, and the closed end of the lower tube
+ const sh=new THREE.Shape();sh.absarc(0,P1-5,5,0,Math.PI,false);sh.absarc(0,P0+5,5,Math.PI,2*Math.PI,false);
+ const plate=[[new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:false,curveSegments:10}).rotateY(-H).translate(RW,0,GZ)],
+   [new THREE.CylinderGeometry(2.2,2.2,5,18).rotateX(H),[PX,YT,GZ]],[new THREE.CylinderGeometry(2.1,2.1,1.6,18).rotateZ(H),[204.8,YB,GZ]]];   // plate, hinge, and the seat of the lower tube
+ const down=mergeGeos([...bar(p=>p),...plate]),up=mergeGeos([...bar(p=>[PX+p[1]-YT,YT+PX-p[0]],true),...plate]);   // folded up: turned a quarter about the hinge
+ // to point at: the tubes a little thicker than they are, but with the gap between them open, so that the toilet box behind can still be clicked
+ const bp=bx(202,RW,P0,P1,5);
+ barMesh=dyn([down,up,down],white,[mergeGeos([bx(125,205,YT-2.8,YT+2.8,2.8),bx(125,205,YB-2.8,YB+2.8,2.8),bx(121.8,129,YB-2.8,YT+2.8,2.8),bp]),
+  mergeGeos([bx(186.6,205,YT-3,YT+82,2.8),bp]),mergeGeos([bx(RW-0.6,RW+0.4,45,105,9)])],'bar');}
 // shelf above WC, top at 170, 56 wide and centred on the WC, 1.25 narrower on each side than the box below it
 woodBox(187,RW,167,170,WCZ-28,WCZ+28,acaM);
 // three toilet rolls on the shelf (two standing, one on top)
@@ -915,7 +943,7 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
      const pm=new THREE.Mesh(u.geo,u.mat);pickRoot.add(pm);pickExact.push(pm);
      const tris=u.geo.attributes.position.count/3;
      if(tris<=160)pickFast.push(pm);
-     else if(!u.tube){const b=u.geo.boundingBox,bx=new THREE.Mesh(new THREE.BoxGeometry(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z).translate((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,(b.min.z+b.max.z)/2),u.mat);pickRoot.add(bx);pickFast.push(bx);}}
+     else if(!u.tube){const b=u.geo.boundingBox,bx=new THREE.Mesh(u.src.userData.fast||new THREE.BoxGeometry(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z).translate((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,(b.min.z+b.max.z)/2),u.mat);pickRoot.add(bx);pickFast.push(bx);}}
    if(keep)continue;
    let n=0;list.forEach(u=>n+=u.geo.attributes.position.count);
    const P=new Float32Array(n*3),N=new Float32Array(n*3),UV=new Float32Array(n*2),C=vc?new Float32Array(n*3):null;let off=0;
@@ -930,7 +958,7 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
  DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.userData.dyn.hit);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
  pickRoot.updateMatrixWorld(true);}
 try{const pm=new THREE.PMREMGenerator(renderer);world.position.set(-RW/2,-120,-RD/2);world.updateMatrixWorld(true);
-  const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);steel.envMap=env;steel.envMapIntensity=1.0;steel.needsUpdate=true;
+  const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);[steel,chrome].forEach(m=>{m.envMap=env;m.envMapIntensity=1.0;m.needsUpdate=true;});
   mosMats.forEach(m=>{m.envMap=env;m.envMapIntensity=0.22;m.needsUpdate=true;});pm.dispose();}
 catch(e){world.position.set(0,0,0);steel.roughness=0.5;steel.metalness=0.6;}
 // nothing in the room moves: fix every matrix once instead of rebuilding some two hundred of them in each pass
@@ -1050,7 +1078,7 @@ function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%
 function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
 ['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,MOS0);});
 // ---------- everything a click or trigger can switch, by the part of the room that is pointed at (see zoneOf) ----------
-const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0};
+const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0};
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
 const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const OPTS={
@@ -1058,7 +1086,8 @@ const OPTS={
   toptrav:{label:'Wall tiles',names:TOPW.map(topN),apply:i=>{U.topTrav.value=topV(TOPW[i]);}},
   box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
   wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)},
-  bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}}};
+  bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}},
+  tap:{label:'Basin tap',names:['Grohe Essence, chrome','plain mixer, brushed'],apply:i=>{swapDyn(tapMesh,i);tapMesh.material=i?steel:chrome;document.getElementById('tapsize').textContent=i?'32.5 high, outlet 14.3 out and 5.5 above the rim (not a product)':'L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim';}}};
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
   const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
   renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
