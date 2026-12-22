@@ -102,7 +102,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
         <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
-        <dt>Counter</dt><dd>two vidaXL acacia tops of 160 × 50 × 3.8, each cut to 133 × 50 with a slanted end; tops at 78 and 30, both to the window wall</dd>
+        <dt>Counter</dt><dd>two tops of 160 × 50 × 3.8, each cut to 133 × 50 with a slanted end; tops at 78 and 30, both to the window wall. Drawn as the vidaXL acacia top; the species is still open</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
         <dt>Tap</dt><dd>tall mixer where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
@@ -134,7 +134,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>Where the tiling starts is my guess; the tiler sets that out.</li>
         <li>Floor slope, the 2 cm skew of the door wall and the WC drain are left out.</li>
         <li>Light is approximate: the ceiling is balanced to three photos of the room, and the strength of the LED disc is a guess.</li>
-        <li>The acacia is drawn as a stave panel (glued strips); its colour is not matched to the vidaXL tops. The vent position and the 4 cm frame head of the left window light are read from photos.</li>
+        <li>The acacia is drawn after the shop's photo of the vidaXL top (four boards of about 8, 12, 12 and 18 wide); every real top looks different. The vent position and the 4 cm frame head of the left window light are read from photos.</li>
         <li>Basin and WC follow the maker's dimension drawings; their curves in between the given sizes are estimated.</li>
         <li>The flush plate and its buttons have the maker's sizes; that the buttons sit in the upper half, the wide one on the left, is not confirmed by a photo. The Stone White colour is approximate.</li>
         <li>The bowl follows the maker's section at the front; its sides, the opening of the seat and the angle of the raised cover are estimated.</li>
@@ -298,18 +298,50 @@ const wpT=grainTex(60,24,8,(g,w,h)=>{g.fillStyle='#f5f4f0';g.fillRect(0,0,w,h);
   grainLines(g,w,h,34,()=>`rgba(96,90,78,${(0.05+rw()*0.12).toFixed(2)})`,0.05,0.2,0.45);
   grainLines(g,w,h,16,()=>`rgba(255,255,255,${(0.35+rw()*0.4).toFixed(2)})`,0.06,0.2,0.45);});
 const wpaint=M({map:wpT,roughness:0.32});wpaint.userData.cm=[60,24];
-// acacia shelves: a stave panel of glued strips 4.5 wide, from light honey sapwood to dark chocolate heartwood, strongly streaked
-const acaT=grainTex(180,45,5,(g,w,h)=>{const pal=[[198,168,128],[184,152,112],[168,136,98],[152,120,86],[136,104,74],[118,90,64],[100,76,54]],SW=h/10;
-  const piece=(x0,x1,y0,c)=>{g.save();g.beginPath();g.rect(x0,y0,x1-x0,SW);g.clip();g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.fillRect(x0,y0,x1-x0,SW);
-    const heavy=rw()<0.45;
-    for(let i=0,n=9+Math.floor(rw()*12);i<n;i++){const y=y0+rw()*SW,am=0.15+rw()*0.7,l=12+rw()*30,ph=rw()*6.283,dk=rw()<0.72;
-      g.strokeStyle=dk?`rgba(${52+rw()*30},${28+rw()*18},${12+rw()*10},${(0.10+rw()*(heavy?0.32:0.20)).toFixed(2)})`:`rgba(240,206,150,${(0.08+rw()*0.18).toFixed(2)})`;
-      g.lineWidth=0.06+rw()*(heavy?0.55:0.22);g.beginPath();for(let x=x0;x<=x1+3;x+=3){const yy=y+am*Math.sin((x-x0)/l+ph);if(x===x0)g.moveTo(x,yy);else g.lineTo(x,yy);}g.stroke();}
-    g.strokeStyle='rgba(44,26,12,0.45)';g.lineWidth=0.1;g.strokeRect(x0,y0,x1-x0,SW);g.restore();};
-  for(let r=0;r<10;r++){const cuts=[];let x=rw()*40;while(x<w-18){cuts.push(x);x+=26+rw()*52;}
-    cuts.forEach((a,i)=>{const b=i+1<cuts.length?cuts[i+1]:cuts[0]+w,c=pal[Math.min(6,Math.floor(Math.pow(rw(),1.5)*7))];
-      const st=wseed;piece(a,b,r*SW,c);if(b>w){wseed=st;piece(a-w,b-w,r*SW,c);}});}});
-const acaM=M({map:acaT,roughness:0.5});acaM.userData.cm=[180,45];
+const TOPWOOD=(()=>{
+// COUNTER WOOD. To show another species, write another object like ACACIA and return that one instead; nothing else has to change.
+// ACACIA is drawn after the shop's photo of the 160 x 50 vidaXL top (sent 2026-12-22): four boards over the full length, 8, 12, 12 and 18 wide.
+// Per board: a, b = from and to across the top; m, d, l = mid, dark and light colour; k = how strongly the rings show; hl = where the heart line of the
+// tree runs across the board, hh = how deep it lies below the surface (both along the length u); kn = knots [u, v, size, strength]; heart = dark heart
+// [u, v, half length, half width]; s0, s1 = width of the pale sapwood along the upper and lower edge.
+const S=Math.sin,E=Math.exp,sm=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x);};
+const ACACIA={cm:[160,50],sap:[240,196,140],boards:[
+   {a:0,b:8.1,m:[194,120,80],d:[116,64,43],l:[220,150,99],k:0.75,hl:u=>-1+0.02*u,hh:u=>2+Math.max(0,u-95)*0.13+1.6*S(u/17),kn:[[104,2,3,1.6],[118,5.4,2.2,1.1],[156,3,5,-1.2]],s1:u=>2.6*S(Math.PI*Math.pow(sm(6,103,u),1.7))-0.1},
+   {a:8.1,b:20,m:[203,125,76],d:[138,76,52],l:[224,152,96],k:0.36,hl:u=>9.5+2*S(u/40),hh:u=>7+3*S(u/29+1)+(u<32?(32-u)*0.16:0),kn:[[16,12.3,1.7,1.5],[28.5,12,0.9,0.8],[54.5,9.2,0.8,0.9],[87,9.6,0.7,0.8],[116.5,11,0.9,1.1],[125.3,18.6,0.8,1.1],[146,16.8,1.2,1.4],[158.5,12.4,1.3,1.4]]},
+   {a:20,b:31.8,m:[194,117,74],d:[94,51,38],l:[226,153,102],k:0.95,hl:u=>26.2+0.7*S(u/13),hh:u=>u<62?(62-u)*0.115:u>118?(u-118)*0.13:0,kn:[[14,26,1.6,0.8],[50,25.2,2.2,1],[86.5,26.6,1.2,1],[106,25.3,0.7,0.9],[121,29.2,1.2,1.3],[142,23.6,2.4,1.7],[73.5,21.2,0.6,0.8]],heart:[79,25.6,11,1.25],
+    s0:u=>1.9*(1-sm(8,30,u))-0.05,s1:u=>Math.max(3.1*(1-sm(12,52,u)),2.6*sm(147,160,u))-0.05},
+   {a:31.8,b:50,m:[205,125,76],d:[158,82,52],l:[234,162,104],k:0.45,hl:u=>54-9*E(-Math.pow((u-78)/16,2))+0.02*u,hh:u=>4+3*S(u/23+2),kn:[[12.5,33,1.1,0.9],[78,48,2.4,1.8],[79,41.2,0.6,0.6]]}]};
+return ACACIA;})();
+// The colours above are those of the photo. The lamp light and the film curve (ACES) of this scene make a texture redder and more saturated, so a colour is
+// first run backwards through both; L is the light on the counter, measured in a render on 2026-12-22.
+function asSeen(rgb){const L=[1.55,1.16,0.93],A=new THREE.Matrix3().set(0.59719,0.35458,0.04823,0.076,0.90834,0.01566,0.0284,0.13383,0.83777).invert(),
+    B=new THREE.Matrix3().set(1.60475,-0.53108,-0.07367,-0.10208,1.10813,-0.00605,-0.00327,-0.07276,1.07602).invert(),V=new THREE.Vector3(...rgb.map(c=>{c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);}));
+  V.applyMatrix3(B);V.fromArray(V.toArray().map(y=>{const a=1-0.983729*y,b=0.0245786-0.432951*y,c=-0.000090537-0.238081*y;return (-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);}));V.applyMatrix3(A);
+  return V.toArray().map((l,i)=>{l=Math.min(1,Math.max(0,l/L[i]));return 255*(l<=0.0031308?l*12.92:1.055*Math.pow(l,1/2.4)-0.055);});}
+// Draws a top pixel by pixel: each board is a slice through a tree, so the growth rings come out as long arches and closed loops; knots push them aside.
+function woodPixels(W,H,T0){const S=Math.sin,E=Math.exp,sm=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x);};
+  const BD=T0.boards,SAP=asSeen(T0.sap),TL=T0.cm[0],TW=T0.cm[1],Z=()=>-9;
+  const px=new Uint8ClampedArray(W*H*4),P=new Float32Array(4096);
+  for(let i=0;i<4096;i++){const z=S(i*127.1+3.7)*43758.5453;P[i]=z-Math.floor(z);}
+  const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;a*=a*(3-2*a);b*=b*(3-2*b);const k=i*57+j*1131,l=P[k&4095],r=P[(k+1131)&4095],
+    t=l+(P[(k+57)&4095]-l)*a;return t+(r+(P[(k+1188)&4095]-r)*a-t)*b;};
+  BD.forEach((B,bi)=>{const o=bi*37.3,y0=Math.round(B.a/TW*H),y1=Math.round(B.b/TW*H),M=asSeen(B.m),D=asSeen(B.d),L=asSeen(B.l);
+    for(let x=0;x<W;x++){const u=(x+0.5)/W*TL,hl=B.hl(u),h2=B.hh(u)**2,s0=(B.s0||Z)(u),s1=(B.s1||Z)(u),kn=B.kn.filter(k=>Math.abs(u-k[0])<k[2]*4),w1=u*0.045+o,w2=u*0.14+o,w3=u*0.3;
+      for(let y=y0;y<y1;y++){const v=(y+0.5)/H*TW,vv=v+3*(n2(w1,v*0.1+o)-0.5)+0.7*(n2(w2,v*0.3)-0.5)+0.28*(n2(w3,v*0.8)-0.5);let ph=0,kd=0;
+        for(const K of kn){const dx=(u-K[0])/(K[2]*1.9),dy=(v-K[1])/K[2],r=dx*dx+dy*dy;if(r<6){ph+=K[3]*K[2]*E(-r);if(r<1.5&&K[2]<2.5&&K[3]>0)kd=Math.max(kd,E(-r*5)*0.8);}}
+        const q=vv-hl;ph+=Math.sqrt(q*q+h2);
+        const pt=n2(u*0.035+o,v*0.12+3),patch=0.35+0.9*sm(0.25,0.75,pt),broad=n2(ph*0.55+o,u*0.006)-0.5,mid=n2(ph*1.7+o,u*0.012+9)-0.5,ln=n2(ph*3.6+o,u*0.02+5),l2=n2(ph*10+o,u*0.03+7),fine=n2(u*0.22,v*7+o)-0.5,fig=n2(u*0.1+o,v*0.16)-0.5;
+        const t=broad*0.7+mid*0.5+fig*0.7+fine*0.3+(l2-0.5)*0.22;
+        let dk=(sm(0.66,0.95,ln)+sm(0.72,1,l2)*0.55)*B.k*patch+sm(0.22,0.42,-broad)*B.k*0.4*patch;
+        if(B.heart&&Math.abs(u-B.heart[0])<B.heart[2]*2){const a=(u-B.heart[0])/B.heart[2],b=(v-B.heart[1]-0.03*(u-B.heart[0]))/B.heart[3];dk=Math.max(dk,sm(1.15,0.55,Math.sqrt(a*a+b*b)+0.5*(n2(w3,v*1.6)-0.5)));}
+        dk=Math.min(1,Math.max(dk,kd));
+        const T=t>0?L:D,f=Math.min(1.15,t>0?t*2:-t*1.1),sp=Math.max(s0-(v-B.a),s1-(B.b-v))+0.4*(n2(w2,v*0.9+o)-0.5),s=sm(-0.05,0.22,sp),rim=sm(-0.35,-0.02,sp)*(1-s)*0.45,gl=(y===y0&&bi)?0.84:1,k=(y*W+x)*4;
+        for(let i=0;i<3;i++){let c=M[i]+(T[i]-M[i])*f;c+=(D[i]-c)*dk;c+=(D[i]-c)*rim;c+=(SAP[i]+(mid+fine*1.6)*(i+1)*10-c)*s*0.92;px[k+i]=c*gl;}   // gl: the glue line
+        px[k+3]=255;}}});
+  return px;}
+const acaT=grainTex(TOPWOOD.cm[0],TOPWOOD.cm[1],6,g=>{const c=g.canvas;g.putImageData(new ImageData(woodPixels(c.width,c.height,TOPWOOD),c.width,c.height),0,0);});
+wseed=588305641;   // the grain of all wood drawn after this stays as it was
+const acaM=M({map:acaT,roughness:0.5});acaM.userData.cm=TOPWOOD.cm;
 function woodUV(g,cm){const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,Q=g.parameters,d=[Q.width,Q.height,Q.depth];
   const L=d[0]>=d[1]&&d[0]>=d[2]?0:(d[1]>=d[2]?1:2),ou=rw(),ov=rw(),q=[0,0,0];
   for(let i=0;i<p.count;i++){q[0]=p.getX(i);q[1]=p.getY(i);q[2]=p.getZ(i);
@@ -541,15 +573,17 @@ wpiece(travW,RD,0,RD,0,TH,[0,TH/2,RD/2],Math.PI/2);
  const ys=[];for(let y=RY0+3;y<=RY1-3;){for(let k=0;k<6&&y<=RY1-3;k++){ys.push(y);y+=4.6;}y+=7;}
  ys.forEach(y=>parts.push([new THREE.CylinderGeometry(1.1,1.1,RZ1-RZ0-6,8,1,true).rotateX(Math.PI/2),[4.5,y,(RZ0+RZ1)/2]]));
  const rad=new THREE.Mesh(mergeGeos(parts),white);rad.castShadow=true;rad.receiveShadow=true;scene.add(rad);}
-// counter: two parallel acacia planks with diagonal end, the grain running along their length. 2026-12-22: each cut from a vidaXL top of 160 x 50 x 3.8
+// counter: two parallel planks with diagonal end, the grain running along their length. 2026-12-22: each cut from a vidaXL top of 160 x 50 x 3.8
 // 2026-12-09: 50 deep at the widest. The slant still starts 20 deep at 100 from the door wall and ends at 143, so it is steeper (30 across over 43 along).
-function plank(top,zEnd){const E=zEnd||RD;const sh=new THREE.Shape();sh.moveTo(0,100);sh.lineTo(20,100);sh.lineTo(CD,143);sh.lineTo(CD,E);sh.lineTo(0,E);sh.lineTo(0,100);
+// The boards lie as in the cutting plan: the factory end at the door side, the 8 cm board at the front. turn = the top laid the other way round, so that the two differ.
+function plank(top,turn){const E=RD;const sh=new THREE.Shape();sh.moveTo(0,100);sh.lineTo(20,100);sh.lineTo(CD,143);sh.lineTo(CD,E);sh.lineTo(0,E);sh.lineTo(0,100);
   const g=new THREE.ExtrudeGeometry(sh,{depth:3.8,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,top,0);
-  {const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,cu=acaM.userData.cm[0],cv=acaM.userData.cm[1],ou=rw(),ov=rw();
-   for(let i=0;i<p.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
-     if(ny>0.5)uv.setXY(i,p.getZ(i)/cu+ou,p.getX(i)/cv+ov);else if(nx>=nz)uv.setXY(i,p.getZ(i)/cu+ou,p.getY(i)/cv+ov);else uv.setXY(i,p.getX(i)/cu+ou,p.getY(i)/cv+ov);}}
+  {const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,cu=acaM.userData.cm[0],cv=acaM.userData.cm[1];
+   for(let i=0;i<p.count;i++){const x=p.getX(i),nx=Math.abs(n.getX(i)),nz=Math.abs(n.getZ(i)),d=top-p.getY(i),flat=Math.abs(n.getY(i))>0.5,long=!flat&&nz<0.1;
+     let u=(p.getZ(i)-100+(flat||long?0:d*0.3))/cu,v=(x+(long?(x>1?-d:d):0))/cv*0.996+0.002;   // the edges carry on the boards of the top
+     if(turn){u=1-u;v=1-v;}uv.setXY(i,u,v);}}
   const m=new THREE.Mesh(g,acaM);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
-plank(78);plank(30);   // 2026-12-09: the lower shelf runs through to the window wall again
+plank(78);plank(30,true);wseed=657350784;   // 2026-12-09: the lower shelf runs through to the window wall again
 // vessel basin after the maker's dimension drawing (2026-12-09): 65 x 40 over the rim, bowl 63 x 38 and 10.5 deep, waste in the middle.
 // The drawing's height of 14.5 includes 2.5 that sits in the counter, so the rim stands 12 above the counter top.
 // BAS: the inner rim line, cm from the waste, as pairs (u towards the narrow end, v towards the straighter long side), traced from the drawing.
