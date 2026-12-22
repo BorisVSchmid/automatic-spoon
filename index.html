@@ -105,7 +105,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Shelf above WC</dt><dd>robinia like the counter, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>steamed robinia panel from Ecohout, 3.8 thick, staves about 4 wide; two planks of 133 × 50 with a slanted end, tops at 78 and 30, both to the window wall</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
-        <dt>Tap</dt><dd><button type="button" class="mos" id="opt-tap"><span class="nm">BWS Colorato, wall</span></button></dd>
+        <dt>Tap</dt><dd><button type="button" class="mos" id="opt-tap"><span class="nm">Grohe Essence, wall</span></button></dd>
         <dt>Tap size</dt><dd><span id="tapsize">out of the wall</span></dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
         <dt>Radiator</dt><dd>towel rail 60 wide, 60–200 high</dd>
@@ -669,13 +669,13 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
 // Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
 const DYN=[];
 function dyn(geos,mat,pick,zone){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
-// basin tap: three to choose from. 0 comes out of the wall (WALLTAP, below). 1 and 2 stand on the counter where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
-// 1: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
+// basin tap: four to choose from. 0 and 1 come out of the wall (WALLTAP, below). 2 and 3 stand on the counter where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
+// 2: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
 // of the body is measured in the drawing; the height of the lever's axis (6.7) is read from the photo. The body is set with the lever along the wall towards the
 // door and the spout swivelled 34 degrees to the waste: with the lever square to the spout, its handle would hit the basin when pushed forward.
-// 2: the plain tall mixer that was here before, in brushed steel, not a product; outlet 14.3 out and 17.5 up.
-const WALLTAP={y:78+BRIM+15.7,z:BZ};   // axis of the wall tap: height above the floor and place of the spout
-let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vertexColors:true});
+// 3: the plain tall mixer that was here before, in brushed steel, not a product; outlet 14.3 out and 17.5 up.
+const WALLTAP={y:78+BRIM+15.7,yG:78+BRIM+12.8,z:BZ};   // axis of the wall taps (y the BWS, yG the Grohe): height above the floor, and place of the spout
+let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vertexColors:true}),brushed=M({color:'#c3cbd6',metalness:1,roughness:0.33,vertexColors:true});   // brushed = steel with coloured details
 {const TX=7,TZ=BZ-14,TA=Math.atan2(BZ-TZ,BX-TX),V=(x,y)=>new THREE.Vector3(x,y,0),place=(g,turn)=>g.rotateY(turn?-TA:0).translate(TX,78,TZ);
  const G=[],add=(g,col,turn)=>G.push([place(g,turn),col]),CH='#ffffff',DK='#3c4043',arc=(cx,cy,r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=a0+(a1-a0)*i/n;return V(cx+r*Math.cos(a),cy+r*Math.sin(a));});
  add(new THREE.LatheGeometry([[0,0],[2.4,0],[2.4,0.55],[2.16,0.57],[2.16,7.6],[2.1,8.1],[1.9,9],[1.71,10],[1.52,10.9],[1.33,11.9],[1.2,13.1],[1.17,13.95]].map(p=>new THREE.Vector2(...p)),24),CH);
@@ -690,11 +690,11 @@ let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vert
  const tinted=L=>{const all=mergeGeos(L.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
   for(const [g,hex] of L){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
   all.setAttribute('color',new THREE.BufferAttribute(col,3));return all;};
- // 0: BWS Colorato, chrome, wall-mounted. From its dimension drawing: 12 between spout and lever (lever to the right), spout 2.4, its collar 3.17 and the lever body 4.78
+ // 1: BWS Colorato, chrome, wall-mounted. From its dimension drawing: 12 between spout and lever (lever to the right), spout 2.4, its collar 3.17 and the lever body 4.78
  // across. The drawing is not to scale with its own 227, so the reach comes from the photo (camera fitted to the round plates, 2 px off on average): outlet 16.0 out of
  // the tile, lever body 6.7 out, lever 8 below the axis. 227 is then the length including about 5.5 behind the tile face. Spout straight above the waste's line;
  // axis at WALLTAP.y, which leaves 10 between the outlet and the basin rim (a rule of thumb of the shop: at least 10).
- const WT=[],wall=(g,c,z)=>WT.push([g.translate(0,WALLTAP.y,z),c]),out=(r,x0,x1,z,c)=>wall(new THREE.CylinderGeometry(r,r,x1-x0,28).rotateZ(-H).translate((x0+x1)/2,0,0),c||CH,z);
+ let WT=[],wy=WALLTAP.y;const wall=(g,c,z)=>WT.push([g.translate(0,wy,z),c]),out=(r,x0,x1,z,c)=>wall(new THREE.CylinderGeometry(r,r,x1-x0,28).rotateZ(-H).translate((x0+x1)/2,0,0),c||CH,z);
  const zs=WALLTAP.z,zl=WALLTAP.z-12,Q=H*8/9,R0=4.44,bx=11.3,ex=bx+R0*Math.sin(Q),ey=-R0*(1-Math.cos(Q)),lx=Math.cos(Q),ly=-Math.sin(Q),L0=1.86;
  for(const z of [zs,zl]){out(2.95,0,0.65,z);}
  out(1.585,0.65,2.68,zs);out(1.6,2.66,2.76,zs,DK);out(1.585,2.75,4.1,zs);
@@ -702,14 +702,25 @@ let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vert
  for(const [r,o,c] of [[1.2,0,CH],[0.95,0.03,DK]])wall(new THREE.CircleGeometry(r,18).rotateY(H).rotateZ(-Q).translate(ex+lx*(L0+o),ey+ly*(L0+o),0),c,zs);
  out(2.36,0.65,2.9,zl);out(2.435,2.9,3,zl,DK);out(2.42,2.98,6.7,zl);
  wall(new THREE.CylinderGeometry(0.5,0.5,5.9,12).translate(6.1,-5.15,0),CH,zl);
- const wb=(w,h,x,y,z)=>[new THREE.BoxGeometry(w,h,5.6).translate(x,WALLTAP.y+y,z)];
+ const wb=(w,h,x,y,z)=>[new THREE.BoxGeometry(w,h,5.6).translate(x,wy+y,z)],bws=tinted(WT),bwsPick=mergeGeos([wb(17.6,9.6,8.8,-1.7,zs),wb(7.4,11.6,3.7,-2.7,zl)]);
+ // 0: GROHE Essence L-size for the wall, brushed (supersteel 19967DC1), after its dimension drawing: outlet 23.0 out of the tile, 11 between spout and lever, plates 6.5
+ // across, lever 9.1 below the axis; the lever body is 5.6 to 8.6 out, depending on how deep the built-in part 23571000 sits, drawn 5.9. Spout 2.3 across, bent 60 degrees,
+ // outlet 2.2 below the axis (both measured in the drawing). Axis at WALLTAP.yG: 10 between the outlet and the basin rim, as for the other wall tap.
+ WT=[];wy=WALLTAP.yG;const zg=WALLTAP.z-11;
+ for(const z of [zs,zg])out(3.25,0,0.9,z);
+ wall(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.5,0),V(8,0),V(15,0),...arc(19.8,-3.3,3.3,H,H/3,7),V(22.83,-1.94),V(23,-2.24)],false,'centripetal'),44,1.17,16),CH,zs);
+ for(const [r,o,c] of [[1.17,0,CH],[0.92,0.03,DK]])wall(new THREE.CircleGeometry(r,18).rotateY(H).rotateZ(-H*2/3).translate(23+0.5*o,-2.24-0.87*o,0),c,zs);
+ out(2.33,0.9,3.3,zg);out(2.39,3.3,3.4,zg,DK);out(2.38,3.4,5.9,zg);
+ wall(new THREE.CylinderGeometry(0.33,0.33,5.4,10).translate(5.3,-5,0),CH,zg);wall(new THREE.CylinderGeometry(0.42,0.42,1.6,10).translate(5.3,-8.3,0),CH,zg);
+ for(const [z,c] of [[0.75,'#d2453a'],[-0.75,'#2b78bd']])wall(new THREE.CylinderGeometry(0.13,0.13,0.03,10).rotateZ(H).translate(5.91,-1.75,z),c,zg);
+ const gro=tinted(WT),groPick=mergeGeos([wb(24.2,6.6,12.1,-0.3,zs),wb(6.8,12.4,3.4,-3,zg)]);
  const all=tinted(G);
  const cy=(r,h,y)=>[place(new THREE.CylinderGeometry(r,r,h,20).translate(0,y+h/2-78,0))];
  const old=mergeGeos([cy(2.4,0.8,78),cy(2.1,26.4,78.8),cy(2.05,0.3,105.2),cy(2.3,5,105.5),
   [place(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0,23),V(6.3,23.3),V(11.8,21.8),V(14.3,17.5)]),16,1.1,10),true)],
   [place(new THREE.CylinderGeometry(0.45,0.5,7.5,10).rotateZ(0.12).rotateX(H-0.35).translate(0.6,30.4,5.2),true)]]);
  const b=(w,h,d,x,y,z,turn)=>[place(new THREE.BoxGeometry(w,h,d).translate(x,y,z),turn)];
- tapMesh=dyn([tinted(WT),all,old],chrome,[mergeGeos([wb(17.6,9.6,8.8,-1.7,zs),wb(7.4,11.6,3.7,-2.7,zl)]),mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true)])],'tap');}
+ tapMesh=dyn([gro,bws,all,old],brushed,[groPick,bwsPick,mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true)])],'tap');}
 const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
 {const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
  // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
@@ -969,9 +980,9 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
  DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.userData.dyn.hit);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
  pickRoot.updateMatrixWorld(true);}
 try{const pm=new THREE.PMREMGenerator(renderer);world.position.set(-RW/2,-120,-RD/2);world.updateMatrixWorld(true);
-  const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);[steel,chrome].forEach(m=>{m.envMap=env;m.envMapIntensity=1.0;m.needsUpdate=true;});
+  const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);[steel,chrome,brushed].forEach(m=>{m.envMap=env;m.envMapIntensity=1.0;m.needsUpdate=true;});
   mosMats.forEach(m=>{m.envMap=env;m.envMapIntensity=0.22;m.needsUpdate=true;});pm.dispose();}
-catch(e){world.position.set(0,0,0);steel.roughness=0.5;steel.metalness=0.6;}
+catch(e){world.position.set(0,0,0);[steel,brushed].forEach(m=>{m.roughness=0.5;m.metalness=0.6;});}
 // nothing in the room moves: fix every matrix once instead of rebuilding some two hundred of them in each pass
 world.updateMatrixWorld(true);world.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false;});
 
@@ -1093,7 +1104,8 @@ const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0};
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
 const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
-  TAPTXT=['out of the wall: spout at 168 and lever at 156 from the door wall, middle at '+WALLTAP.y.toFixed(1)+' high (position assumed); outlet about 16 out, read from the photo, and 10 above the rim. The part inside the wall takes about 5.5 behind the tile face',
+  TAPTXT=['L-size 19967DC1, out of the wall: spout at 168 and lever at 157 from the door wall, middle at '+WALLTAP.yG.toFixed(1)+' high (position assumed); outlet 23 out and 10 above the rim. The built-in part 23571000 needs 4.5 to 7.5 behind the tile face',
+    'out of the wall: spout at 168 and lever at 156 from the door wall, middle at '+WALLTAP.y.toFixed(1)+' high (position assumed); outlet about 16 out, read from the photo, and 10 above the rim. The part inside the wall takes about 5.5 behind the tile face',
     'L-size, 24.4 high, outlet 12.7 out and 9.1 above the rim'+TAPSPOT,'32.5 high, outlet 14.3 out and 5.5 above the rim (not a product)'+TAPSPOT];
 const OPTS={
   toptile:{label:'Shower tiles',names:TOPT.map(topN),apply:i=>{U.topTile.value=topV(TOPT[i]);}},
@@ -1101,8 +1113,8 @@ const OPTS={
   box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
   wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)},
   bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}},
-  tap:{label:'Basin tap',names:['BWS Colorato in the wall, chrome','Grohe Essence, chrome','plain mixer, brushed'],short:['BWS Colorato, wall','Grohe Essence, chrome','plain mixer, brushed'],
-    apply:i=>{swapDyn(tapMesh,i);tapMesh.material=i===2?steel:chrome;document.getElementById('tapsize').textContent=TAPTXT[i];}}};
+  tap:{label:'Basin tap',names:['Grohe Essence out of the wall, brushed','BWS Colorato out of the wall, chrome','Grohe Essence on the counter, chrome','plain mixer on the counter, brushed'],short:['Grohe Essence, wall','BWS Colorato, wall','Grohe Essence, counter','plain mixer, counter'],
+    apply:i=>{swapDyn(tapMesh,i);tapMesh.material=[brushed,chrome,chrome,steel][i];document.getElementById('tapsize').textContent=TAPTXT[i];}}};
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
   const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
   renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
