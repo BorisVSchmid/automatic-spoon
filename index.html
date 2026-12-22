@@ -58,7 +58,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 <div class="wrap">
   <header>
     <h1>Bathroom 1.02 in 3D</h1>
-    <p class="sub">To scale in cm, as the design stood on 9 December 2026. Drag to look around, pick a view to jump, click the mosaic to switch it.</p>
+    <p class="sub">To scale in cm, as the design stood on 22 December 2026. Drag to look around, pick a view to jump, click the mosaic to switch it.</p>
   </header>
 
   <div class="stage" id="stage">
@@ -95,7 +95,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <h2>WC and basin</h2>
       <dl>
         <dt>WC</dt><dd>wall-hung, 37 × 56, top 41.5; centre 40 from window wall</dd>
-        <dt>WC box</dt><dd>78 high, mosaic, up to the window wall</dd>
+        <dt>WC box</dt><dd><span id="wbh">78</span> high, 56 wide, 20 deep, mosaic; stops 12 before the window wall, with an open niche for the toilet brush beside it</dd>
         <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>acacia, 50 deep, top 78, second plank at 30, both to the window wall</dd>
@@ -169,6 +169,9 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
 const RW=207,RD=233,RH=231,GX=112,GLEN=100,GH=200,WCZ=193,BZ=168,WIN0=79,WIN1=212;
 const SHD=100;   // shower depth from the door wall towards the window (the ordered glass panel is 90, so the last 10 is open)
 const CD=50;     // counter depth at its widest (2026-12-09; it was 45)
+const WBH=78;    // height of the WC box: the frame plus about 3 (75 cm frame: 78; 82 cm frame: about 85). Everything on the box follows this number
+const WB0=WCZ-28,WB1=WCZ+28;   // the box is centred on the WC and as wide as the shelf above it; it ends 12 before the window wall
+document.getElementById('wbh').textContent=WBH;
 // a standalone headset pays for every extra texture tap, and 8-fold anisotropic filtering was about a fifth of the shading work
 const HMD=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent),ANISO=HMD?2:8;
 let seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
@@ -617,12 +620,12 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
  const sock=new THREE.Mesh(new THREE.BoxGeometry(1,15.5,8),[M({map:t,roughness:0.35}),paint,M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'})]);
  sock.position.set(0.5,103,RD-12);scene.add(sock);}
 // WC box in stick mosaic, switchable separately from the shower (faces: +x,-x,+y,-y,+z,-z)
-// box runs from 28 north of the WC centre up to the window wall (flush with it)
-// 2026-12-09: the sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge
-// (they used to start from the window end, leaving the two grids about 3.5 cm out of step); the cut sticks sit at the window wall
-{const WB0=WCZ-28,WB1=RD-0.1,WBW=WB1-WB0,front=tileM(WBW,78,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),plain=paint;
- const m=new THREE.Mesh(new THREE.BoxGeometry(20,78,WBW),[plain,front,top,plain,plain,tileM(20,78,{wc:true})]);m.position.set(197,39,(WB0+WB1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
-box(193,201,78,78.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
+// 2026-12-22: the box no longer runs up to the window wall. It stops 12 short of it, and that strip is open back to the party wall.
+// The sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge; the cut sticks sit at
+// the niche. The two ends share one tile material, so the extra tiled side costs no extra draw call.
+{const WBW=WB1-WB0,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true}),plain=paint;
+ const m=new THREE.Mesh(new THREE.BoxGeometry(20,WBH,WBW),[plain,front,top,plain,end,end]);m.position.set(197,WBH/2,(WB0+WB1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+box(193,201,WBH,WBH+0.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
 // fold-up grab bar (stainless, U-shape) on the party wall beside the WC, shown folded down; axis 35 from WC centre, top 79
 {const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,pts=[];
  for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(203-(203-XE)*i/20,YT,GZ));
@@ -630,8 +633,8 @@ box(193,201,78,78.6,WCZ-12,WCZ+12,white,false);   // flush plate, white
  for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(XE+(199-XE)*i/20,YB,GZ));
  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),64,1.6,10),steel);t.castShadow=true;scene.add(t);
  box(205.4,RW,52,96,GZ-4.5,GZ+4.5,steel);box(198,205.4,61,83,GZ-2.6,GZ+2.6,steel);}
-// shelf above WC, top at 170, as wide as the WC (kept off the window)
-woodBox(187,RW,167,170,WCZ-28,WCZ+28,acaM);
+// shelf above WC, top at 170, as wide as the box below it (kept off the window)
+woodBox(187,RW,167,170,WB0,WB1,acaM);
 // three toilet rolls on the shelf (two standing, one on top)
 {const rollM=M({color:'#fbfaf7',roughness:0.95}),coreM=M({color:'#a88a66',roughness:0.9});
  const roll=(x,y,z,lying)=>{const g=new THREE.Group();const r=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,10,20),rollM);const c=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,10.1,12),coreM);g.add(r,c);
@@ -706,8 +709,8 @@ box(197,202,0,0.4,21,SHD-2,steel,false);   // drain channel, 5 cm clear of the p
  const b=new THREE.Mesh(new THREE.CylinderGeometry(8,7.6,22,20),wm);b.position.set(PX,11,PZ);b.castShadow=true;b.receiveShadow=true;scene.add(b);
  const l=new THREE.Mesh(new THREE.CylinderGeometry(8.2,8.2,3,20),wm);l.position.set(PX,23.5,PZ);l.castShadow=true;scene.add(l);
  const ped=new THREE.Mesh(new THREE.BoxGeometry(5,1.6,3.4),black);ped.position.set(PX+5,1.2,PZ+5.5);scene.add(ped);}
-// brushed-steel toilet brush, in the corner behind the WC against the window wall
-{const TX=182,TZ=227;
+// brushed-steel toilet brush, in the open niche between the WC box and the window wall (holder 10 across in a strip of 12)
+{const TX=195,TZ=(WB1+RD)/2;
  const cup=new THREE.Mesh(new THREE.CylinderGeometry(5,4.6,13,24),steel);cup.position.set(TX,6.5,TZ);cup.castShadow=true;cup.receiveShadow=true;scene.add(cup);
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,34,12),steel);rod.position.set(TX,27,TZ);rod.castShadow=true;scene.add(rod);
  const head=new THREE.Mesh(new THREE.SphereGeometry(4,14,10),M({color:'#2a2a2c',roughness:0.95}));head.scale.set(1,0.6,1);head.position.set(TX,11.5,TZ);scene.add(head);}
