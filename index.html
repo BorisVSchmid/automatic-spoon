@@ -102,7 +102,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
         <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
-        <dt>Counter</dt><dd>acacia, 50 deep, top 78, second plank at 30, both to the window wall</dd>
+        <dt>Counter</dt><dd>two vidaXL acacia tops of 160 × 50 × 3.8, each cut to 133 × 50 with a slanted end; tops at 78 and 30, both to the window wall</dd>
         <dt>Basin</dt><dd>pebble shape 65 × 40, rim 12 above the counter, wide end to the window; waste 168 from door wall, 28 from inner wall</dd>
         <dt>Tap</dt><dd>tall mixer where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)</dd>
         <dt>Mirror cabinet</dt><dd>pine, 62 × 70 × 20, 33 above the basin rim (bottom at 123)</dd>
@@ -134,7 +134,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>Where the tiling starts is my guess; the tiler sets that out.</li>
         <li>Floor slope, the 2 cm skew of the door wall and the WC drain are left out.</li>
         <li>Light is approximate: the ceiling is balanced to three photos of the room, and the strength of the LED disc is a guess.</li>
-        <li>The acacia is drawn as a stave panel (glued strips). The vent position and the 4 cm frame head of the left window light are read from photos.</li>
+        <li>The acacia is drawn as a stave panel (glued strips); its colour is not matched to the vidaXL tops. The vent position and the 4 cm frame head of the left window light are read from photos.</li>
         <li>Basin and WC follow the maker's dimension drawings; their curves in between the given sizes are estimated.</li>
         <li>The flush plate and its buttons have the maker's sizes; that the buttons sit in the upper half, the wide one on the left, is not confirmed by a photo. The Stone White colour is approximate.</li>
         <li>The bowl follows the maker's section at the front; its sides, the opening of the seat and the angle of the raised cover are estimated.</li>
@@ -541,10 +541,10 @@ wpiece(travW,RD,0,RD,0,TH,[0,TH/2,RD/2],Math.PI/2);
  const ys=[];for(let y=RY0+3;y<=RY1-3;){for(let k=0;k<6&&y<=RY1-3;k++){ys.push(y);y+=4.6;}y+=7;}
  ys.forEach(y=>parts.push([new THREE.CylinderGeometry(1.1,1.1,RZ1-RZ0-6,8,1,true).rotateX(Math.PI/2),[4.5,y,(RZ0+RZ1)/2]]));
  const rad=new THREE.Mesh(mergeGeos(parts),white);rad.castShadow=true;rad.receiveShadow=true;scene.add(rad);}
-// counter: two parallel acacia planks with diagonal end, the grain running along their length
+// counter: two parallel acacia planks with diagonal end, the grain running along their length. 2026-12-22: each cut from a vidaXL top of 160 x 50 x 3.8
 // 2026-12-09: 50 deep at the widest. The slant still starts 20 deep at 100 from the door wall and ends at 143, so it is steeper (30 across over 43 along).
 function plank(top,zEnd){const E=zEnd||RD;const sh=new THREE.Shape();sh.moveTo(0,100);sh.lineTo(20,100);sh.lineTo(CD,143);sh.lineTo(CD,E);sh.lineTo(0,E);sh.lineTo(0,100);
-  const g=new THREE.ExtrudeGeometry(sh,{depth:4,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,top,0);
+  const g=new THREE.ExtrudeGeometry(sh,{depth:3.8,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,top,0);
   {const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,cu=acaM.userData.cm[0],cv=acaM.userData.cm[1],ou=rw(),ov=rw();
    for(let i=0;i<p.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
      if(ny>0.5)uv.setXY(i,p.getZ(i)/cu+ou,p.getX(i)/cv+ov);else if(nx>=nz)uv.setXY(i,p.getZ(i)/cu+ou,p.getY(i)/cv+ov);else uv.setXY(i,p.getX(i)/cu+ou,p.getY(i)/cv+ov);}}
