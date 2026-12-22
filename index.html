@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bathroom 1.02 in 3D</title>
-<meta name="claude:search" content="Interactive 3D model of a small bathroom, drawn to scale in centimetres. Drag to look around, walk with the keys, jump to three preset views, or enter VR on a headset. It shows a walk-in shower in stick mosaic behind a reeded glass screen in a stainless frame, travertine floor and wall tiles with white plaster above, a wall-hung toilet and an acacia counter with a basin. Click the shower wall or the toilet box to switch between a deep blue and a light blue-green mosaic. A room planner and walkthrough.">
+<meta name="claude:search" content="Interactive 3D model of a small bathroom, drawn to scale in centimetres. Drag to look around, walk with the keys, jump to three preset views, or enter VR on a headset. It shows a walk-in shower in stick mosaic behind a reeded glass screen in a stainless frame, travertine floor and wall tiles, a wall-hung toilet and an acacia counter with a basin. Click the shower wall to switch between a deep blue and a light blue-green mosaic, the tiles near the ceiling to change how high they run, the toilet box to change its height, and the toilet to open or close its cover. A room planner and walkthrough.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -42,6 +42,7 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);bord
 button:focus-visible,.toggle:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .toggle input{accent-color:var(--accent);margin:0}
 .mos{padding:4px 11px 4px 6px;white-space:nowrap}
+.mos .nm:first-child{padding-left:5px}
 .mos .sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.28);flex:none}
 .card p.note{margin:10px 0 0;color:var(--muted);font-size:.88rem}
 .hint{position:absolute;left:10px;bottom:10px;font-size:.78rem;color:#3d4542;background:rgba(255,255,255,.82);padding:4px 9px;border-radius:6px;pointer-events:none}
@@ -58,7 +59,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 <div class="wrap">
   <header>
     <h1>Bathroom 1.02 in 3D</h1>
-    <p class="sub">To scale in cm, as the design stood on 22 December 2026. Drag to look around, pick a view to jump, click the mosaic to switch it.</p>
+    <p class="sub">To scale in cm, as the design stood on 22 December 2026. Drag to look around, pick a view to jump, click the tiles, the toilet box or the toilet to switch them.</p>
   </header>
 
   <div class="stage" id="stage">
@@ -72,7 +73,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <button type="button" id="btnVR" disabled>Enter VR</button>
       </div>
     </div>
-    <div class="hint" id="hint">Drag to look around · W A S D or the arrow keys to walk · two-finger scroll to step forward and back · Shift-drag to slide sideways · click the shower wall or the WC box to switch mosaic</div>
+    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover</div>
   </div>
   <p class="sub" id="vrNote">Checking for a VR headset…</p>
 
@@ -95,8 +96,10 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <h2>WC and basin</h2>
       <dl>
         <dt>WC</dt><dd>Villeroy &amp; Boch Subway 2.0 in Stone White, 37 × 56, rim 41.5, closed seat 45.7; centre 40 from window wall</dd>
-        <dt>WC box</dt><dd>about <span id="wbh">115</span> high and 58.5 wide, 20 deep, mosaic, for the ViConnect frame 92246100; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
-        <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, on the front, centre 99 high</dd>
+        <dt>Cover</dt><dd><button type="button" class="mos" id="opt-wc"><span class="nm">open</span></button></dd>
+        <dt>WC box height</dt><dd><button type="button" class="mos" id="opt-box"><span class="nm">115 high</span></button></dd>
+        <dt>WC box</dt><dd>58.5 wide, 20 deep, mosaic, <span id="boxframe">for the ViConnect frame 92246100 (112 high)</span>; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
+        <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
         <dt>Grab bar</dt><dd>fold-up, 35 from WC centre, top 79</dd>
         <dt>Shelf above WC</dt><dd>acacia, top at 170, 56 × 20</dd>
         <dt>Counter</dt><dd>acacia, 50 deep, top 78, second plank at 30, both to the window wall</dd>
@@ -113,14 +116,15 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Floor and walls</dt><dd>Aleluia Pure Travertine Ivory, 44.3 × 88.8, matt</dd>
         <dt>Floor</dt><dd>long side door → window, half-bond</dd>
         <dt>Walls</dt><dd>long side horizontal, straight stack</dd>
-        <dt>Tile height</dt><dd>up to the ceiling (231) on all walls</dd>
-        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling, so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
+        <dt>Shower tiles</dt><dd><button type="button" class="mos" id="opt-toptile"><span class="nm">up to the ceiling</span></button></dd>
+        <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">up to the ceiling</span></button></dd>
+        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200, the top row is cut to about 32), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
         <dt>Shower, WC box</dt><dd>stick mosaic, sheets 29.1 × 29.7, sticks upright</dd>
-        <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">deep blue</span></button></dd>
-        <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">deep blue</span></button></dd>
+        <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
+        <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
         <dt>Mosaic top</dt><dd>15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
       </dl>
-      <p class="note">Two mosaics are in the running. Click the shower wall or the WC box in the model, or the buttons here, to switch each one between deep blue and light blue-green.</p>
+      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Above 200 a click sets the tile height instead; stopped at 200, the wall above is white plaster.</p>
     </section>
     <section class="card">
       <h2>Simplified in this model</h2>
@@ -133,6 +137,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>The acacia is drawn as a stave panel (glued strips). The vent position and the 4 cm frame head of the left window light are read from photos.</li>
         <li>Basin and WC follow the maker's dimension drawings; their curves in between the given sizes are estimated.</li>
         <li>The flush plate and its buttons have the maker's sizes; that the buttons sit in the upper half, the wide one on the left, is not confirmed by a photo. The Stone White colour is approximate.</li>
+        <li>The bowl follows the maker's section at the front; its sides, the opening of the seat and the angle of the raised cover are estimated.</li>
       </ul>
     </section>
     <section class="card">
@@ -140,7 +145,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller at the shower wall or the WC box and pull the trigger to switch that mosaic between deep blue and light blue-green.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover. A tag at the pointer says what the trigger will do.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
     </section>
@@ -171,10 +176,12 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
 const RW=207,RD=233,RH=231,GX=112,GLEN=100,GH=200,WCZ=193,BZ=168,WIN0=79,WIN1=212;
 const SHD=100;   // shower depth from the door wall towards the window (the ordered glass panel is 90, so the last 10 is open)
 const CD=50;     // counter depth at its widest (2026-12-09; it was 45)
-const WBH=115;   // height of the WC box: V&B ViConnect 92246100 is 112 high, plus about 3 for board and tile. Everything on the box follows this number
+// the WC box comes in two heights, switched by a click on it (2026-12-22): V&B ViConnect 92246100 is 112 high and has its buttons on the front; 92247500 is 82 high,
+// and there a raised cover would hide buttons on the front, so they go on top. About 3 is added for board and tile. BOXV[0] is what the page opens with.
+const BOXV=[{h:115,short:'115 high',name:'115 high, buttons on the front',frame:'for the ViConnect frame 92246100 (112 high)',plate:'on the front, centre 99 high'},
+            {h:85,short:'85 high',name:'85 high, buttons on top',frame:'for the ViConnect frame 92247500 (82 high)',plate:'on top of the box'}],WBH=BOXV[0].h;
 const WB0=WCZ-29.25,WB1=WCZ+29.25;   // the box is centred on the WC: frame 52.5 wide plus 3 each side; it ends 10.75 before the window wall
 const PLY=99;    // centre of the flush plate above the floor (V&B drawing 922461: 35.5 + 63.5)
-document.getElementById('wbh').textContent=WBH;
 // a standalone headset pays for every extra texture tap, and 8-fold anisotropic filtering was about a fifth of the shading work
 const HMD=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent),ANISO=HMD?2:8;
 let seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
@@ -231,13 +238,18 @@ const DEF={grout:'#d9ddd8',floor:'#efe6d5',wall:'#f4f3ef'},GRT=0.70;   // GRT: t
 // the two mosaics in the running (2026-12-09), colours taken from the product photos. k: how strongly the glaze varies
 // from stick to stick and darkens towards the rim; the light one is much calmer (its luminance spread is about 0.6 of the dark one's)
 const MOSV=[{name:'deep blue',tile:'#2b7698',k:1},{name:'light blue-green',tile:'#b2cabd',k:0.55}];
-const K1={value:1},mosU=()=>({c:{value:new THREE.Color(MOSV[0].tile)},k:{value:MOSV[0].k}});
+const MOS0=1;   // the page opens with the light blue-green one (2026-12-22)
+const K1={value:1},mosU=()=>({c:{value:new THREE.Color(MOSV[MOS0].tile)},k:{value:MOSV[MOS0].k}});
 // 'tile' = shower walls, 'tilewc' = the WC box: each has its own colour, so they can be compared side by side
-const U={tile:mosU(),tilewc:mosU(),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)}};
-function recolourable(mat,cU,gU,cat,kU){mat.userData.cat=cat;
-  mat.onBeforeCompile=sh=>{sh.uniforms.tileColor=cU;sh.uniforms.groutColor=gU;sh.uniforms.tileK=kU||K1;
-    sh.fragmentShader='uniform vec3 tileColor;\nuniform vec3 groutColor;\nuniform float tileK;\n'+sh.fragmentShader.replace('#include <map_fragment>',
-      'vec4 tx=texture2D(map,vMapUv);vec3 tc=tileColor*(1.0+tileK*(1.1*tx.r-0.55));float lu=dot(tc,vec3(0.2126,0.7152,0.0722));tc=mix(vec3(lu),tc,0.82+0.36*tx.b);diffuseColor.rgb*=mix(groutColor,tc,tx.g);');};
+const U={tile:mosU(),tilewc:mosU(),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)},
+  // how far up the tiles run, as a fraction of the wall height; 2 = no limit. Above it the same wall is shown as white plaster, so switching costs no extra geometry or draw call
+  topTile:{value:2},topTrav:{value:2},plaster:{value:new THREE.Color(DEF.wall)}},NOTOP={value:2};
+function recolourable(mat,cU,gU,cat,kU,topU){mat.userData.cat=cat;
+  mat.onBeforeCompile=sh=>{sh.uniforms.tileColor=cU;sh.uniforms.groutColor=gU;sh.uniforms.tileK=kU||K1;sh.uniforms.tileTop=topU||NOTOP;sh.uniforms.plasterC=U.plaster;
+    sh.fragmentShader='uniform vec3 tileColor;\nuniform vec3 groutColor;\nuniform float tileK;\nuniform float tileTop;\nuniform vec3 plasterC;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+      'vec4 tx=texture2D(map,vMapUv);vec3 tc=tileColor*(1.0+tileK*(1.1*tx.r-0.55));float lu=dot(tc,vec3(0.2126,0.7152,0.0722));tc=mix(vec3(lu),tc,0.82+0.36*tx.b);float pl=clamp((vMapUv.y-tileTop)/max(fwidth(vMapUv.y),1e-5)+0.5,0.0,1.0);diffuseColor.rgb*=mix(mix(groutColor,tc,tx.g),plasterC,pl);')
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.92,pl);')
+    .replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\n#if defined(USE_ENVMAP) && defined(RE_IndirectDiffuse)\niblIrradiance*=1.0-pl;\n#endif\n#if defined(USE_ENVMAP) && defined(RE_IndirectSpecular)\nradiance*=1.0-pl;\n#endif');};
   mat.customProgramCacheKey=()=>'recolourable-tile';return mat;}
 const M=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:0.85,metalness:0},o));
 // merge a list of [geometry, position] into one geometry: fewer draw calls, which is what a Quest 1 cares about
@@ -247,20 +259,20 @@ function mergeGeos(list){const keys=['position','normal','uv'];let total=0;
   let off=0;for(const c of parts){const n=c.attributes.position.count;
     keys.forEach(k=>{const a=c.attributes[k];if(a)arr[k].set(a.array,off*(k==='uv'?2:3));});off+=n;c.dispose();}
   keys.forEach(k=>out.setAttribute(k,new THREE.BufferAttribute(arr[k],k==='uv'?2:3)));return out;}
-const TH=RH;   // 2026-12-22: ALL wall tiles run up to the ceiling (they stopped at 200, the top of the glass)
+const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav)
 // rows: the cut row at the floor is chosen so that a joint falls on the underside of the window frame; the next ones then end 0.8 above the
 // top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
 const ROW0=WIN0-2*(TRAV.W+TRAV.J);
 const mosMats=[];   // glazed: these get the room reflection map further down
-const tileM=(w,h,o)=>{const wc=!!(o&&o.wc),u=wc?U.tilewc:U.tile,m=recolourable(M({map:mosaic(w,h,o),roughness:0.2}),u.c,U.tileGrout,wc?'tilewc':'tile',u.k);mosMats.push(m);return m;};
+const tileM=(w,h,o)=>{const wc=!!(o&&o.wc),u=wc?U.tilewc:U.tile,m=recolourable(M({map:mosaic(w,h,o),roughness:0.2}),u.c,U.tileGrout,wc?'tilewc':'tile',u.k,wc?null:U.topTile);mosMats.push(m);return m;};
 // travertine walls: ONE texture per wall length, every wall piece shows its own part of it, so the joints run on across door and window
-const travWall=W=>recolourable(M({map:travTex(W,TH,5,{long:'x',a0:(W-TRAV.L-TRAV.J)/2,c0:ROW0}),roughness:0.62}),U.floor,U.floorGrout,'floor');   // same tile as the floor, so the same colour
+const travWall=W=>recolourable(M({map:travTex(W,TH,5,{long:'x',a0:(W-TRAV.L-TRAV.J)/2,c0:ROW0}),roughness:0.62}),U.floor,U.floorGrout,'trav',null,U.topTrav);   // same tile as the floor, so the same colour
 function wpiece(mat,W,u0,u1,v0,v1,pos,rotY){const m=plane(u1-u0,v1-v0,mat,pos,rotY),uv=m.geometry.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(u0+uv.getX(i)*(u1-u0))/W,(v0+uv.getY(i)*(v1-v0))/TH);uv.needsUpdate=true;return m;}
 const wallT=canvasTex(100,100,3.4,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
   for(let i=0;i<22000;i++){const x=rnd()*w,y=rnd()*h;g.fillStyle=rnd()<0.5?'rgba(0,0,0,0.016)':'rgba(255,255,255,0.022)';g.beginPath();g.arc(x,y,0.08+rnd()*0.18,0,Math.PI*2);g.fill();}});
 wallT.wrapS=wallT.wrapT=THREE.RepeatWrapping;wallT.repeat.set(2,2);
-const paint=M({color:DEF.wall,map:wallT,roughness:0.92});paint.userData.cat='wall';   // plain white (only on hidden faces since the tiles run up to the ceiling)
+const paint=M({color:DEF.wall,map:wallT,roughness:0.92});paint.userData.cat='wall';   // plain white, for hidden faces
 const travNS=travWall(RW),travE=travWall(RD),travW=travWall(RD);   // door + window wall share one (both 207 long); party wall; inner wall
 const white=M({color:'#f7f7f5',roughness:0.25}),black=M({color:'#1d1d1f',roughness:0.45,metalness:0.4});
 const ceramic=M({color:'#fbfbfa',roughness:0.12});
@@ -625,23 +637,33 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
      g.fillStyle='#3a3a3a';g.beginPath();g.arc(4-0.95,cy,0.28,0,Math.PI*2);g.arc(4+0.95,cy,0.28,0,Math.PI*2);g.fill();g.fillStyle='#b9b9b4';g.fillRect(3.6,cy-2.6,0.8,0.45);g.fillRect(3.6,cy+2.15,0.8,0.45);}});
  const sock=new THREE.Mesh(new THREE.BoxGeometry(1,15.5,8),[M({map:t,roughness:0.35}),paint,M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'}),M({color:'#f7f7f4'})]);
  sock.position.set(0.5,103,RD-12);scene.add(sock);}
-// WC box in stick mosaic, switchable separately from the shower (faces: +x,-x,+y,-y,+z,-z)
+// WC box in stick mosaic; a click on it switches its height (2026-12-22)
 // 2026-12-22: the box no longer runs up to the window wall. It stops 10.75 short of it, and that strip is open back to the party wall.
 // The sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge; the cut sticks sit at
-// the niche. The two ends share one tile material, so the extra tiled side costs no extra draw call.
-{const WBW=WB1-WB0,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true}),plain=paint;
- const m=new THREE.Mesh(new THREE.BoxGeometry(20,WBH,WBW),[plain,front,top,plain,end,end]);m.position.set(197,WBH/2,(WB0+WB1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
-// flush plate V&B ViConnect 92249069 (matt chrome) on the front. Sizes from V&B's drawing: 25.3 x 14.5 x 1, corners R2.4; the two buttons, 14.4 and
-// 7.2 wide and 3.6 high with corners R0.6, lie side by side 1.7 in from one long edge. That this is the UPPER edge, and that the wide button is on
-// the left, is my reading of the CAD data, not confirmed by a photo.
-{const rr=(w,h,r,d,y,z,x)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0,false);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2,false);
+// the niche. The two ends share one tile material.
+// Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
+const DYN=[];
+function dyn(geos,mat,pick){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos};scene.add(o);DYN.push(o);return o;}
+const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
+{const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
+ // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
+ const cutV=(g,h)=>{const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*h/WBH);return g;};
+ boxParts.push(dyn(boxGeo(h=>cutV(new THREE.PlaneGeometry(WBW,h),h).rotateY(-Math.PI/2).translate(187,h/2,ZC)),front));
+ boxParts.push(dyn(boxGeo(h=>mergeGeos([[cutV(new THREE.PlaneGeometry(20,h),h).translate(197,h/2,WB1)],[cutV(new THREE.PlaneGeometry(20,h),h).rotateY(Math.PI).translate(197,h/2,WB0)]])),end));
+ boxParts.push(dyn(boxGeo(h=>new THREE.PlaneGeometry(20,WBW).rotateX(-Math.PI/2).translate(197,h,ZC)),top));}
+// flush plate V&B ViConnect 92249069 (matt chrome), on the front of the high box or on top of the low one. Sizes from V&B's drawing: 25.3 x 14.5 x 1,
+// corners R2.4; the two buttons, 14.4 and 7.2 wide and 3.6 high with corners R0.6, lie side by side 1.7 in from one long edge. That this is the UPPER edge
+// (the wall side when it lies on top), and that the wide button is on the left, is my reading of the CAD data, not confirmed by a photo.
+// Drawn about its own centre, facing the room, then put in place; plain greys, because a mirroring metal showed the beige room and came out brown.
+{const rr=(w,h,r,d,y,z,x,col)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0,false);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2,false);
    s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI,false);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5,false);
-   return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:5}).rotateY(-Math.PI/2).translate(x,y,z);};   // extruded towards the room
- const add=(g,m)=>{const o=new THREE.Mesh(g,m);o.castShadow=false;o.receiveShadow=true;scene.add(o);},BY=PLY+7.25-1.7-1.8,L=WCZ-12.65,R=WCZ+12.65,   // seen from the room the window is on the right
-  mc=M({color:'#a6b0ba',roughness:0.45}),mb=M({color:'#b3bdc7',roughness:0.45});   // matt chrome as plain greys: a mirroring metal showed the beige room and came out brown
- add(rr(25.3,14.5,2.4,1,PLY,WCZ,187),mc);
- add(rr(21.98,3.9,0.75,0.03,BY,WCZ,186),M({color:'#3a3d40',roughness:0.6}));                                     // the slot around the buttons
- add(rr(14.4,3.6,0.6,0.12,BY,L+1.77+7.2,186),mb);add(rr(7.2,3.6,0.6,0.12,BY,R-1.77-3.6,186),mb);}
+   const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:5}).rotateY(-Math.PI/2).translate(x,y,z);return [g,col];};
+ const BY=7.25-1.7-1.8,parts=[rr(25.3,14.5,2.4,1,0,0,0,'#a6b0ba'),rr(21.98,3.9,0.75,0.03,BY,0,-1,'#3a3d40'),rr(14.4,3.6,0.6,0.12,BY,-12.65+1.77+7.2,-1,'#b3bdc7'),rr(7.2,3.6,0.6,0.12,BY,12.65-1.77-3.6,-1,'#b3bdc7')];
+ const all=mergeGeos(parts.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
+ for(const [g,hex] of parts){c.set(hex);for(let i=0;i<g.attributes.position.count;i++,off++)c.toArray(col,off*3);}
+ all.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pm=M({vertexColors:true,roughness:0.45});pm.userData.cat='tilewc';
+ const pl=dyn([all.clone().translate(187,PLY,WCZ),all.clone().rotateZ(-Math.PI/2).translate(197,BOXV[1].h,WCZ)],pm);pl.castShadow=false;boxParts.push(pl);}
 // fold-up grab bar (stainless, U-shape) on the party wall beside the WC, shown folded down; axis 35 from WC centre, top 79
 {const GZ=WCZ-35,YT=79,YB=65,XE=132,R=(YT-YB)/2,pts=[];
  for(let i=0;i<=20;i++)pts.push(new THREE.Vector3(203-(203-XE)*i/20,YT,GZ));
@@ -683,24 +705,48 @@ function weaveTex(wcm,hcm,front){return canvasTex(wcm,hcm,10,(g,w,h)=>{
 // on it the seat 8M42S1: 37.4 wide, 43.8 long, 4.2 high (closed 45.7). Both Stone White, a matt off-white; the screen colour is my approximation.
 // Seen from the front the bowl
 // tapers from 37 at the top to 26 at 15 above the floor; seen from the side its front runs back by 12 over that height; the trap hangs to 6.
+let lidMesh=null;
 // a: distance out from the box face, b: sideways from the WC centre. Each ring is a D: straight along the sides, half an ellipse in front.
-{const X0=187,NS=5,NA=14,H0=14.8,H1=41.5,A0=56-43.8,stone=M({color:'#eeebe4',roughness:0.45});
+{const X0=187,NS=5,NA=14,H0=14.8,H1=41.5,A0=56-43.8,stone=M({color:'#eeebe4',roughness:0.45});stone.userData.hit='wc';
  const dring=(w,L,d,h,a0)=>{const r=[],k=a0||0;
    for(let i=0;i<=NS;i++){const a=k+(L-d-k)*i/NS;r.push([a,-(w-0.55*Math.max(0,1-a/(L-d))),h]);}
    for(let i=1;i<NA;i++){const f=Math.PI*i/NA;r.push([L-d+d*Math.sin(f),-w*Math.cos(f),h]);}
    for(let i=NS;i>=0;i--){const a=k+(L-d-k)*i/NS;r.push([a,w-0.55*Math.max(0,1-a/(L-d)),h]);}return r;};
  const loft=(rings,closed,capTop,capBot)=>{const pos=[],idx=[],n=rings[0].length,m=closed?n:n-1;rings.forEach(r=>r.forEach(([a,b,h])=>pos.push(X0-a,h,WCZ+b)));
    for(let k=0;k<rings.length-1;k++)for(let i=0;i<m;i++){const p=k*n+i,q=k*n+(i+1)%n,r=p+n,s=q+n;idx.push(p,q,r,q,s,r);}
-   const cap=(k,up)=>{const b=pos.length/3,c=b+n,r=rings[k];let ca=0;r.forEach(([a,bb,h])=>{ca+=a;pos.push(X0-a,h,WCZ+bb);});pos.push(X0-ca/n,r[0][2],WCZ);   // own vertices, so the cap stays flat
+   const cap=(k,up)=>{const b=pos.length/3,c=b+n,r=rings[k];let ca=0,ch=0;r.forEach(([a,bb,h])=>{ca+=a;ch+=h;pos.push(X0-a,h,WCZ+bb);});pos.push(X0-ca/n,ch/n,WCZ);   // own vertices, so the cap stays flat
      for(let i=0;i<n;i++){const p=b+i,q=b+(i+1)%n;up?idx.push(p,q,c):idx.push(q,p,c);}};
    if(capBot)cap(0,false);if(capTop)cap(rings.length-1,true);
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;};
  const add=(g,mat)=>{const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
  const body=[dring(11.6,42.6,11.6,H0)];
  for(const s of [0.035,0.14,0.3,0.5,0.7,0.88,1])body.push(dring(13+5.5*Math.pow(s,0.8),44+12*Math.pow(s,0.85),13+6.5*s,H0+(H1-H0)*s));
- add(loft(body,false,true,true),stone);
+ add(loft(body,false,false,true),stone);
+ // The bowl is hollow (2026-12-22). Opening 28 x 32, its front edge 4.3 back from the ceramic's front: maker's top view. Front of the inside: read from the maker's
+ // section (the same reading as in the bowl comparison), water 23.8 below the rim. Sides and back are estimated.
+ // oval(): a ring of points seen from the opening's centre in the same directions as the points of the outline it is joined to.
+ const back=(w,h,a0)=>[[a0,w*0.5,h],[a0,0,h],[a0,-w*0.5,h]],dirs=(r,ca)=>r.map(([a,b])=>Math.atan2(b,a-ca));
+ const oval=(AN,af,ab,w,h)=>AN.map(t=>[(af+ab)/2+(af-ab)/2*Math.cos(t),w*Math.sin(t),h]);
+ {const outer=body[body.length-1],rim=outer.concat(back(18.5,H1,0)),AN=dirs(rim,35.7);
+  add(loft([rim,oval(AN,52.1,19.3,14.4,H1),oval(AN,51.8,19.6,14.1,H1-0.25)],true,false,false),stone);
+  // the inside: [depth, front, back, half width]; it gets darker towards the bottom, where less of the room's light arrives
+  const IN=[[0.25,51.8,19.6,14.1,1],[1.3,51.7,19.5,14,0.97],[1.7,53.2,18.6,14.7,0.9],[4.5,53,17.6,14.6,0.92],[7.3,52.4,17,14,0.9],[10,51.1,17,13.2,0.88],[12,49.4,17.4,12.2,0.86],[13.9,46.8,18,10.8,0.83],
+   [15.7,42,18.8,9,0.8],[16.9,36.8,19.6,7.2,0.76],[18.6,34.8,20.2,6.3,0.7],[21.4,33.7,20.8,5.7,0.64],[23.8,32.8,21.2,5.4,0.6]];
+  const g=loft(IN.map(([d,f,b,w])=>oval(AN,f,b,w,H1-d)),true,false,false),col=[];IN.forEach(q=>AN.forEach(()=>col.push(q[4],q[4],q[4])));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));add(g,stone);
+  const wm=M({color:'#b9c6c6',roughness:0.12});wm.userData.hit='wc';
+  const wa=new THREE.Mesh(new THREE.CircleGeometry(1,24).rotateX(-Math.PI/2).scale(5.8,1,5.4).translate(X0-27,H1-23.7,WCZ),wm);wa.receiveShadow=true;scene.add(wa);}
  const lid=[dring(18.3,55.6,19.3,H1,A0+0.2),dring(18.3,55.6,19.3,H1+0.25,A0+0.2),dring(18.7,56,19.5,H1+0.3,A0),dring(18.7,56,19.5,H1+3.6,A0),dring(18.1,55.4,18.9,H1+4.2,A0+0.6)];
- add(loft(lid,true,true,false),stone);                                               // seat and lid as one slab
+ // cover down: seat and cover as one slab. Cover up: the seat ring stays down (2 thick, opening 23 x 28, both assumed) and the cover leans back 8 degrees from upright
+ // [assumed] about a hinge at its back edge; its top then comes to about 86, just under the plate on the front of the high box.
+ const shut=loft(lid,true,true,false),HA=A0+1.5,HH=H1+2.1,ta=98*Math.PI/180;
+ const so=(w,L,d,h,a0)=>{const r=dring(w,L,d,h,a0);return r.concat(back(w-0.5,h,a0));},s0=so(18.7,56,19.5,H1+0.3,A0),SA=dirs(s0,36.5);
+ const ringS=loft([so(18.3,55.6,19.3,H1,A0+0.2),so(18.3,55.6,19.3,H1+0.25,A0+0.2),s0,so(18.7,56,19.5,H1+1.7,A0),so(18.4,55.7,19.2,H1+2,A0+0.3),oval(SA,50.3,21.3,12.1,H1+2),oval(SA,50,21.6,11.8,H1+1.7),oval(SA,50,21.6,11.8,H1+0.2)],true,false,false);
+ const cv=[dring(16.9,54.2,17.7,H1+2.9,A0+2.4),dring(17.3,54.6,18.1,H1+2.3,A0+1.8),dring(18.5,55.8,19.3,H1+2.1,A0+0.2),dring(18.7,56,19.5,H1+2.3,A0),dring(18.7,56,19.5,H1+3.6,A0),dring(18.1,55.4,18.9,H1+4.2,A0+0.6)]
+   .map(r=>r.map(([a,b,h])=>[HA+(a-HA)*Math.cos(ta)-(h-HH)*Math.sin(ta),b,HH+(a-HA)*Math.sin(ta)+(h-HH)*Math.cos(ta)]));
+ const lb=cv.flat(),mm=k=>[Math.min(...lb.map(p=>p[k])),Math.max(...lb.map(p=>p[k]))],[a0,a1]=mm(0),[h0,h1]=mm(2),bx=(a,b,c,d)=>new THREE.BoxGeometry(b-a,d-c,37.4).translate(X0-(a+b)/2,(c+d)/2,WCZ);
+ // for the pointers the seat and the cover are plain blocks
+ lidMesh=dyn([mergeGeos([[ringS],[loft(cv,true,true,true)]]),shut],stone,[mergeGeos([[bx(A0,56,H1,H1+2)],[bx(a0,a1,h0,h1)]]),bx(A0,56,H1,H1+4.2)]);
  const tr=add(new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI/2,Math.PI/2),stone);tr.scale.set(11,8.8,5.4);tr.position.set(X0-23,H0+0.3,WCZ);}   // trap under the bowl
 // shower fittings in brushed steel: drain grate, bar thermostat (centre 45 from door wall, h 105), rail, hose, hand shower
 box(116.4,186.4,0,0.4,5,10,steel,false);   // drain channel along the door wall (2026-12-22), 5 clear of it, 70 long, centred between the glass casing and the flue
@@ -812,8 +858,8 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
    if(plain(m)&&m.isMeshBasicMaterial)return 'vb|'+reg+m.side+(m.toneMapped?1:0);
    if(plain(m)&&m.isMeshStandardMaterial&&m.metalness<=0.4&&m.emissive.getHex()===0)return 'vs|'+reg+m.side+'|'+RB.reduce((a,b)=>Math.abs(b-m.roughness)<Math.abs(a-m.roughness)?b:a);
    return 'm|'+m.uuid;};
- const cut=(g,s,c)=>{const o=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=g.attributes[k],sz=k==='uv'?2:3,arr=new Float32Array(c*sz);if(a)arr.set(a.array.subarray(s*sz,(s+c)*sz));o.setAttribute(k,new THREE.BufferAttribute(arr,sz));}return o;};
- world.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o===skyDome||o===grass||o===mirror||o===gp)return;
+ const cut=(g,s,c)=>{const o=new THREE.BufferGeometry();for(const k of ['position','normal','uv','color']){const a=g.attributes[k];if(k==='color'&&!a)continue;const sz=k==='uv'?2:3,arr=new Float32Array(c*sz);if(a)arr.set(a.array.subarray(s*sz,(s+c)*sz));o.setAttribute(k,new THREE.BufferAttribute(arr,sz));}return o;};
+ world.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o===skyDome||o===grass||o===mirror||o===gp||o.userData.dyn)return;
    const src=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),multi=Array.isArray(o.material);
    if(!src.attributes.normal)src.computeVertexNormals();
    src.applyMatrix4(o.matrixWorld);
@@ -832,13 +878,14 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
    let n=0;list.forEach(u=>n+=u.geo.attributes.position.count);
    const P=new Float32Array(n*3),N=new Float32Array(n*3),UV=new Float32Array(n*2),C=vc?new Float32Array(n*3):null;let off=0;
    for(const u of list){const a=u.geo.attributes,c=a.position.count;P.set(a.position.array,off*3);N.set(a.normal.array,off*3);UV.set(a.uv.array,off*2);
-     if(C){const col=u.mat.color;for(let i=off;i<off+c;i++){C[i*3]=col.r;C[i*3+1]=col.g;C[i*3+2]=col.b;}}
+     if(C){const col=u.mat.color,s=a.color?a.color.array:null;for(let i=off,j=0;i<off+c;i++,j+=3){C[i*3]=col.r*(s?s[j]:1);C[i*3+1]=col.g*(s?s[j+1]:1);C[i*3+2]=col.b*(s?s[j+2]:1);}}
      off+=c;drop.add(u.src);}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(UV,2));
    if(C)g.setAttribute('color',new THREE.BufferAttribute(C,3));
    const mat=!vc?m0:m0.isMeshBasicMaterial?new THREE.MeshBasicMaterial({vertexColors:true,side:m0.side,toneMapped:m0.toneMapped}):new THREE.MeshStandardMaterial({vertexColors:true,side:m0.side,roughness:+k.split('|')[2],metalness:0});
    const fl=k.split('|'),sh=fl[fl.length-2],mesh=new THREE.Mesh(g,mat);mesh.castShadow=sh[0]==='1';mesh.receiveShadow=sh[1]==='1';mesh.renderOrder=+fl[fl.length-1];world.add(mesh);}
  drop.forEach(o=>{o.parent.remove(o);o.geometry.dispose();});
+ DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.material);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
  pickRoot.updateMatrixWorld(true);}
 try{const pm=new THREE.PMREMGenerator(renderer);world.position.set(-RW/2,-120,-RD/2);world.updateMatrixWorld(true);
   const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);steel.envMap=env;steel.envMapIntensity=1.0;steel.needsUpdate=true;
@@ -913,14 +960,14 @@ const cv=renderer.domElement;const ptrs=new Map();let pinch0=0,tap=null,hoverT=0
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   tap=ptrs.size===1&&e.button===0&&!e.shiftKey?{x:e.clientX,y:e.clientY,t:performance.now()}:null;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}});
 cv.addEventListener('pointermove',e=>{
-  if(!ptrs.has(e.pointerId)){                  // just hovering: show a hand over a mosaic you can switch
-    if(e.pointerType==='mouse'){const now=performance.now();if(now-hoverT>80){hoverT=now;cv.style.cursor=isMos(catAt(e.clientX,e.clientY))?'pointer':'';}}return;}
+  if(!ptrs.has(e.pointerId)){                  // just hovering: show a hand over what a click can switch
+    if(e.pointerType==='mouse'){const now=performance.now();if(now-hoverT>80){hoverT=now;cv.style.cursor=OPT[catAt(e.clientX,e.clientY)]?'pointer':'';}}return;}
   const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;anim=null;
   if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6){tap=null;cv.style.cursor='';}
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0>0){zoom(pinch0/d);}pinch0=d;pan(dx/2,dy/2);}
   else if(e.shiftKey||e.buttons===2||e.buttons===4)pan(dx,dy);else rotate(dx,dy);render();});
 cv.addEventListener('pointerup',e=>{const tp=tap;tap=null;ptrs.delete(e.pointerId);pinch0=0;
-  if(tp&&performance.now()-tp.t<700&&Math.hypot(e.clientX-tp.x,e.clientY-tp.y)<=6){const c=catAt(e.clientX,e.clientY);if(isMos(c))toggleMosaic(c);}});
+  if(tp&&performance.now()-tp.t<700&&Math.hypot(e.clientX-tp.x,e.clientY-tp.y)<=6){const c=catAt(e.clientX,e.clientY);if(OPT[c])OPT[c].next();}});
 cv.addEventListener('pointercancel',e=>{tap=null;ptrs.delete(e.pointerId);pinch0=0;});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;
@@ -949,8 +996,8 @@ new ResizeObserver(resize).observe(stage);
 // ---------- WebXR: walk through the room at 1:1 scale (Meta Quest browser etc.) ----------
 const xr=renderer.xr,S=0.01,Y=new THREE.Vector3(0,1,0);
 const btnVR=document.getElementById('btnVR'),vrNote=document.getElementById('vrNote');
-// ---------- the two mosaics: click the shower wall or the WC box (trigger in VR) to switch that surface ----------
-const MOSLBL={tile:'Shower',tilewc:'WC box'},mosSel={tile:0,tilewc:0};
+// ---------- the two mosaics: a click on the shower wall (trigger in VR) switches the shower and the WC box together, the page's buttons each one ----------
+const MOSLBL={tile:'Shower',tilewc:'WC box'},mosSel={tile:MOS0,tilewc:MOS0};
 function isMos(c){return c==='tile'||c==='tilewc';}
 function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%n;mosSel[cat]=i;const v=MOSV[i],nx=MOSV[(i+1)%n];
   U[cat].c.value.set(v.tile);U[cat].k.value=v.k;
@@ -959,7 +1006,22 @@ function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%
     b.setAttribute('aria-label',MOSLBL[cat]+' mosaic: '+v.name+'. Switch to '+nx.name+'.');b.title='Switch to '+nx.name;}
   render();}
 function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
-['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,0);});
+['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,MOS0);});
+// ---------- everything a click or trigger can switch, by the part of the room that is pointed at (see zoneOf) ----------
+const optSel={toptile:0,toptrav:0,box:0,wc:0};
+const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
+const TOPS=['up to the ceiling','stop at 200'],topV=i=>i?GH/TH:2;
+const OPTS={
+  toptile:{label:'Shower tiles',names:TOPS,apply:i=>{U.topTile.value=topV(i);}},
+  toptrav:{label:'Wall tiles',names:TOPS,apply:i=>{U.topTrav.value=topV(i);}},
+  box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
+  wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)}};
+function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
+  const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
+  renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
+const OPT={tile:{tag:()=>{const i=mosSel.tile,v=MOSV[i];return ['Mosaic',v.name,MOSV[(i+1)%MOSV.length].name,v.tile];},next(){const i=mosSel.tile+1;setMosaic('tile',i);setMosaic('tilewc',i);}}};
+Object.keys(OPTS).forEach(k=>{const o=OPTS[k];OPT[k]={tag:()=>[o.label,o.names[optSel[k]],o.names[(optSel[k]+1)%o.names.length],null],next(){setOpt(k,optSel[k]+1);}};
+  const b=document.getElementById('opt-'+k);if(b)b.addEventListener('click',()=>OPT[k].next());setOpt(k,0);});
 
 const ROOM={x0:0.10,x1:RW*S-0.10,z0:0.10,z1:RD*S-0.10};
 const startSpot={x:0.44,z:0.30,face:[0.35,1]};   // you start standing just inside the door, looking towards the window
@@ -988,25 +1050,28 @@ for(let i=0;i<2;i++){
   c.userData={line,dot,lab,labC,labT,labKey:'',src:null,hoverCat:null};
   c.addEventListener('connected',e=>{c.userData.src=e.data;line.visible=true;});     // both hands point: there is nothing to hold any more
   c.addEventListener('disconnected',()=>{c.userData.src=null;line.visible=false;dot.visible=false;lab.visible=false;});
-  c.addEventListener('selectstart',()=>{const u=c.userData;if(isMos(u.hoverCat)){toggleMosaic(u.hoverCat);buzz(c,0.6,50);}});
+  c.addEventListener('selectstart',()=>{const u=c.userData;const o=OPT[u.hoverCat];if(o){o.next();buzz(c,0.6,50);}});
   ctrls.push(c);}
-// small tag at the pointer: which mosaic this surface shows now, and what the trigger switches it to
-function drawTag(u,cat){const i=mosSel[cat],key=cat+i;if(u.labKey===key)return;u.labKey=key;const v=MOSV[i],nx=MOSV[(i+1)%MOSV.length];
-  const g=u.labC.getContext('2d'),W=u.labC.width,H=u.labC.height;
+// small tag at the pointer: how this part of the room is now, and what the trigger switches it to
+function drawTag(u,cat){const [label,now,next,sw]=OPT[cat].tag(),key=cat+now;if(u.labKey===key)return;u.labKey=key;
+  const g=u.labC.getContext('2d'),W=u.labC.width,H=u.labC.height,x=sw?96:22;
   g.clearRect(0,0,W,H);g.fillStyle='rgba(28,31,30,0.92)';g.beginPath();
   if(g.roundRect)g.roundRect(0,0,W,H,14);else g.rect(0,0,W,H);
   g.fill();
-  g.fillStyle=v.tile;g.fillRect(14,22,68,68);g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=2.5;g.strokeRect(15,23,66,66);
+  if(sw){g.fillStyle=sw;g.fillRect(14,22,68,68);g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=2.5;g.strokeRect(15,23,66,66);}
   g.fillStyle='#ffffff';g.font='600 34px system-ui,sans-serif';g.textAlign='left';g.textBaseline='alphabetic';
-  g.fillText(MOSLBL[cat]+': '+v.name,96,52);
-  g.fillStyle='#d6dad6';g.font='28px system-ui,sans-serif';g.fillText('trigger: '+nx.name,96,94);
+  g.fillText(label+': '+now,x,52,W-x-14);
+  g.fillStyle='#d6dad6';g.font='28px system-ui,sans-serif';g.fillText('trigger: '+next,x,94,W-x-14);
   u.labT.needsUpdate=true;}
 const _o=new THREE.Vector3(),_d=new THREE.Vector3(),_mp=new THREE.Vector3(),_pm=new THREE.Matrix4(),_fr=new THREE.Frustum();
-function catOf(hit){const m=hit.object.material;return m&&m.userData?m.userData.cat||null:null;}
+// which part of the room a ray has hit: the tiles above the glass (200) are a zone of their own; on the travertine, where nothing else can be
+// clicked, that zone starts 20 lower, so that it is easier to hit
+function zoneOf(hit){const m=hit.object.material,c=m&&m.userData?m.userData.cat||m.userData.hit||null:null,y=hit.point.y/pickRoot.scale.y;
+  return c==='tile'&&y>GH?'toptile':c==='trav'&&y>GH-20?'toptrav':c==='tilewc'?'box':c;}
 // what is under a point of the page's canvas (mouse or finger)
 function catAt(cx,cy){if(xr.isPresenting)return null;const r=cv.getBoundingClientRect();
   _ndc.set((cx-r.left)/r.width*2-1,1-(cy-r.top)/r.height*2);camera.updateMatrixWorld();mray.setFromCamera(_ndc,camera);
-  const h=mray.intersectObjects(pickExact,false);return h.length?catOf(h[0]):null;}
+  const h=mray.intersectObjects(pickExact,false);return h.length?zoneOf(h[0]):null;}
 let xrN=0;
 const fps={n:0,t:0,slow:0,last:0,skip:0};   // frame-rate tally of the VR session, shown on the page afterwards
 function xrFrame(time){
@@ -1019,8 +1084,8 @@ function xrFrame(time){
     if((xrN&1)!==i)return;                       // one controller per frame: two pointers for the cost of one ray
     _o.setFromMatrixPosition(c.matrixWorld);_d.set(0,0,-1).transformDirection(c.matrixWorld);ray.set(_o,_d);ray.far=8;
     const hw=ray.intersectObjects(pickFast,false);let len=0.3;u.hoverCat=null;
-    if(hw.length){len=hw[0].distance;u.hoverCat=catOf(hw[0]);}
-    const on=isMos(u.hoverCat);
+    if(hw.length){len=hw[0].distance;u.hoverCat=zoneOf(hw[0]);}
+    const on=!!OPT[u.hoverCat];
     u.line.visible=true;u.line.scale.z=len;u.dot.visible=on;u.dot.position.set(0,0,-len);
     if(on){drawTag(u,u.hoverCat);const sc=Math.max(0.8,Math.min(3,len/0.35));u.lab.visible=true;u.lab.scale.setScalar(sc);u.lab.position.set(0,0.055*sc,-len+0.012);}
     else u.lab.visible=false;});
@@ -1062,14 +1127,14 @@ function vrState(ok,msg){btnVR.disabled=!ok;vrNote.textContent=msg;}
 (async()=>{
   if(!('xr' in navigator)){vrState(false,window.isSecureContext?'VR: this browser has no WebXR. Open the page in the Meta Quest browser.':'VR: WebXR only works on an https page.');return;}
   try{const ok=await navigator.xr.isSessionSupported('immersive-vr');
-    vrState(ok,ok?'VR headset found. Press Enter VR and put the headset on; point at the shower wall or the WC box and pull the trigger to switch mosaic.':'VR: no headset found in this browser. Open the page in the Meta Quest browser.');}
+    vrState(ok,ok?'VR headset found. Press Enter VR and put the headset on; point at the tiles, the toilet box or the toilet and pull the trigger to switch them.':'VR: no headset found in this browser. Open the page in the Meta Quest browser.');}
   catch(e){vrState(false,'VR is blocked here because this page runs inside a frame without VR permission ('+e.name+'). Open the standalone copy in the Quest browser.');}
 })();
 
 // on a touch screen there are no keys and little room: a shorter hint
-if(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<560)document.getElementById('hint').textContent='Drag to look around · pinch to move · tap the shower wall or the WC box to switch mosaic';
+if(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<560)document.getElementById('hint').textContent='Drag to look around · pinch to move · tap the tiles, the toilet box or the toilet to switch them';
 const v0=views.dollhouse;setCam(v0.pos,v0.tgt,v0.fov,false);resize();
-window.__bath={goView,views,render,placeAt,jumpTo,dolly,world,setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,catAt,ctrls,U,paint,camera,scene,renderer,mirror,
+window.__bath={goView,views,render,placeAt,jumpTo,dolly,world,setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,setOpt,optSel,OPT,drawTag,zoneOf,catAt,ctrls,U,paint,camera,scene,renderer,mirror,
   pickList:()=>pickFast,pickExact,mirrorPass:cam=>{if(!mirrorSeen(cam))return false;mirror.userData.prepare(renderer,scene,cam);return true;}};
 })();
 </script>
