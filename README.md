@@ -2,4 +2,6 @@
 
 Open https://borisvschmid.github.io/automatic-spoon/ in the Meta Quest browser and press **Enter VR**.
 
-In VR: walk around for real. Point either controller at the shower wall or at the WC box and pull the trigger to switch that mosaic between deep blue and light blue-green.
+The page has two rooms: the bathroom and the downstairs toilet. Pick one with the buttons (or open https://borisvschmid.github.io/automatic-spoon/#toilet); VR starts in the room that is shown. To change rooms in VR, point through the open door and pull the trigger.
+
+In VR: walk around for real. Point either controller at the shower wall or at the WC box and pull the trigger to switch that mosaic between deep blue and light blue-green. In the toilet, the trigger moves the hand basin between the party wall (tap left) and the staircase wall (tap right).
