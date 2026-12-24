@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bathroom 1.02 in 3D</title>
-<meta name="claude:search" content="Interactive 3D model of a small bathroom, drawn to scale in centimetres. Drag to look around, walk with the keys, jump to three preset views, or enter VR on a headset. It shows a walk-in shower in stick mosaic behind a reeded glass screen in a stainless frame, travertine floor and wall tiles, a wall-hung toilet and a robinia counter with a basin. Click the shower wall to switch between a deep blue and a light blue-green mosaic, the tiles near the ceiling to change how high they run, the toilet box to change its height, and the toilet to open or close its cover. A room planner and walkthrough.">
+<meta name="claude:search" content="Interactive 3D model of a small bathroom and a separate downstairs toilet, drawn to scale in centimetres; a button switches between the two rooms. Drag to look around, walk with the keys, or enter VR on a headset. It shows a walk-in shower in stick mosaic, travertine tiles, a wall-hung toilet and a wooden counter with a basin; the toilet room has green mosaic to 150 and a small hand basin. Click tiles, toilet, box, taps or the hand basin to switch variants. A room planner and walkthrough.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -45,6 +45,7 @@ button:focus-visible,.toggle:focus-within{outline:2px solid var(--accent);outlin
 .mos .nm:first-child{padding-left:5px}
 .mos .sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.28);flex:none}
 .card p.note{margin:10px 0 0;color:var(--muted);font-size:.88rem}
+.group[hidden]{display:none}
 .hint{position:absolute;left:10px;bottom:10px;font-size:.78rem;color:#3d4542;background:rgba(255,255,255,.82);padding:4px 9px;border-radius:6px;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
@@ -58,13 +59,23 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 
 <div class="wrap">
   <header>
-    <h1>Bathroom 1.02 in 3D</h1>
-    <p class="sub">To scale in cm, as the design stood on 22 December 2026. Drag to look around, pick a view to jump, click the tiles, the toilet box or the toilet to switch them.</p>
+    <h1>Bathroom 1.02 and downstairs toilet in 3D</h1>
+    <p class="sub">To scale in cm; the bathroom as designed on 22 December 2026, the toilet on 24 December. Pick a room, drag to look around, pick a view to jump, click things to switch them.</p>
   </header>
 
   <div class="stage" id="stage">
     <div class="bar">
-      <div class="group" role="group" aria-label="Views">
+      <div class="group" role="group" aria-label="Room">
+        <button type="button" data-room="bath" aria-pressed="true">Bathroom</button>
+        <button type="button" data-room="toilet" aria-pressed="false">Downstairs toilet</button>
+      </div>
+      <div class="group" role="group" aria-label="Views of the downstairs toilet" data-views="toilet" hidden>
+        <button type="button" data-view="t-top" aria-pressed="false">From above</button>
+        <button type="button" data-view="t-door" aria-pressed="false">From the door</button>
+        <button type="button" data-view="t-seat" aria-pressed="false">On the toilet</button>
+        <button type="button" data-view="t-basin" aria-pressed="false">At the basin</button>
+      </div>
+      <div class="group" role="group" aria-label="Views of the bathroom" data-views="bath">
         <button type="button" data-view="door" aria-pressed="false">From the door</button>
         <button type="button" data-view="shower" aria-pressed="false">In the shower</button>
         <button type="button" data-view="basin" aria-pressed="false">At the basin</button>
@@ -113,6 +124,22 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       </dl>
     </section>
     <section class="card">
+      <h2>Downstairs toilet</h2>
+      <dl>
+        <dt>Room</dt><dd>100 × 126, ceiling 236; the wall behind the toilet is the new one, 43 further towards the front door</dd>
+        <dt>Tiles</dt><dd>the light blue-green stick mosaic up to 150: ten whole rows and a strip of 4.5 at the floor; ten rows alone would end at 145.5</dd>
+        <dt>Floor</dt><dd>drawn with the bathroom's travertine; nothing chosen yet</dd>
+        <dt>WC</dt><dd>Villeroy &amp; Boch Subway 2.0, same as upstairs, centre 50 from both side walls, 50 free in front</dd>
+        <dt>WC box</dt><dd>full width up to the shaft, 20 deep, 115 high, for the 112 high ViConnect frame; buttons on the front, centre 99 high</dd>
+        <dt>Pipe shaft</dt><dd>21 × 31, floor to ceiling, in the corner of the party wall and the new wall</dd>
+        <dt>Ledge</dt><dd>5 deep, 30 high along the party wall, over the cold water pipe</dd>
+        <dt>Basin place</dt><dd><button type="button" class="mos" id="opt-sink"><span class="nm">party wall</span></button></dd>
+        <dt>Basin</dt><dd>Wiesbaden Rhea mini 32.3496, 36 × 18 × 9, rim at 85 (height assumed); <span id="sinktxt">tap on the left</span></dd>
+        <dt>Tap</dt><dd>Villeroy &amp; Boch O.novo TVW10400200061, cold water, chrome: 13.1 high, outlet 11.7 out and 8.5 above the rim</dd>
+      </dl>
+      <p class="note">Not drawn, because nothing is chosen: mirror, paper holder, light switch, extraction. The lamp and the hall outside the door are placeholders.</p>
+    </section>
+    <section class="card">
       <h2>Tiles</h2>
       <dl>
         <dt>Floor and walls</dt><dd>Aleluia Pure Travertine Ivory, 44.3 × 88.8, matt</dd>
@@ -148,6 +175,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
         <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
+        <li>To change rooms in VR, point through the open door and pull the trigger. VR starts in the room that is picked on the page.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
     </section>
@@ -172,7 +200,7 @@ THREE.ShaderChunk.shadowmap_pars_fragment=THREE.ShaderChunk.shadowmap_pars_fragm
   'shadow = mix( mix( texture2DCompare( shadowMap, sB, shadowCoord.z ), texture2DCompare( shadowMap, sB + vec2( sT.x, 0.0 ), shadowCoord.z ), sF.x ),\n'+
   'mix( texture2DCompare( shadowMap, sB + vec2( 0.0, sT.y ), shadowCoord.z ), texture2DCompare( shadowMap, sB + sT, shadowCoord.z ), sF.x ), sF.y );');
 stage.insertBefore(renderer.domElement,stage.firstChild);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
+let scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
 
 // ---------- room constants (cm): x east, y up, z south ----------
 const RW=207,RD=233,RH=231,GX=112,GLEN=100,GH=200,WCZ=193,BZ=168,WIN0=79,WIN1=212;
@@ -243,7 +271,7 @@ const MOSV=[{name:'deep blue',tile:'#2b7698',k:1},{name:'light blue-green',tile:
 const MOS0=1;   // the page opens with the light blue-green one (2026-12-22)
 const K1={value:1},mosU=()=>({c:{value:new THREE.Color(MOSV[MOS0].tile)},k:{value:MOSV[MOS0].k}});
 // 'tile' = shower walls, 'tilewc' = the WC box: each has its own colour, so they can be compared side by side
-const U={tile:mosU(),tilewc:mosU(),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)},
+const U={tile:mosU(),tilewc:mosU(),tiledn:mosU(),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)},
   // how far up the tiles run, as a fraction of the wall height; 2 = no limit. Above it the same wall is shown as white plaster, so switching costs no extra geometry or draw call
   topTile:{value:2},topTrav:{value:2},plaster:{value:new THREE.Color(DEF.wall)}},NOTOP={value:2};
 function recolourable(mat,cU,gU,cat,kU,topU){mat.userData.cat=cat;
@@ -261,6 +289,10 @@ function mergeGeos(list){const keys=['position','normal','uv'];let total=0;
   let off=0;for(const c of parts){const n=c.attributes.position.count;
     keys.forEach(k=>{const a=c.attributes[k];if(a)arr[k].set(a.array,off*(k==='uv'?2:3));});off+=n;c.dispose();}
   keys.forEach(k=>out.setAttribute(k,new THREE.BufferAttribute(arr[k],k==='uv'?2:3)));return out;}
+// the same for a list of [geometry, colour]: one mesh with a colour per part
+function tinted(L){const all=mergeGeos(L.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
+  for(const [g,hex] of L){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
+  all.setAttribute('color',new THREE.BufferAttribute(col,3));return all;}
 const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav); the travertine also at 207
 // rows: the cut row at the floor is chosen so that a joint falls on the underside of the window frame; the next ones then end 0.8 above the
 // top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
@@ -667,8 +699,9 @@ const mirror=makeMirror(CAB.w-6,CAB.h-6,512);mirror.position.set(19.4,(CAB.y0+CA
 // The sticks on the top are counted from the shower end, like the columns on the front, so their joints meet at the edge; the cut sticks sit at
 // the niche. The two ends share one tile material.
 // Nothing here is batched with the rest of the room: DYN holds the meshes that change, each with the shapes it can take.
-const DYN=[];
-function dyn(geos,mat,pick,zone){const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
+let DYN=[];
+function dyn(geos,mat,pick,zone,T){if(T)new Set([...geos,...(pick||[])]).forEach(g=>g.applyMatrix4(T));   // T: puts something drawn for the bathroom in its place in the other room
+  const o=new THREE.Mesh(geos[0],mat);o.castShadow=true;o.receiveShadow=true;o.userData.dyn={geos,pick:pick||geos,hit:zone?new THREE.MeshBasicMaterial():mat};if(zone)o.userData.dyn.hit.userData.hit=zone;scene.add(o);DYN.push(o);return o;}
 // basin tap: four to choose from. 0 and 1 come out of the wall (WALLTAP, below). 2 and 3 stand on the counter where the basin narrows, 7 from the wall and 14 towards the door from the waste (my placement), spout to the waste.
 // 2: GROHE Essence L-size (chrome) after its dimension drawing: 24.4 high, outlet 12.7 out and 21.1 up, base 4.8 across, lever side at most 10 out. The outline
 // of the body is measured in the drawing; the height of the lever's axis (6.7) is read from the photo. The body is set with the lever along the wall towards the
@@ -687,9 +720,6 @@ let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vert
  cyl(1.84,0.5,4.5,CH);cyl(1.78,4.5,4.58,DK);cyl(1.99,4.58,7.4,CH);
  add(new THREE.CylinderGeometry(0.33,0.33,5.6,10).translate(0,11.2,-6.65),CH);add(new THREE.CylinderGeometry(0.41,0.41,1.3,10).translate(0,13.5,-6.65),CH);
  [['#d2453a',-0.25],['#2b78bd',0.35]].forEach(([c,t])=>add(new THREE.BoxGeometry(0.5,0.02,0.09).translate(0,1.85,0).rotateZ(-t).translate(0,6.7,-4.25),c));
- const tinted=L=>{const all=mergeGeos(L.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
-  for(const [g,hex] of L){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
-  all.setAttribute('color',new THREE.BufferAttribute(col,3));return all;};
  // 1: BWS Colorato, chrome, wall-mounted. From its dimension drawing: 12 between spout and lever (lever to the right), spout 2.4, its collar 3.17 and the lever body 4.78
  // across. The drawing is not to scale with its own 227, so the reach comes from the photo (camera fitted to the round plates, 2 px off on average): outlet 16.0 out of
  // the tile, lever body 6.7 out, lever 8 below the axis. 227 is then the length including about 5.5 behind the tile face. Spout straight above the waste's line;
@@ -732,14 +762,12 @@ const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
 // corners R2.4; the two buttons, 14.4 and 7.2 wide and 3.6 high with corners R0.6, lie side by side 1.7 in from one long edge. That this is the UPPER edge
 // (the wall side when it lies on top), and that the wide button is on the left, is my reading of the CAD data, not confirmed by a photo.
 // Drawn about its own centre, facing the room, then put in place; plain greys, because a mirroring metal showed the beige room and came out brown.
+let plateGeo=null;
 {const rr=(w,h,r,d,y,z,x,col)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0,false);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2,false);
    s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI,false);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5,false);
    const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:5}).rotateY(-Math.PI/2).translate(x,y,z);return [g,col];};
  const BY=7.25-1.7-1.8,parts=[rr(25.3,14.5,2.4,1,0,0,0,'#a6b0ba'),rr(21.98,3.9,0.75,0.03,BY,0,-1,'#3a3d40'),rr(14.4,3.6,0.6,0.12,BY,-12.65+1.77+7.2,-1,'#b3bdc7'),rr(7.2,3.6,0.6,0.12,BY,12.65-1.77-3.6,-1,'#b3bdc7')];
- const all=mergeGeos(parts.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
- for(const [g,hex] of parts){c.set(hex);for(let i=0;i<g.attributes.position.count;i++,off++)c.toArray(col,off*3);}
- all.setAttribute('color',new THREE.BufferAttribute(col,3));
- const pm=M({vertexColors:true,roughness:0.45});pm.userData.cat='tilewc';
+ const all=plateGeo=tinted(parts),pm=M({vertexColors:true,roughness:0.45});pm.userData.cat='tilewc';
  const pl=dyn([all.clone().translate(187,PLY,WCZ),all.clone().rotateZ(-Math.PI/2).translate(197,BOXV[1].h,WCZ)],pm);pl.castShadow=false;boxParts.push(pl);}
 // fold-up support bar beside the WC: V&B ViCare Function 92172668, white, chosen on 2026-12-22. Three states: down, folded up and gone (it does not lift off
 // without tools; gone is there to compare). From V&B's sheet: 85 long, wall plate 10 x 28 and 1.5 thick, tube 3.2; the 17.7 and 20.0 on that sheet are read as the
@@ -797,9 +825,10 @@ function weaveTex(wcm,hcm,front){return canvasTex(wcm,hcm,10,(g,w,h)=>{
 // on it the seat 8M42S1: 37.4 wide, 43.8 long, 4.2 high (closed 45.7). Both Stone White, a matt off-white; the screen colour is my approximation.
 // Seen from the front the bowl
 // tapers from 37 at the top to 26 at 15 above the floor; seen from the side its front runs back by 12 over that height; the trap hangs to 6.
-let lidMesh=null;
+const lids=[];
 // a: distance out from the box face, b: sideways from the WC centre. Each ring is a D: straight along the sides, half an ellipse in front.
-{const X0=187,NS=5,NA=14,H0=14.8,H1=41.5,A0=56-43.8,stone=M({color:'#eeebe4',roughness:0.45});stone.userData.hit='wc';
+function subway(T){const grp=new THREE.Group();if(T)grp.applyMatrix4(T);scene.add(grp);
+ const X0=187,NS=5,NA=14,H0=14.8,H1=41.5,A0=56-43.8,stone=M({color:'#eeebe4',roughness:0.45});stone.userData.hit='wc';
  const dring=(w,L,d,h,a0)=>{const r=[],k=a0||0;
    for(let i=0;i<=NS;i++){const a=k+(L-d-k)*i/NS;r.push([a,-(w-0.55*Math.max(0,1-a/(L-d))),h]);}
    for(let i=1;i<NA;i++){const f=Math.PI*i/NA;r.push([L-d+d*Math.sin(f),-w*Math.cos(f),h]);}
@@ -810,7 +839,7 @@ let lidMesh=null;
      for(let i=0;i<n;i++){const p=b+i,q=b+(i+1)%n;up?idx.push(p,q,c):idx.push(q,p,c);}};
    if(capBot)cap(0,false);if(capTop)cap(rings.length-1,true);
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;};
- const add=(g,mat)=>{const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
+ const add=(g,mat)=>{const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;grp.add(m);return m;};
  const body=[dring(11.6,42.6,11.6,H0)];
  for(const s of [0.035,0.14,0.3,0.5,0.7,0.88,1])body.push(dring(13+5.5*Math.pow(s,0.8),44+12*Math.pow(s,0.85),13+6.5*s,H0+(H1-H0)*s));
  add(loft(body,false,false,true),stone);
@@ -827,7 +856,7 @@ let lidMesh=null;
   const g=loft(IN.map(([d,f,b,w])=>oval(AN,f,b,w,H1-d)),true,false,false),col=[];IN.forEach(q=>AN.forEach(()=>col.push(q[4],q[4],q[4])));
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));add(g,stone);
   const wm=M({color:'#b9c6c6',roughness:0.12});wm.userData.hit='wc';
-  const wa=new THREE.Mesh(new THREE.CircleGeometry(1,24).rotateX(-Math.PI/2).scale(5.8,1,5.4).translate(X0-27,H1-23.7,WCZ),wm);wa.receiveShadow=true;scene.add(wa);}
+  const wa=new THREE.Mesh(new THREE.CircleGeometry(1,24).rotateX(-Math.PI/2).scale(5.8,1,5.4).translate(X0-27,H1-23.7,WCZ),wm);wa.receiveShadow=true;grp.add(wa);}
  const lid=[dring(18.3,55.6,19.3,H1,A0+0.2),dring(18.3,55.6,19.3,H1+0.25,A0+0.2),dring(18.7,56,19.5,H1+0.3,A0),dring(18.7,56,19.5,H1+3.6,A0),dring(18.1,55.4,18.9,H1+4.2,A0+0.6)];
  // cover down: seat and cover as one slab. Cover up: the seat ring stays down (2 thick, opening 23 x 28, both assumed) and the cover leans back 8 degrees from upright
  // [assumed] about a hinge at its back edge; its top then comes to about 86, just under the plate on the front of the high box.
@@ -838,8 +867,9 @@ let lidMesh=null;
    .map(r=>r.map(([a,b,h])=>[HA+(a-HA)*Math.cos(ta)-(h-HH)*Math.sin(ta),b,HH+(a-HA)*Math.sin(ta)+(h-HH)*Math.cos(ta)]));
  const lb=cv.flat(),mm=k=>[Math.min(...lb.map(p=>p[k])),Math.max(...lb.map(p=>p[k]))],[a0,a1]=mm(0),[h0,h1]=mm(2),bx=(a,b,c,d)=>new THREE.BoxGeometry(b-a,d-c,37.4).translate(X0-(a+b)/2,(c+d)/2,WCZ);
  // for the pointers the seat and the cover are plain blocks
- lidMesh=dyn([mergeGeos([[ringS],[loft(cv,true,true,true)]]),shut],stone,[mergeGeos([[bx(A0,56,H1,H1+2)],[bx(a0,a1,h0,h1)]]),bx(A0,56,H1,H1+4.2)]);
+ lids.push(dyn([mergeGeos([[ringS],[loft(cv,true,true,true)]]),shut],stone,[mergeGeos([[bx(A0,56,H1,H1+2)],[bx(a0,a1,h0,h1)]]),bx(A0,56,H1,H1+4.2)],null,T));
  const tr=add(new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI/2,Math.PI/2),stone);tr.scale.set(11,8.8,5.4);tr.position.set(X0-23,H0+0.3,WCZ);}   // trap under the bowl
+subway(null);
 // shower fittings in brushed steel: drain grate, bar thermostat (centre 45 from door wall, h 105), rail, hose, hand shower
 box(116.4,186.4,0,0.4,5,10,steel,false);   // drain channel along the door wall (2026-12-22), 5 clear of it, 70 long, centred between the glass casing and the flue
 {const C=(r,len,x,y,z,ax)=>{const g=new THREE.CylinderGeometry(r,r,len,16);if(ax==='z')g.rotateX(Math.PI/2);if(ax==='x')g.rotateZ(Math.PI/2);const m=new THREE.Mesh(g,steel);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;};
@@ -935,18 +965,19 @@ const dl=new THREE.DirectionalLight('#f3f1e8',0.58);dl.position.set(120,330,RD+2
 dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-200,right:200,top:200,bottom:-200,near:10,far:900});dl.shadow.bias=-0.0005;scene.add(dl);
 
 // all room geometry lives in one group (cm); in VR it is scaled to metres
-const world=new THREE.Group();while(scene.children.length)world.add(scene.children[0]);scene.add(world);
+let world=new THREE.Group();while(scene.children.length)world.add(scene.children[0]);scene.add(world);
 // ---------- static batching (2026-12-09) ----------
 // A standalone headset is bound by draw calls, and the room came to about 140 of them per eye. Everything that never moves is merged into
 // one mesh per material; plain materials that differ only in colour share one vertex-coloured material (roughness rounded to five steps),
 // split into the room and the landing so that each can still be skipped when it is out of sight.
 // The parts stay behind unrendered as the pick list: exact shapes for the mouse, and for the VR pointers a lighter set in which the
 // finely curved shapes are boxes and the thin tubes are left out (one ray a frame used to cost more than all the rest of the frame's script).
-const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
-{world.updateMatrixWorld(true);
+// far: is a part (its box) outside the room, that is in the landing or the hall?
+function batch(world,DYN,far){const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
+ world.updateMatrixWorld(true);
  const P0=THREE.Material.prototype.onBeforeCompile,RB=[0.12,0.25,0.45,0.6,0.9],groups=new Map(),drop=new Set();
  const plain=m=>!m.map&&!m.normalMap&&!m.envMap&&!m.transparent&&m.alphaTest===0&&m.onBeforeCompile===P0&&!m.userData.cat&&!m.userData.thru;
- const keyOf=(m,z)=>{const reg=z<-5?'N':'R';
+ const keyOf=(m,b)=>{const reg=far(b)?'N':'R';
    if(plain(m)&&m.isMeshBasicMaterial)return 'vb|'+reg+m.side+(m.toneMapped?1:0);
    if(plain(m)&&m.isMeshStandardMaterial&&m.metalness<=0.4&&m.emissive.getHex()===0)return 'vs|'+reg+m.side+'|'+RB.reduce((a,b)=>Math.abs(b-m.roughness)<Math.abs(a-m.roughness)?b:a);
    return 'm|'+m.uuid;};
@@ -957,7 +988,7 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
    src.applyMatrix4(o.matrixWorld);
    const parts=multi?src.groups.map(g=>[g.start,g.count,o.material[g.materialIndex]]):[[0,src.attributes.position.count,o.material]];
    for(const [s,c,mat] of parts){const geo=cut(src,s,c);geo.computeBoundingBox();
-     const k=keyOf(mat,(geo.boundingBox.min.z+geo.boundingBox.max.z)/2)+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+o.renderOrder;
+     const k=keyOf(mat,geo.boundingBox)+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+o.renderOrder;
      if(!groups.has(k))groups.set(k,[]);groups.get(k).push({geo,mat,src:o,whole:!multi,tube:o.geometry.type==='TubeGeometry'});}
    src.dispose();});
  for(const [k,list] of groups){const vc=k[0]==='v',m0=list[0].mat,keep=list.length===1&&list[0].whole&&!vc;
@@ -975,16 +1006,115 @@ const pickRoot=new THREE.Group(),pickExact=[],pickFast=[];
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(UV,2));
    if(C)g.setAttribute('color',new THREE.BufferAttribute(C,3));
    const mat=!vc?m0:m0.isMeshBasicMaterial?new THREE.MeshBasicMaterial({vertexColors:true,side:m0.side,toneMapped:m0.toneMapped}):new THREE.MeshStandardMaterial({vertexColors:true,side:m0.side,roughness:+k.split('|')[2],metalness:0});
-   const fl=k.split('|'),sh=fl[fl.length-2],mesh=new THREE.Mesh(g,mat);mesh.castShadow=sh[0]==='1';mesh.receiveShadow=sh[1]==='1';mesh.renderOrder=+fl[fl.length-1];world.add(mesh);}
+   const fl=k.split('|'),sh=fl[fl.length-2],mesh=new THREE.Mesh(g,mat);mesh.castShadow=sh[0]==='1';mesh.receiveShadow=sh[1]==='1';mesh.renderOrder=+fl[fl.length-1];mesh.userData.far=fl[1][0]==='N';world.add(mesh);}
  drop.forEach(o=>{o.parent.remove(o);o.geometry.dispose();});
  DYN.forEach(o=>{const pm=new THREE.Mesh(o.userData.dyn.pick[0],o.userData.dyn.hit);o.userData.dyn.mesh=pm;pickRoot.add(pm);pickExact.push(pm);pickFast.push(pm);});
- pickRoot.updateMatrixWorld(true);}
+ pickRoot.updateMatrixWorld(true);return {pickRoot,pickExact,pickFast};}
+let {pickRoot,pickExact,pickFast}=batch(world,DYN,b=>(b.min.z+b.max.z)/2<-5);
 try{const pm=new THREE.PMREMGenerator(renderer);world.position.set(-RW/2,-120,-RD/2);world.updateMatrixWorld(true);
   const env=pm.fromScene(scene,0.02,1,9000).texture;world.position.set(0,0,0);world.updateMatrixWorld(true);[steel,chrome,brushed].forEach(m=>{m.envMap=env;m.envMapIntensity=1.0;m.needsUpdate=true;});
   mosMats.forEach(m=>{m.envMap=env;m.envMapIntensity=0.22;m.needsUpdate=true;});pm.dispose();}
 catch(e){world.position.set(0,0,0);[steel,brushed].forEach(m=>{m.roughness=0.5;m.metalness=0.6;});}
 // nothing in the room moves: fix every matrix once instead of rebuilding some two hundred of them in each pass
 world.updateMatrixWorld(true);world.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false;});
+// ========== second room: the downstairs toilet (2026-12-24) ==========
+// Its own scene with its own lamp, so that only one room is ever drawn. Same axes as the bathroom: x east to the party wall, z south to the street.
+// The origin is the corner of the hall wall (with the door) and the staircase wall. 100 x 126 inside, ceiling 236. The toilet hangs on the new wall (z=126)
+// and faces the stairs. The materials, the toilet and the flush plate are the bathroom's own; T moves something drawn for the bathroom's WC to its place here.
+const TL={W:100,D:126,H:236,TOP:150,KX:79,KZ:94.8,BZ:106,LX:95,LZ:37,LH:30,DZ0:2,DZ1:81};   // KX, KZ: corner of the pipe shaft; BZ: front of the WC box; LX, LZ, LH: ledge; DZ: door opening
+const ROOMS={bath:{name:'bathroom',other:'toilet',view:'door',scene,world,pickRoot,pickExact,pickFast,w:RW,d:RD,h:RH,out:(x,z)=>z<-3,spot:{x:0.44,z:0.30,face:[0.35,1]}}};   // spot: where you stand in VR, just inside the door
+let room='bath',spotT=null;const sinkParts=[];
+{seed=20261224;wseed=1224;DYN=[];scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
+ const {W,D,H,TOP,KX,KZ,BZ:FZ,LX,LZ,LH,DZ0,DZ1}=TL,Q=Math.PI/2,T=new THREE.Matrix4().makeRotationY(-Q).setPosition(WCZ+W/2,0,FZ-187);
+ // tiles up to 150: one picture for all walls, 250 wide, each wall shows its own part. Rows are counted from the top: ten whole sticks and a strip of 4.5 at the floor.
+ const AW=250,mosT=recolourable(M({map:mosaic(AW,TOP,{fromTop:true}),roughness:0.2}),U.tiledn.c,U.tileGrout,null,U.tiledn.k,null);
+ const tp=(u0,w,y0,y1,pos,rotY,v0)=>{const m=plane(w,y1-y0,mosT,pos,rotY),uv=m.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(u0+uv.getX(i)*w)/AW,((v0===undefined?y0:v0)+uv.getY(i)*(y1-y0))/TOP);m.castShadow=true;return m;};
+ tp(0,W,0,TOP,[W/2,TOP/2,0],0);                                             // staircase wall
+ tp(W,KZ,0,TOP,[W,TOP/2,KZ/2],-Q);                                          // party wall
+ tp(W+KZ,W-KX,0,TOP,[(KX+W)/2,TOP/2,KZ],2*Q);tp(W+KZ+W-KX,D-KZ,0,TOP,[KX,TOP/2,(KZ+D)/2],-Q);   // pipe shaft: front and side
+ tp(20*MOS.PX,KX,BOXV[0].h,TOP,[KX/2,(BOXV[0].h+TOP)/2,D],2*Q);             // new wall above the box
+ tp(4*MOS.PX,D-DZ1-4,0,TOP,[0,TOP/2,(DZ1+4+D)/2],Q);                        // hall wall beside the door
+ tp(20*MOS.PX,KX,0,BOXV[0].h,[KX/2,BOXV[0].h/2,FZ],2*Q);                    // WC box: front and top
+ tp(30*MOS.PX,KX,0,D-FZ,[KX/2,BOXV[0].h,(FZ+D)/2],0,TOP-(D-FZ)).rotation.x=-Q;
+ tp(W+LZ,KZ-LZ,0,LH,[LX,LH/2,(LZ+KZ)/2],-Q);tp(2*MOS.PX,W-LX,0,LH,[(LX+W)/2,LH/2,LZ],2*Q);        // ledge over the cold water pipe: front, end and top
+ {const m=tp(W+LZ,KZ-LZ,0,W-LX,[(LX+W)/2,LH,(LZ+KZ)/2],0,TOP-(W-LX));m.geometry.rotateX(-Q).rotateY(-Q);}
+ // white plaster above the tiles, 0.8 further back; the strip between them is the upper edge of the tiles
+ const E=0.8,pl=(w,y0,y1,x,z,r)=>plane(w,y1-y0,paint,[x,(y0+y1)/2,z],r);
+ pl(W+2*E,TOP,H,W/2,-E,0);pl(KZ+2*E,TOP,H,W+E,KZ/2,-Q);pl(W-KX,TOP,H,(KX+W)/2+E,KZ+E,2*Q);pl(D-KZ,TOP,H,KX+E,(KZ+D)/2+E,-Q);pl(KX+2*E,TOP,H,KX/2,D+E,2*Q);
+ pl(D-DZ1-4+E,TOP,H,-E,(DZ1+4+D+E)/2,Q);pl(DZ1+4+E,206,H,-E,(DZ1+4-E)/2,Q);
+ {const em=M({color:'#dfe4df',roughness:0.5}),e=(x0,x1,z0,z1)=>{const m=plane(x1-x0,z1-z0,em,[(x0+x1)/2,TOP,(z0+z1)/2]);m.rotation.x=-Q;};
+  e(0,W,-E,0);e(W,W+E,-E,KZ+E);e(KX,W,KZ,KZ+E);e(KX,KX+E,KZ+E,D);e(0,KX+E,D,D+E);e(-E,0,DZ1+4,D+E);}
+ // floor: the bathroom's travertine, as a stand-in; a whole tile starts at the staircase wall
+ const fl=plane(W,D,recolourable(M({map:travTex(W,D,5,{long:'y',c0:(W-TRAV.W-TRAV.J)/2,bond:0.5}),roughness:0.62}),U.floor,U.floorGrout,'floor'),[W/2,0,D/2]);fl.rotation.x=-Q;
+ const cl=plane(W+2*E,D+2*E,M({color:'#f2efe8',emissive:'#f1ece1',emissiveIntensity:0.06}),[W/2,H,D/2]);cl.rotation.x=Q;
+ // toilet and flush plate, the same as upstairs
+ subway(T);
+ {const m=new THREE.Mesh(plateGeo.clone().translate(187,PLY,WCZ).applyMatrix4(T),M({vertexColors:true,roughness:0.45}));m.receiveShadow=true;scene.add(m);}
+ // ---- hand basin and tap. Drawn once, on the party wall: u along the wall from the staircase corner, v out from the wall, h from the rim. Its other place, on the
+ // staircase wall, is the mirror image in the diagonal of that corner, so the tap changes from left to right and stays in the corner, above the water pipe.
+ // Basin: Wiesbaden Rhea mini 32.3496, 36 x 18 x 9. The bowl, the tap hole (3.7 from the left end) and the waste (22 from it) are measured in the shop's photo.
+ // Tap: V&B O.novo TVW10400200061: 13.1 high, foot 4.8, outlet 11.7 out and 8.5 up, 13.2 to the tip; its curves are estimated from the photo. Rim height assumed.
+ const RIM=85,UT=3.7,VT=8.6,UW=22;
+ const skin=(rings,flip,cap0,cap1)=>{const pos=[],idx=[],n=rings[0].length,tri=(a,b,c)=>flip?idx.push(a,c,b):idx.push(a,b,c);rings.forEach(r=>r.forEach(p=>pos.push(...p)));
+   for(let k=0;k<rings.length-1;k++)for(let i=0;i<n;i++){const p=k*n+i,q=k*n+(i+1)%n,r=p+n,s=q+n;tri(p,q,r);tri(q,s,r);}
+   const cap=(r,c,up)=>{const b=pos.length/3;r.forEach(p=>pos.push(...p));pos.push(...c);for(let i=0;i<n;i++)up?tri(b+i,b+(i+1)%n,b+n):tri(b+(i+1)%n,b+i,b+n);};
+   if(cap0)cap(rings[0],cap0,false);if(cap1)cap(rings[rings.length-1],cap1,true);
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+   g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(pos.length/3*2),2));return g;};
+ const rrect=(a0,a1,b0,b1,r,f)=>{const o=[];[[a1-r,b1-r,0],[a0+r,b1-r,1],[a0+r,b0+r,2],[a1-r,b0+r,3]].forEach(([x,y,q])=>{for(let i=0;i<=5;i++){const t=Q*(q+i/5);o.push(f(x+r*Math.cos(t),y+r*Math.sin(t)));}});return o;};
+ const at=h=>(u,v)=>[W-v,RIM+h,u];
+ const bowl=skin([rrect(0.7,35.5,0,17.5,0.9,at(-9)),rrect(0.6,35.6,0,17.6,1,at(-8.8)),rrect(0,36,0,18,1.1,at(-0.7)),rrect(0.05,35.95,0,17.95,1.1,at(-0.3)),rrect(0.4,35.6,0,17.6,1,at(0)),rrect(0.6,35.4,0,17.4,1,at(0)),
+   rrect(7,33.1,1.4,15.5,1.7,at(0)),rrect(7.2,32.9,1.6,15.3,1.6,at(-0.06)),rrect(7.5,32.6,1.9,15,1.6,at(-0.5)),rrect(8.4,31.7,2.6,14.2,1.7,at(-5.6)),rrect(8.9,31.2,3.1,13.7,1.7,at(-6.3)),rrect(9.8,30.3,4,12.8,1.6,at(-6.55))],
+   true,at(-9)(18,9),at(-6.8)(UW,VT));
+ const CH='#ffffff',DK='#3c4043',tap=[],own=[],V=(x,y,z)=>new THREE.Vector3(x,y,z),cy=(r,y0,y1,x,z,n)=>new THREE.CylinderGeometry(r,r,y1-y0,n||24).translate(x,(y0+y1)/2,z),tube=(p,n,r)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'centripetal'),n,r,12);
+ {const put=(g,c)=>tap.push([g.translate(W-VT,RIM,UT),c||CH]),sec=(z,w,y0,y1,r)=>rrect(-w,w,y0,y1,Math.min(r,w*0.98,(y1-y0)*0.49),(x,y)=>[x,y,z]);
+  put(cy(2.4,0,0.5,0,0));put(cy(1.85,0.5,9.7,0,0));put(cy(1.78,9.7,9.76,0,0),DK);put(cy(1.85,9.76,12.4,0,0));
+  put(skin([[0,1.7,4.9,9.69,1.2],[1.75,1.72,5.3,9.69,1.2],[2.3,1.73,6.4,9.69,1.1],[3,1.74,7.4,9.69,0.9],[4,1.75,8.05,9.69,0.7],[5.5,1.75,8.45,9.68,0.55],[9,1.74,8.68,9.67,0.45],[11.4,1.7,8.72,9.66,0.42],[12.3,1.45,8.78,9.65,0.4],[12.85,1.05,8.86,9.62,0.36],[13.2,0.35,9,9.55,0.25]].map(a=>sec(...a)),false,null,[0,9.28,13.22]));
+  put(cy(1.05,8.5,8.75,0,11.7,20));put(cy(0.85,8.48,8.52,0,11.7,20),DK);
+  put(skin([-1.84,-1.7,-1.3,-0.7,0,1.5,3,4,4.7,5.05,5.2].map(z=>{const w=z<0?Math.sqrt(Math.max(0.01,1.85*1.85-z*z)):[1.85,1.84,1.8,1.6,1.1,0.65,0.2][[0,1.5,3,4,4.7,5.05,5.2].indexOf(z)];return sec(z,w,z<1?12.2:12.2+0.09*(z-1),13.1-(z>4.6?0.25*(z-4.6):0),0.22);}),false,[0,12.6,-1.86],[0,12.8,5.22]));   // the lever, pointing along the spout
+  put(new THREE.BoxGeometry(0.1,0.03,0.9).translate(-1.15,13.1,3.6),'#2b5fbd');}
+ tap.push([cy(3.1,RIM-6.75,RIM-6.25,W-VT,UW),CH]);                                          // fixed waste cover: the basin has no overflow
+ // waste, bottle trap and pipe into the present drain, which goes through the floor in the corner; these are mirrored with the basin
+ tap.push([cy(1.6,68,RIM-9,W-VT,UW,16),CH],[cy(3,58.5,68,W-VT,UW),CH],[tube([V(W-VT,64,UW-2),V(W-VT+0.6,64,16),V(95.4,64,8.5),V(96,63,4.6),V(96,59,4),V(96,30,4),V(96,0.5,4)],40,1.6),CH],[cy(3.2,0,0.8,96,4),CH]);
+ // the stop valve sits on the present cold pipe (party wall, 68 high, 7 from the staircase wall) and does not move; only its hose does
+ const xc=(r,x0,x1,y,z)=>new THREE.CylinderGeometry(r,r,x1-x0,18).rotateZ(Q).translate((x0+x1)/2,y,z);
+ own.push([xc(2.5,W-0.7,W,68,7),CH],[xc(0.9,95.2,W-0.7,68,7),CH],[xc(1.4,93.6,95.2,68,7),CH]);
+ const hose=(x,z)=>[tube([V(97,68.6,7),V(97,70.5,7),V((97+x)/2,73.5,(7+z)/2),V(x,75.5,z),V(x,RIM-8.6,z)],20,0.45),CH];
+ const mir=new THREE.Matrix4().set(0,0,-1,W, 0,1,0,0, -1,0,0,W, 0,0,0,1),flip=g=>{const m=mergeGeos([[g]]);if(g.attributes.color)m.setAttribute('color',(g.index?g.toNonIndexed():g).attributes.color.clone());m.applyMatrix4(mir);
+   for(const a of Object.values(m.attributes)){const n=a.itemSize,v=a.array;for(let i=0;i<a.count;i+=3)for(let k=0;k<n;k++){const p=(i+1)*n+k,q=(i+2)*n+k,t=v[p];v[p]=v[q];v[q]=t;}}return m;};   // a mirror image turns every triangle inside out: swap two corners
+ const bx=(x0,x1,y0,y1,z0,z1)=>[new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2]];
+ const chromeT=M({color:'#f2f4f6',metalness:1,roughness:0.1,vertexColors:true}),bA=mergeGeos([[bowl]]),pA=mergeGeos([bx(W-18,W,RIM-9,RIM,0,36)]),qA=mergeGeos([bx(W-VT-2.4,W-VT+2.4,RIM,RIM+13.2,UT-2.4,UT+13.2),bx(W-VT-3,W-VT+3,58.5,RIM-9,UW-3,UW+3)]);
+ const join=(a,b)=>{const m=mergeGeos([[a],[b]]),c=new Float32Array(m.attributes.position.count*3);c.set(a.attributes.color.array);c.set(b.attributes.color.array,a.attributes.color.array.length);m.setAttribute('color',new THREE.BufferAttribute(c,3));return m;};
+ const tA=tinted(tap);
+ sinkParts.push(dyn([bA,flip(bA)],ceramic,[pA,flip(pA)],'sink'),dyn([join(tA,tinted([...own,hose(W-VT,UT)])),join(flip(tA),tinted([...own.map(p=>[p[0].clone(),p[1]]),hose(W-UT,VT)]))],chromeT,[qA,flip(qA)],'sink'));
+ // ---- door frame in the hall wall, the door open into the hall, and a plain unlit hall. Door 79 wide as on the house map, not measured; the hall is 97 wide
+ woodBox(-8,0.5,0,206,0,DZ0,wpaint);woodBox(-8,0.5,0,206,DZ1,DZ1+4,wpaint);woodBox(-8,0.5,201.5,206,DZ0,DZ1,wpaint);
+ box(-8,0.2,-1,0.25,DZ0,DZ1,M({color:'#d8d2c6',roughness:0.6}),false);
+ {const HALL=0.27,B=c=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(HALL)}),X0=-105,X1=-8,Z0=-130,Z1=234,HH=262;
+  const f=(w,h,mat,pos,ry,rx)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...pos);m.rotation.set(rx||0,ry||0,0);scene.add(m);};
+  f(Z1-Z0,HH,B('#e9e5dd'),[X0,HH/2,(Z0+Z1)/2],Q);f(X1-X0,HH,B('#e3dfd6'),[(X0+X1)/2,HH/2,Z0],0);f(X1-X0,HH,B('#dcd8cf'),[(X0+X1)/2,HH/2,Z1],2*Q);
+  f(X1-X0,Z1-Z0,B('#b98f63'),[(X0+X1)/2,-0.2,(Z0+Z1)/2],0,-Q);f(X1-X0,Z1-Z0,B('#f2eee6'),[(X0+X1)/2,HH,(Z0+Z1)/2],0,Q);
+  f(Z1-Z0,9,B('#fdfdfb'),[X0+0.5,4.5,(Z0+Z1)/2],Q);
+  const g=new THREE.Group();g.position.set(-8,0,DZ1);g.rotation.y=2*Q+0.12;scene.add(g);
+  const add=(l,c)=>g.add(new THREE.Mesh(mergeGeos(l),B(c))),b=(x0,x1,y0,y1,z0,z1)=>[new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2]];
+  add([b(0,79,0,201,0,3.8)],'#f7f6f3');add([b(10,69,24,96,-0.3,4.1),b(10,69,112,184,-0.3,4.1)],'#eceae5');
+  add([-1,4.8].flatMap(z=>[[new THREE.CylinderGeometry(1.7,1.7,2.4,14).rotateX(Q),[71,104,z]],[new THREE.CylinderGeometry(0.9,0.9,11,10).rotateZ(Q),[65.5,104,z+(z<0?-1.2:1.2)]]]),'#d2d5d8');}
+ // ---- light: the lamp's shadow map covers 100 degrees (focus) instead of the full 155, for finer shadows. A small LED disc in the middle of the ceiling (22 across, assumed), and an even fill as in the bathroom. There is no daylight here, and eyes get used to
+ // lamp light, so the lamp is drawn paler than the 2700 K upstairs: the tiles then look like the same tiles
+ {const X=W/2,Z=55;
+  const d=new THREE.Mesh(new THREE.CylinderGeometry(10.2,9.8,0.6,32),lampM);d.position.set(X,H-3.4,Z);scene.add(d);
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(11,11,3.2,32),ringM);r.position.set(X,H-1.6,Z);scene.add(r);
+  const sp=spotT=new THREE.SpotLight('#ffd9b0',1.35,0,1.35,1,0);sp.position.set(X,H-5,Z);sp.target.position.set(X,0,Z+0.01);
+  sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.radius=5;sp.userData.range=[40,260];sp.shadow.focus=0.65;sp.shadow.camera.near=40;sp.shadow.camera.far=260;sp.shadow.bias=-0.003;scene.add(sp);scene.add(sp.target);
+  scene.add(new THREE.AmbientLight('#f7f3ea',0.62));scene.add(new THREE.HemisphereLight('#eef0ee','#e9e5dc',1.15));}
+ const w2=new THREE.Group();while(scene.children.length)w2.add(scene.children[0]);scene.add(w2);
+ const R=ROOMS.toilet=Object.assign({name:'downstairs toilet',other:'bath',view:'t-door',scene,world:w2,w:W,d:FZ,h:H,out:x=>x<-3,spot:{x:0.24,z:0.28,face:[0.55,1]}},batch(w2,DYN,b=>(b.min.x+b.max.x)/2<-5));
+ R.hall=w2.children.filter(o=>o.userData.far);   // hidden when the room is seen from above
+ try{const pm=new THREE.PMREMGenerator(renderer);w2.position.set(-W/2,-110,-55);w2.updateMatrixWorld(true);R.hall.forEach(o=>o.visible=false);const env=pm.fromScene(scene,0.02,0.1,3000).texture;pm.dispose();   // without the hall, whose dark floor made the chrome brown
+  [[chromeT,1],[mosT,0.22]].forEach(([m,k])=>{m.envMap=env;m.envMapIntensity=k;m.needsUpdate=true;});}
+ catch(e){chromeT.roughness=0.5;chromeT.metalness=0.6;}
+ R.hall.forEach(o=>o.visible=true);w2.position.set(0,0,0);w2.updateMatrixWorld(true);w2.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false;});
+ scene=ROOMS.bath.scene;}
 
 // ---------- camera + controls ----------
 const camera=new THREE.PerspectiveCamera(60,1,1,15000);
@@ -996,18 +1126,31 @@ const views={
   shower:{pos:[140,165,28],tgt:[100,150,233],fov:74,look:true},
   basin:{pos:[92,163,BZ],tgt:[0,143,BZ],fov:66,look:true},
   wc:{pos:[48,160,92],tgt:[197,112,WCZ+3],fov:68,look:true},
-  top:{pos:[103.5,560,118],tgt:[103.5,0,116.5],fov:40}
+  top:{pos:[103.5,560,118],tgt:[103.5,0,116.5],fov:40},
+  't-top':{room:'toilet',pos:[-20,372,-150],tgt:[50,78,62],fov:36},
+  't-door':{room:'toilet',pos:[5,162,13],tgt:[73,86,88],fov:80,look:true},
+  't-seat':{room:'toilet',pos:[50,120,84],tgt:[55,102,0],fov:82,look:true},
+  't-basin':{room:'toilet',pos:[44,160,48],tgt:[88,92,10],fov:64,look:true}
 };
 let look=false;
 function setCam(pos,tgt,fov,isLook){
   if(isLook){const d=new THREE.Vector3(...tgt).sub(new THREE.Vector3(...pos)).normalize();camera.position.set(...pos);target.copy(camera.position).addScaledVector(d,5);}
   else{camera.position.set(...pos);target.set(...tgt);}
-  camera.fov=fov;camera.updateProjectionMatrix();camera.lookAt(target);look=!!isLook;}
+  camera.fov=fov;camera.updateProjectionMatrix();camera.lookAt(target);look=!!isLook;hallShown();}
+function hallShown(){ROOMS.toilet.hall.forEach(o=>{o.visible=look||xr.isPresenting;});}
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let anim=null;
-function goView(name){const v=views[name];if(!v)return;
+// ---------- which room is shown: the page's buttons, a click or trigger through the open door, or #toilet at the end of the address ----------
+const HINTS={bath:null,toilet:'Drag to look · W A S D or arrows to walk · scroll to step · click: basin = other wall, toilet = cover, through the open door = to the bathroom'};
+function enter(name){if(name===room||!ROOMS[name])return false;room=name;const R=ROOMS[name];({scene,world,pickRoot,pickExact,pickFast}=R);scene.add(dolly);
+  renderer.shadowMap.needsUpdate=true;mirror.userData.stale();
+  document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===name)));
+  document.querySelectorAll('[data-views]').forEach(b=>{b.hidden=b.dataset.views!==name;});
+  const h=document.getElementById('hint');if(HINTS.bath===null)HINTS.bath=h.textContent;h.textContent=HINTS[name];return true;}
+document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.room==='bath'?'dollhouse':'t-top')));
+function goView(name){const v=views[name];if(!v)return;const moved=enter(v.room||(name.startsWith('__')?room:'bath'));
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));
-  if(reduce){setCam(v.pos,v.tgt,v.fov,v.look);render();return;}
+  if(reduce||moved){anim=null;setCam(v.pos,v.tgt,v.fov,v.look);render();return;}
   const p0=camera.position.clone(),t0=target.clone(),f0=camera.fov;
   const p1=new THREE.Vector3(...v.pos);let t1=new THREE.Vector3(...v.tgt);
   if(v.look){const d=t1.clone().sub(p1).normalize();t1=p1.clone().addScaledVector(d,60);}
@@ -1043,7 +1186,7 @@ function step(d,side){const v=target.clone().sub(camera.position);
   clearPressed();}
 function pan(dx,dy){const s=sph();const k=Math.max(s.r,120)*0.0016;const right=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);
   const mv=right.multiplyScalar(-dx*k).add(up.multiplyScalar(dy*k));camera.position.add(mv);target.add(mv);clearPressed();}
-function clampInside(){camera.position.x=Math.max(4,Math.min(RW-4,camera.position.x));camera.position.z=Math.max(4,Math.min(RD-4,camera.position.z));camera.position.y=Math.max(15,Math.min(RH-8,camera.position.y));}
+function clampInside(){const R=ROOMS[room];camera.position.x=Math.max(4,Math.min(R.w-4,camera.position.x));camera.position.z=Math.max(4,Math.min(R.d-4,camera.position.z));camera.position.y=Math.max(15,Math.min(R.h-8,camera.position.y));}
 function zoom(f){if(look){const d=target.clone().sub(camera.position).normalize();const mv=d.multiplyScalar((1-f)*120);camera.position.add(mv);target.add(mv);const t=target.clone().sub(camera.position);clampInside();target.copy(camera.position).add(t);}
   else{const s=sph();const r=Math.max(40,Math.min(1200,s.r*f));camera.position.copy(target).add(camera.position.clone().sub(target).setLength(r));}
   camera.lookAt(target);clearPressed();}
@@ -1100,7 +1243,7 @@ function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%
 function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
 ['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,MOS0);});
 // ---------- everything a click or trigger can switch, by the part of the room that is pointed at (see zoneOf) ----------
-const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0};
+const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0,sink:0};
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
 const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
@@ -1111,8 +1254,10 @@ const OPTS={
   toptile:{label:'Shower tiles',names:TOPT.map(topN),apply:i=>{U.topTile.value=topV(TOPT[i]);}},
   toptrav:{label:'Wall tiles',names:TOPW.map(topN),apply:i=>{U.topTrav.value=topV(TOPW[i]);}},
   box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
-  wc:{label:'Toilet cover',names:['open','closed'],apply:i=>swapDyn(lidMesh,i)},
+  wc:{label:'Toilet cover',names:['open','closed'],apply:i=>lids.forEach(o=>swapDyn(o,i))},
   bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}},
+  sink:{label:'Basin',names:['on the party wall, tap left','on the staircase wall, tap right'],short:['party wall','staircase wall'],
+    apply:i=>{sinkParts.forEach(o=>swapDyn(o,i));document.getElementById('sinktxt').textContent=['tap on the left, 18 out from the party wall; the 50 in front of the toilet stays free','the mirrored model, tap on the right, 18 out from the staircase wall; the 50 in front of the toilet then stays free except for the outer 4.5 of the bowl on that side'][i];}},
   tap:{label:'Basin tap',names:['Grohe Essence out of the wall, brushed','BWS Colorato out of the wall, chrome','Grohe Essence on the counter, chrome','plain mixer on the counter, brushed'],short:['Grohe Essence, wall','BWS Colorato, wall','Grohe Essence, counter','plain mixer, counter'],
     apply:i=>{swapDyn(tapMesh,i);tapMesh.material=[brushed,chrome,chrome,steel][i];document.getElementById('tapsize').textContent=TAPTXT[i];}}};
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
@@ -1122,15 +1267,15 @@ const OPT={tile:{tag:()=>{const i=mosSel.tile,v=MOSV[i];return ['Mosaic',v.name,
 Object.keys(OPTS).forEach(k=>{const o=OPTS[k];OPT[k]={tag:()=>[o.label,o.names[optSel[k]],o.names[(optSel[k]+1)%o.names.length],null],next(){setOpt(k,optSel[k]+1);}};
   const b=document.getElementById('opt-'+k);if(b)b.addEventListener('click',()=>OPT[k].next());setOpt(k,0);});
 
-const ROOM={x0:0.10,x1:RW*S-0.10,z0:0.10,z1:RD*S-0.10};
-const startSpot={x:0.44,z:0.30,face:[0.35,1]};   // you start standing just inside the door, looking towards the window
+OPT.room={tag:()=>['Door',ROOMS[room].name,'go to the '+ROOMS[ROOMS[room].other].name,null],
+  next(){const to=ROOMS[room].other;if(xr.isPresenting){enter(to);placeAt(ROOMS[to].spot);}else goView(ROOMS[to].view);}};   // in VR you stand just inside the door of the other room
 let noFloor=false,inVR=false,pendingSpot=false;
 const ctrls=[],ray=new THREE.Raycaster(),mray=new THREE.Raycaster(),_ndc=new THREE.Vector2();
 const _h=new THREE.Vector3(),_f=new THREE.Vector3();
 function head(){return _h.setFromMatrixPosition(xr.getCamera().matrixWorld);}
 function fwd(){const e=xr.getCamera().matrixWorld.elements;_f.set(-e[8],0,-e[10]);if(_f.lengthSq()<1e-6)_f.set(0,0,-1);return _f.normalize();}
 function rotateAbout(p,a){const v=dolly.position.clone().sub(p).applyAxisAngle(Y,a);dolly.position.copy(p).add(v);dolly.rotation.y+=a;dolly.updateMatrixWorld(true);}
-function clampX(x){return Math.max(ROOM.x0,Math.min(ROOM.x1,x));}function clampZ(z){return Math.max(ROOM.z0,Math.min(ROOM.z1,z));}
+function clampX(x){return Math.max(0.10,Math.min(ROOMS[room].w*S-0.10,x));}function clampZ(z){return Math.max(0.10,Math.min(ROOMS[room].d*S-0.10,z));}
 function jumpTo(x,z){const h=head().clone();dolly.position.x+=clampX(x)-h.x;dolly.position.z+=clampZ(z)-h.z;dolly.updateMatrixWorld(true);}
 function placeAt(sp){const h=head().clone(),f=fwd();rotateAbout(h,Math.atan2(sp.face[0],sp.face[1])-Math.atan2(f.x,f.z));jumpTo(sp.x,sp.z);}
 
@@ -1166,17 +1311,18 @@ const _o=new THREE.Vector3(),_d=new THREE.Vector3(),_mp=new THREE.Vector3(),_pm=
 // which part of the room a ray has hit: the tiles above the glass (200) are a zone of their own; on the travertine, where nothing else can be
 // clicked, that zone starts 20 lower, so that it is easier to hit
 function zoneOf(hit){const m=hit.object.material,c=m&&m.userData?m.userData.cat||m.userData.hit||null:null,y=hit.point.y/pickRoot.scale.y;
+  if(ROOMS[room].out(hit.point.x/pickRoot.scale.x,hit.point.z/pickRoot.scale.z))return 'room';   // seen through the open door
   return c==='tile'&&y>GH?'toptile':c==='trav'&&y>GH-20?'toptrav':c==='tilewc'?'box':c;}
 // what is under a point of the page's canvas (mouse or finger)
 function catAt(cx,cy){if(xr.isPresenting)return null;const r=cv.getBoundingClientRect();
   _ndc.set((cx-r.left)/r.width*2-1,1-(cy-r.top)/r.height*2);camera.updateMatrixWorld();mray.setFromCamera(_ndc,camera);
-  const h=mray.intersectObjects(pickExact,false);return h.length?zoneOf(h[0]):null;}
+  const h=mray.intersectObjects(pickExact,false);const z=h.length?zoneOf(h[0]):null;return z==='room'&&!look?null:z;}   // from above a click beside the room does nothing
 let xrN=0;
 const fps={n:0,t:0,slow:0,last:0,skip:0};   // frame-rate tally of the VR session, shown on the page afterwards
 function xrFrame(time){
   if(!xr.isPresenting)return;
   if(fps.last){const dt=time-fps.last;if(fps.skip>0)fps.skip--;else if(dt<500){fps.n++;fps.t+=dt;if(dt>20)fps.slow++;}}fps.last=time;   // pauses (headset off) are left out
-  if(pendingSpot&&xr.getCamera().matrixWorld.elements[13]!==0){placeAt(startSpot);pendingSpot=false;}
+  if(pendingSpot&&xr.getCamera().matrixWorld.elements[13]!==0){placeAt(ROOMS[room].spot);pendingSpot=false;}
   dolly.updateMatrixWorld(true);
   xrN++;
   ctrls.forEach((c,i)=>{const u=c.userData;if(!u.src)return;
@@ -1189,28 +1335,28 @@ function xrFrame(time){
     if(on){drawTag(u,u.hoverCat);const sc=Math.max(0.8,Math.min(3,len/0.35));u.lab.visible=true;u.lab.scale.setScalar(sc);u.lab.position.set(0,0.055*sc,-len+0.012);}
     else u.lab.visible=false;});
   xr.updateCamera(camera);
-  {const d=head().distanceTo(mirror.getWorldPosition(_mp));if(d<1.3)mirror.userData.mono=false;else if(d>1.7)mirror.userData.mono=true;}
-  if(mirrorSeen(xr.getCamera()))mirror.userData.prepareXR(renderer,scene,xrN);else mirror.userData.stale();   // reflections first, then the stereo frame; none while the mirror is out of sight
+  if(room==='bath'){const d=head().distanceTo(mirror.getWorldPosition(_mp));if(d<1.3)mirror.userData.mono=false;else if(d>1.7)mirror.userData.mono=true;}
+  if(room==='bath'&&mirrorSeen(xr.getCamera()))mirror.userData.prepareXR(renderer,scene,xrN);else mirror.userData.stale();   // reflections first, then the stereo frame; none while the mirror is out of sight
   renderer.render(scene,camera);}
 function mirrorSeen(cam){_fr.setFromProjectionMatrix(_pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));return _fr.intersectsObject(mirror);}
 function setVRScale(on){
-  world.scale.setScalar(on?S:1);world.updateMatrix();pickRoot.scale.setScalar(on?S:1);pickRoot.updateMatrixWorld(true);
+  for(const R of Object.values(ROOMS)){R.world.scale.setScalar(on?S:1);R.world.updateMatrix();R.pickRoot.scale.setScalar(on?S:1);R.pickRoot.updateMatrixWorld(true);}
   camera.near=on?0.1:1;camera.far=on?150:15000;camera.updateProjectionMatrix();
-  scene.fog.near=1000*(on?S:1);scene.fog.far=3600*(on?S:1);
+  const fog=ROOMS.bath.scene.fog;fog.near=1000*(on?S:1);fog.far=3600*(on?S:1);
   const k=on?S:1;Object.assign(dl.shadow.camera,{left:-200*k,right:200*k,top:200*k,bottom:-200*k,near:10*k,far:900*k});dl.shadow.camera.updateProjectionMatrix();
-  spots3.forEach(sp=>{sp.castShadow=!on;sp.shadow.camera.near=2*k;sp.shadow.camera.far=300*k;sp.shadow.camera.updateProjectionMatrix();});   // in VR the disc lights without casting shadows
+  [...spots3,spotT].forEach(sp=>{sp.castShadow=!on||sp===spotT;const [sn,sf]=sp.userData.range||[2,300];sp.shadow.camera.near=sn*k;sp.shadow.camera.far=sf*k;sp.shadow.camera.updateProjectionMatrix();});   // in VR the bathroom's disc lights without casting shadows; the toilet has no daylight, so there the lamp's shadow is the only one
   renderer.shadowMap.needsUpdate=true;}
 // everything that differs between the page and the headset: scale, frozen shadow maps, and the 4-tap shadow filter
-function vrMode(on){setVRScale(on);
+function vrMode(on){setVRScale(on);hallShown();
   renderer.shadowMap.type=on?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;
-  world.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial||o.isMesh&&o.material.isMeshLambertMaterial)o.material.needsUpdate=true;});
+  for(const R of Object.values(ROOMS))R.world.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial||o.isMesh&&o.material.isMeshLambertMaterial)o.material.needsUpdate=true;});
   renderer.shadowMap.autoUpdate=!on;renderer.shadowMap.needsUpdate=true;mirror.userData.stale();}
 xr.addEventListener('sessionstart',()=>{inVR=true;vrMode(true);dolly.position.set(0,noFloor?1.6:0,0);dolly.rotation.set(0,0,0);pendingSpot=true;
   Object.assign(fps,{n:0,t:0,slow:0,last:0,skip:120});try{xr.setFoveation(1);}catch(e){}btnVR.textContent='Exit VR';});
 xr.addEventListener('sessionend',()=>{inVR=false;renderer.setAnimationLoop(null);vrMode(false);
   dolly.position.set(0,0,0);dolly.rotation.set(0,0,0);dolly.updateMatrixWorld(true);btnVR.textContent='Enter VR';
   if(fps.n>100)vrNote.textContent='Last VR session: '+(1000*fps.n/fps.t).toFixed(0)+' frames a second on average over '+Math.round(fps.t/1000)+' s; '+(100*fps.slow/fps.n).toFixed(0)+'% of the frames took longer than 20 ms.';
-  goView('door');resize();});
+  goView(ROOMS[room].view);resize();});
 async function enterVR(){
   if(xr.isPresenting){const s=xr.getSession();if(s)s.end();return;}
   let s;
@@ -1231,10 +1377,13 @@ function vrState(ok,msg){btnVR.disabled=!ok;vrNote.textContent=msg;}
 })();
 
 // on a touch screen there are no keys and little room: a shorter hint
-if(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<560)document.getElementById('hint').textContent='Drag to look around · pinch to move · tap the tiles, the toilet box or the toilet to switch them';
+if(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<560){document.getElementById('hint').textContent='Drag to look around · pinch to move · tap the tiles, the toilet box or the toilet to switch them';
+  HINTS.toilet='Drag to look around · pinch to move · tap the basin or the toilet to switch them';}
 const v0=views.dollhouse;setCam(v0.pos,v0.tgt,v0.fov,false);resize();
-window.__bath={goView,views,render,placeAt,jumpTo,dolly,world,setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,setOpt,optSel,OPT,drawTag,zoneOf,catAt,ctrls,U,paint,camera,scene,renderer,mirror,
-  pickList:()=>pickFast,pickExact,mirrorPass:cam=>{if(!mirrorSeen(cam))return false;mirror.userData.prepare(renderer,scene,cam);return true;}};
+const fromHash=()=>{if(xr.isPresenting)return;if(location.hash==='#toilet')goView('t-top');else if(room!=='bath')goView('dollhouse');};
+if(location.hash)fromHash();addEventListener('hashchange',fromHash);
+window.__bath={goView,enter,ROOMS,views,render,placeAt,jumpTo,dolly,get world(){return world;},setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,setOpt,optSel,OPT,drawTag,zoneOf,catAt,ctrls,U,paint,camera,get scene(){return scene;},get room(){return room;},renderer,mirror,
+  pickList:()=>pickFast,get pickExact(){return pickExact;},mirrorPass:cam=>{if(room!=='bath'||!mirrorSeen(cam))return false;mirror.userData.prepare(renderer,scene,cam);return true;}};
 })();
 </script>
 </html>
