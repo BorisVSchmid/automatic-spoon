@@ -1022,7 +1022,8 @@ world.updateMatrixWorld(true);world.traverse(o=>{o.updateMatrix();o.matrixAutoUp
 // The origin is the corner of the hall wall (with the door) and the staircase wall. 100 x 126 inside, ceiling 236. The toilet hangs on the new wall (z=126)
 // and faces the stairs. The materials, the toilet and the flush plate are the bathroom's own; T moves something drawn for the bathroom's WC to its place here.
 const TL={W:100,D:126,H:236,TOP:150,KX:79,KZ:94.8,BZ:106,LX:95,LZ:37,LH:30,DZ0:2,DZ1:81};   // KX, KZ: corner of the pipe shaft; BZ: front of the WC box; LX, LZ, LH: ledge; DZ: door opening
-const ROOMS={bath:{name:'bathroom',other:'toilet',view:'door',scene,world,pickRoot,pickExact,pickFast,w:RW,d:RD,h:RH,out:(x,z)=>z<-3,spot:{x:0.44,z:0.30,face:[0.35,1]}}};   // spot: where you stand in VR, just inside the door
+const ROOMS={bath:{name:'bathroom',other:'toilet',view:'door',scene,world,pickRoot,pickExact,pickFast,w:RW,d:RD,h:RH,out:(x,z)=>z<-3,spot:{x:0.44,z:0.30,face:[0.35,1]},zone:[0.24,0.66,0,0.55],busy:[[0,100,50,RD],[RW-28,WCZ-30,RW,WCZ+30],[123,WCZ-19,RW-28,WCZ+19]]}};
+// for VR: spot = where you stand, just inside the door; zone = where else still counts as at the door (metres: x from, to, z from, to); busy = floor under fixed things (cm)
 let room='bath',spotT=null;const sinkParts=[];
 {seed=20261224;wseed=1224;DYN=[];scene=new THREE.Scene();scene.background=new THREE.Color('#e9e7e2');
  const {W,D,H,TOP,KX,KZ,BZ:FZ,LX,LZ,LH,DZ0,DZ1}=TL,Q=Math.PI/2,T=new THREE.Matrix4().makeRotationY(-Q).setPosition(WCZ+W/2,0,FZ-187);
@@ -1108,7 +1109,7 @@ let room='bath',spotT=null;const sinkParts=[];
   sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.radius=5;sp.userData.range=[40,260];sp.shadow.focus=0.65;sp.shadow.camera.near=40;sp.shadow.camera.far=260;sp.shadow.bias=-0.003;scene.add(sp);scene.add(sp.target);
   scene.add(new THREE.AmbientLight('#f7f3ea',0.62));scene.add(new THREE.HemisphereLight('#eef0ee','#e9e5dc',1.15));}
  const w2=new THREE.Group();while(scene.children.length)w2.add(scene.children[0]);scene.add(w2);
- const R=ROOMS.toilet=Object.assign({name:'downstairs toilet',other:'bath',view:'t-door',scene,world:w2,w:W,d:FZ,h:H,out:x=>x<-3,spot:{x:0.24,z:0.28,face:[0.55,1]}},batch(w2,DYN,b=>(b.min.x+b.max.x)/2<-5));
+ const R=ROOMS.toilet=Object.assign({name:'downstairs toilet',other:'bath',view:'t-door',scene,world:w2,w:W,d:FZ,h:H,out:x=>x<-3,spot:{x:0.24,z:0.28,face:[0.55,1]},zone:[0,0.34,0.22,0.60],busy:[[0,FZ,W,FZ+20],[KX,KZ,W,FZ],[31.5,50,68.5,FZ]]},batch(w2,DYN,b=>(b.min.x+b.max.x)/2<-5));
  R.hall=w2.children.filter(o=>o.userData.far);   // hidden when the room is seen from above
  try{const pm=new THREE.PMREMGenerator(renderer);w2.position.set(-W/2,-110,-55);w2.updateMatrixWorld(true);R.hall.forEach(o=>o.visible=false);const env=pm.fromScene(scene,0.02,0.1,3000).texture;pm.dispose();   // without the hall, whose dark floor made the chrome brown
   [[chromeT,1],[mosT,0.22]].forEach(([m,k])=>{m.envMap=env;m.envMapIntensity=k;m.needsUpdate=true;});}
@@ -1268,7 +1269,7 @@ Object.keys(OPTS).forEach(k=>{const o=OPTS[k];OPT[k]={tag:()=>[o.label,o.names[o
   const b=document.getElementById('opt-'+k);if(b)b.addEventListener('click',()=>OPT[k].next());setOpt(k,0);});
 
 OPT.room={tag:()=>['Door',ROOMS[room].name,'go to the '+ROOMS[ROOMS[room].other].name,null],
-  next(){const to=ROOMS[room].other;if(xr.isPresenting){enter(to);placeAt(ROOMS[to].spot);}else goView(ROOMS[to].view);}};   // in VR you stand just inside the door of the other room
+  next(){const to=ROOMS[room].other;if(xr.isPresenting){enter(to);pendingSpot=true;}else goView(ROOMS[to].view);}};   // in VR you stand at the door of the other room, which is fitted to the guardian space again
 let noFloor=false,inVR=false,pendingSpot=false;
 const ctrls=[],ray=new THREE.Raycaster(),mray=new THREE.Raycaster(),_ndc=new THREE.Vector2();
 const _h=new THREE.Vector3(),_f=new THREE.Vector3();
@@ -1278,6 +1279,61 @@ function rotateAbout(p,a){const v=dolly.position.clone().sub(p).applyAxisAngle(Y
 function clampX(x){return Math.max(0.10,Math.min(ROOMS[room].w*S-0.10,x));}function clampZ(z){return Math.max(0.10,Math.min(ROOMS[room].d*S-0.10,z));}
 function jumpTo(x,z){const h=head().clone();dolly.position.x+=clampX(x)-h.x;dolly.position.z+=clampZ(z)-h.z;dolly.updateMatrixWorld(true);}
 function placeAt(sp){const h=head().clone(),f=fwd();rotateAbout(h,Math.atan2(sp.face[0],sp.face[1])-Math.atan2(f.x,f.z));jumpTo(sp.x,sp.z);}
+
+// ---- fit the room to the guardian space, with the viewer at the door ----
+// The headset gives the guardian space as a polygon on the floor (a Quest gives four points: the largest rectangle inside the line that was drawn).
+// You stay where you really are. Free to choose are the direction of the room around you and, by a few tens of cm, the place at the door.
+const GUARD={space:null,poly:null,since:0,share:-1,none:false};
+function floorGrid(R){if(R.grid)return R.grid;const g=[],n=0.12,nx=Math.round(R.w*S/n),nz=Math.round(R.d*S/n);   // points on the floor, each with its weight: floor you can stand on counts fully
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i+0.5)/nx*R.w,z=(j+0.5)/nz*R.d;g.push([x*S,z*S,R.busy.some(b=>x>b[0]&&z>b[1]&&x<b[2]&&z<b[3])?0.2:1]);}
+  return R.grid=g;}
+function inside(P,x,z){let d=1e9,q=false;   // distance to the edge of the guardian space, -1 outside it
+  for(let i=0,j=P.length-1;i<P.length;j=i++){const ax=P[i][0],az=P[i][1],ex=P[j][0]-ax,ez=P[j][1]-az;
+    if((az>z)!==(P[j][1]>z)&&x<ex*(z-az)/ez+ax)q=!q;
+    const t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1))),u=x-ax-t*ex,v=z-az-t*ez;d=Math.min(d,u*u+v*v);}
+  return q?Math.sqrt(d):-1;}
+// how good a place is: the part of the floor inside the guardian space, where the outer 25 cm counts a little less because the guardian shows up there
+function floorIn(R,P,h,a,x,z){const c=Math.cos(a),s=Math.sin(a);let v=0,w=0,f=0,n=0;
+  for(const [gx,gz,k] of floorGrid(R)){const u=gx-x,t=gz-z,d=inside(P,h[0]+u*c-t*s,h[1]+u*s+t*c);w+=k;if(k===1)n++;if(d>=0){v+=k*(0.8+0.2*Math.min(1,d/0.25));if(k===1)f++;}}
+  return [v/w,f/n];}
+// h = where you are, f = where you look, both in the headset's own space. Between places that fit about equally well, the one where you look into the room wins
+function fitRoom(R,P,h,f){const sp=R.spot,[x0,x1,z0,z1]=R.zone,fl=Math.hypot(sp.face[0],sp.face[1])*(Math.hypot(f[0],f[1])||1);
+  const rate=(a,x,z)=>{const c=Math.cos(a),s=Math.sin(a),[v,share]=floorIn(R,P,h,a,x,z),look=((f[0]*c+f[1]*s)*sp.face[0]+(f[1]*c-f[0]*s)*sp.face[1])/fl;
+    return {a,x,z,share,look,v:v-0.05*Math.hypot(x-sp.x,z-sp.z)/0.3-0.03*(1-look)};};
+  let top=[];
+  for(let i=0;i<36;i++){const a=i*Math.PI/18;for(const x of [x0,sp.x,x1])for(const z of [z0,sp.z,z1])top.push(rate(a,x,z));}
+  top=top.sort((p,q)=>q.v-p.v).filter((p,i,A)=>A.findIndex(o=>o.a===p.a)===i).slice(0,3).map(b=>{
+    for(let da=0.09,dx=0.08;da>0.008;da/=2,dx/=2)for(let go=true;go;){go=false;
+      for(const [i,j,k] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){
+        const t=rate(b.a+i*da,Math.max(x0,Math.min(x1,b.x+j*dx)),Math.max(z0,Math.min(z1,b.z+k*dx)));if(t.v>b.v+1e-6){b=t;go=true;}}}
+    return b;});
+  return top.reduce((p,q)=>q.v>p.v?q:p);}
+// the best share from any starting place in the guardian space, and how far that place is from the nearest corner
+function bestStart(R,P){const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),sp=R.spot;let b=[0,0];
+  const lx=Math.max(...xs)-Math.min(...xs),lz=Math.max(...zs)-Math.min(...zs),st=Math.max(0.2,Math.sqrt(lx*lz/200));
+  for(let x=Math.min(...xs)+0.1;x<Math.max(...xs);x+=st)for(let z=Math.min(...zs)+0.1;z<Math.max(...zs);z+=st){if(inside(P,x,z)<0.05)continue;
+    for(let i=0;i<24;i++){const v=floorIn(R,P,[x,z],i*Math.PI/12,sp.x,sp.z)[1];if(v>b[0]+0.01)b=[v,Math.min(...P.map(p=>Math.hypot(p[0]-x,p[1]-z)))];}}
+  return b;}
+// reads the polygon in the space the page draws in; false as long as the headset has not given a usable one
+function readGuard(frame,h){try{const g=GUARD.space&&GUARD.space.boundsGeometry;if(!frame||!g||g.length<3)return false;
+    const ps=frame.getPose(GUARD.space,xr.getReferenceSpace());if(!ps)return false;
+    const m=ps.transform.matrix,k=Math.ceil(g.length/40),P=[];for(let i=0;i<g.length;i+=k)P.push([m[0]*g[i].x+m[8]*g[i].z+m[12],m[2]*g[i].x+m[10]*g[i].z+m[14]]);
+    let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=(p[0]*q[1]-q[0]*p[1])/2;});A=Math.abs(A);
+    if(A<0.8||inside(P,h[0],h[1])<0&&!P.some((p,i)=>{const q=P[(i+1)%P.length],ex=q[0]-p[0],ez=q[1]-p[1],t=Math.max(0,Math.min(1,((h[0]-p[0])*ex+(h[1]-p[1])*ez)/(ex*ex+ez*ez||1)));return Math.hypot(h[0]-p[0]-t*ex,h[1]-p[1]-t*ez)<0.5;}))return false;   // too small, or the space of another room
+    GUARD.poly=P;GUARD.area=A;return true;}catch(e){return false;}}
+function enterRoom(frame,time){   // puts you at the door of the room; true when done. The pose comes from this frame: the camera still has that of the last one
+  const vp=frame&&frame.getViewerPose(xr.getReferenceSpace());if(!vp||vp.transform.matrix[13]===0)return false;
+  const m=vp.transform.matrix,R=ROOMS[room],sp=R.spot,H=[m[12],m[14]],f=Math.hypot(m[8],m[10])>1e-3?[-m[8],-m[10]]:[0,-1];let b;
+  if(!GUARD.since)GUARD.since=time;
+  if(readGuard(frame,H)){b=fitRoom(R,GUARD.poly,H,f);GUARD.share=b.share;GUARD.in=room;}
+  else{if(GUARD.space!==false&&!GUARD.none&&time-GUARD.since<1500)return false;   // the first frames often come without a polygon
+    GUARD.none=true;GUARD.poly=null;GUARD.share=-1;b={a:Math.atan2(sp.face[0],sp.face[1])-Math.atan2(f[0],f[1]),x:sp.x,z:sp.z};}
+  GUARD.fit=b;GUARD.since=0;const c=Math.cos(b.a),s=Math.sin(b.a);
+  dolly.rotation.y=b.a;dolly.position.x=b.x-(H[0]*c+H[1]*s);dolly.position.z=b.z-(H[1]*c-H[0]*s);dolly.updateMatrixWorld(true);return true;}
+function guardText(){const P=GUARD.poly;if(GUARD.share<0||!P)return ' The headset did not report a guardian space, so the room was turned to where you looked.';
+  const side=i=>Math.hypot(P[i][0]-P[i+1][0],P[i][1]-P[i+1][1]).toFixed(1),R=ROOMS[GUARD.in],[b,d]=bestStart(R,P),pc=v=>Math.round(100*v)+'%';
+  return ' Guardian space '+(P.length===4?side(0)+' × '+side(1)+' m':GUARD.area.toFixed(1)+' m²')+': '+pc(GUARD.share)+' of the free floor of the '+R.name+' was inside it'+
+    (b>GUARD.share+0.03?'; up to '+pc(b)+' if you start about '+d.toFixed(1)+' m from a corner.':'.');}
 
 const unlit=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
 function buzz(c,v,ms){try{const h=c.userData.src&&c.userData.src.gamepad&&c.userData.src.gamepad.hapticActuators;if(h&&h[0])h[0].pulse(v,ms);}catch(e){}}
@@ -1319,10 +1375,11 @@ function catAt(cx,cy){if(xr.isPresenting)return null;const r=cv.getBoundingClien
   const h=mray.intersectObjects(pickExact,false);const z=h.length?zoneOf(h[0]):null;return z==='room'&&!look?null:z;}   // from above a click beside the room does nothing
 let xrN=0;
 const fps={n:0,t:0,slow:0,last:0,skip:0};   // frame-rate tally of the VR session, shown on the page afterwards
-function xrFrame(time){
+function xrFrame(time,frame){
   if(!xr.isPresenting)return;
   if(fps.last){const dt=time-fps.last;if(fps.skip>0)fps.skip--;else if(dt<500){fps.n++;fps.t+=dt;if(dt>20)fps.slow++;}}fps.last=time;   // pauses (headset off) are left out
-  if(pendingSpot&&xr.getCamera().matrixWorld.elements[13]!==0){placeAt(ROOMS[room].spot);pendingSpot=false;}
+  if(pendingSpot){if(enterRoom(frame,time))pendingSpot=false;
+    else{ctrls.forEach(c=>{c.userData.hoverCat=null;});scene.visible=false;renderer.render(scene,camera);scene.visible=true;return;}}   // nothing to see until the room has its place
   dolly.updateMatrixWorld(true);
   xrN++;
   ctrls.forEach((c,i)=>{const u=c.userData;if(!u.src)return;
@@ -1351,28 +1408,30 @@ function vrMode(on){setVRScale(on);hallShown();
   renderer.shadowMap.type=on?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;
   for(const R of Object.values(ROOMS))R.world.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial||o.isMesh&&o.material.isMeshLambertMaterial)o.material.needsUpdate=true;});
   renderer.shadowMap.autoUpdate=!on;renderer.shadowMap.needsUpdate=true;mirror.userData.stale();}
-xr.addEventListener('sessionstart',()=>{inVR=true;vrMode(true);dolly.position.set(0,noFloor?1.6:0,0);dolly.rotation.set(0,0,0);pendingSpot=true;
+xr.addEventListener('sessionstart',()=>{inVR=true;vrMode(true);dolly.position.set(0,noFloor?1.6:0,0);dolly.rotation.set(0,0,0);pendingSpot=true;Object.assign(GUARD,{poly:null,share:-1,since:0,none:false});
   Object.assign(fps,{n:0,t:0,slow:0,last:0,skip:120});try{xr.setFoveation(1);}catch(e){}btnVR.textContent='Exit VR';});
 xr.addEventListener('sessionend',()=>{inVR=false;renderer.setAnimationLoop(null);vrMode(false);
   dolly.position.set(0,0,0);dolly.rotation.set(0,0,0);dolly.updateMatrixWorld(true);btnVR.textContent='Enter VR';
-  if(fps.n>100)vrNote.textContent='Last VR session: '+(1000*fps.n/fps.t).toFixed(0)+' frames a second on average over '+Math.round(fps.t/1000)+' s; '+(100*fps.slow/fps.n).toFixed(0)+'% of the frames took longer than 20 ms.';
+  if(!pendingSpot)vrNote.textContent='Last VR session:'+(fps.n<100?'':' '+(1000*fps.n/fps.t).toFixed(0)+' frames a second on average over '+Math.round(fps.t/1000)+' s; '+(100*fps.slow/fps.n).toFixed(0)+'% of the frames took longer than 20 ms.')+guardText();
   goView(ROOMS[room].view);resize();});
 async function enterVR(){
   if(xr.isPresenting){const s=xr.getSession();if(s)s.end();return;}
   let s;
-  try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});}
+  try{s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});}
   catch(e){vrNote.textContent='The headset did not start VR: '+(e.message||e.name);return;}
+  GUARD.space=null;s.requestReferenceSpace('bounded-floor').then(b=>{GUARD.space=b;},()=>{GUARD.space=false;});
   xr.setFramebufferScaleFactor(0.85);   // a Quest 1 is fill-rate bound; 0.85 is barely visible and much faster
   renderer.setAnimationLoop(xrFrame);   // set before the session starts, so three.js drives it from the headset's frame loop
   try{noFloor=false;xr.setReferenceSpaceType('local-floor');await xr.setSession(s);}
   catch(e){vrNote.textContent='VR started without floor tracking, so eye height may be off: '+(e.message||e.name);
-    try{noFloor=true;xr.setReferenceSpaceType('local');await xr.setSession(s);}catch(e2){renderer.setAnimationLoop(null);s.end();}}}
+    try{noFloor=true;xr.setReferenceSpaceType('local');await xr.setSession(s);}catch(e2){renderer.setAnimationLoop(null);s.end();return;}}
+  const rs=xr.getReferenceSpace();if(rs&&rs.addEventListener)rs.addEventListener('reset',()=>{pendingSpot=true;});}   // recentring (hold the Oculus button) puts you back at the door and fits the room again
 btnVR.addEventListener('click',enterVR);
 function vrState(ok,msg){btnVR.disabled=!ok;vrNote.textContent=msg;}
 (async()=>{
   if(!('xr' in navigator)){vrState(false,window.isSecureContext?'VR: this browser has no WebXR. Open the page in the Meta Quest browser.':'VR: WebXR only works on an https page.');return;}
   try{const ok=await navigator.xr.isSessionSupported('immersive-vr');
-    vrState(ok,ok?'VR headset found. Press Enter VR and put the headset on; point at the tiles, the toilet box or the toilet and pull the trigger to switch them.':'VR: no headset found in this browser. Open the page in the Meta Quest browser.');}
+    vrState(ok,ok?'VR headset found. Press Enter VR and put the headset on; point at the tiles, the toilet box or the toilet and pull the trigger to switch them. You start at the door, and the room is turned to fit your guardian space. Both doors are near a corner of the room, so stand near a corner of your space. Holding the Oculus button fits the room again.':'VR: no headset found in this browser. Open the page in the Meta Quest browser.');}
   catch(e){vrState(false,'VR is blocked here because this page runs inside a frame without VR permission ('+e.name+'). Open the standalone copy in the Quest browser.');}
 })();
 
@@ -1382,7 +1441,7 @@ if(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<560){docume
 const v0=views.dollhouse;setCam(v0.pos,v0.tgt,v0.fov,false);resize();
 const fromHash=()=>{if(xr.isPresenting)return;if(location.hash==='#toilet')goView('t-top');else if(room!=='bath')goView('dollhouse');};
 if(location.hash)fromHash();addEventListener('hashchange',fromHash);
-window.__bath={goView,enter,ROOMS,views,render,placeAt,jumpTo,dolly,get world(){return world;},setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,setOpt,optSel,OPT,drawTag,zoneOf,catAt,ctrls,U,paint,camera,get scene(){return scene;},get room(){return room;},renderer,mirror,
+window.__bath={GUARD,fitRoom,floorIn,bestStart,enterVR,goView,enter,ROOMS,views,render,placeAt,jumpTo,dolly,get world(){return world;},setVRScale,vrMode,setMosaic,toggleMosaic,mosSel,MOSV,setOpt,optSel,OPT,drawTag,zoneOf,catAt,ctrls,U,paint,camera,get scene(){return scene;},get room(){return room;},renderer,mirror,
   pickList:()=>pickFast,get pickExact(){return pickExact;},mirrorPass:cam=>{if(room!=='bath'||!mirrorSeen(cam))return false;mirror.userData.prepare(renderer,scene,cam);return true;}};
 })();
 </script>
