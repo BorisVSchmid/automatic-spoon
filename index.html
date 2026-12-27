@@ -155,8 +155,8 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Floor</dt><dd>long side door → window, half-bond</dd>
         <dt>Walls</dt><dd>long side horizontal, straight stack</dd>
         <dt>Shower tiles</dt><dd><button type="button" class="mos" id="opt-toptile"><span class="nm">up to the ceiling</span></button></dd>
-        <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">up to the ceiling</span></button></dd>
-        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200 the top row is cut to about 32, at 207 to about 39; up to the mirror cabinet, at 123, there are two whole rows, the upper one half a centimetre short), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
+        <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">stop at 200</span></button></dd>
+        <dt>Wall rows</dt><dd>34 cut at the floor, so that a joint meets the underside of the window (79), then three whole rows and a top row cut to about 32 at 200. The other heights: at 207 the top row is about 39; up to the ceiling there are four whole rows and 18 cut; up to the mirror cabinet, at 123, there are two whole rows, the upper one half a centimetre short</dd>
         <dt>Shower</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">Dune Meknes Verde</span></button></dd>
         <dt>WC box</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">Dune Meknes Verde</span></button></dd>
         <dt>Green tile</dt><dd>Dune Meknes Verde, loose wall tiles 6.2 × 25 × 0.9, glossy, slightly uneven; upright, straight stack, joints 0.3</dd>
@@ -1492,7 +1492,7 @@ const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0,door:0,lampdn:0,tiledn:
 // shaft (22.5) gives 14.8 from joint to joint, so 15 x 15. Their colour: from two photos, against the white roll and the white basin (#838c98), made slightly bluer because the camera curve of this page takes colour away
 const TDN=[GREENMOS,{...MOSV[0],name:'deep blue'},{name:'present 15 × 15, greyish blue',tile:'#7f8b9b',k:0.5,sq:true}];
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
-const TOPT=[TH,GH],TOPW=[TH,207,GH,CAB.y0],topN=h=>h===CAB.y0?'up to the mirror cabinet ('+h+')':h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
+const TOPT=[TH,GH],TOPW=[GH,CAB.y0,TH,207],topN=h=>h===CAB.y0?'up to the mirror cabinet ('+h+')':h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles (decided 2026-12-27: 200, so the page opens with it)
 const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
   TAPTXT=['L-size 19967DC1, out of the wall: spout at 168 and lever at 157 from the door wall, middle at '+WALLTAP.yG.toFixed(1)+' high (position assumed); outlet 23 out and 10 above the rim. Drawn with the built-in part 23571000 at its shallowest, 4.5 behind the tile face; the lever then stands 8.6 out',
     'out of the wall: spout at 168 and lever at 156 from the door wall, middle at '+WALLTAP.y.toFixed(1)+' high (position assumed); outlet about 16 out, read from the photo, and 10 above the rim. The part inside the wall takes about 5.5 behind the tile face',
