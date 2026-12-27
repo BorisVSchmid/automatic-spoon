@@ -156,13 +156,13 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Walls</dt><dd>long side horizontal, straight stack</dd>
         <dt>Shower tiles</dt><dd><button type="button" class="mos" id="opt-toptile"><span class="nm">up to the ceiling</span></button></dd>
         <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">up to the ceiling</span></button></dd>
-        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200 the top row is cut to about 32, at 207 to about 39), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
+        <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200 the top row is cut to about 32, at 207 to about 39; up to the mirror cabinet, at 123, there are two whole rows, the upper one half a centimetre short), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
         <dt>Shower, WC box</dt><dd>stick mosaic, sheets 29.1 × 29.7, sticks upright</dd>
         <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
         <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
         <dt>Mosaic top</dt><dd>15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
       </dl>
-      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Above 200 a click sets the tile height instead: the shower has two heights, the other walls three. Above the tiles the wall is white plaster.</p>
+      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Near the ceiling a click sets the tile height instead: the shower has two heights, the other walls four. Above the tiles the wall is white plaster; a click on it brings the next height.</p>
     </section>
     <section class="card">
       <h2>Simplified in this model</h2>
@@ -183,7 +183,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling, or the white wall above lower tiles, their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
         <li>To change rooms in VR, point through the open door and pull the trigger. VR starts in the room that is picked on the page.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
@@ -302,7 +302,7 @@ function mergeGeos(list){const keys=['position','normal','uv'];let total=0;
 function tinted(L){const all=mergeGeos(L.map(p=>[p[0]])),col=new Float32Array(all.attributes.position.count*3),c=new THREE.Color();let off=0;
   for(const [g,hex] of L){c.set(hex);for(let i=0,n=(g.index||g.attributes.position).count;i<n;i++,off++)c.toArray(col,off*3);}
   all.setAttribute('color',new THREE.BufferAttribute(col,3));return all;}
-const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav); the travertine also at 207
+const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a click near the ceiling ends them at GH=200, the top of the glass (U.topTile, U.topTrav); the travertine also at 207 and at the underside of the mirror cabinet
 // rows: the cut row at the floor is chosen so that a joint falls on the underside of the window frame; the next ones then end 0.8 above the
 // top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
 const ROW0=WIN0-2*(TRAV.W+TRAV.J);
@@ -1448,7 +1448,7 @@ const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0,door:0,lampdn:0,tiledn:
 // shaft (22.5) gives 14.8 from joint to joint, so 15 x 15. Their colour: from two photos, against the white roll and the white basin (#838c98), made slightly bluer because the camera curve of this page takes colour away
 const TDN=[MOSV[1],MOSV[0],{name:'present 15 × 15, greyish blue',tile:'#7f8b9b',k:0.5,sq:true}];
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
-const TOPT=[TH,GH],TOPW=[TH,207,GH],topN=h=>h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
+const TOPT=[TH,GH],TOPW=[TH,207,GH,CAB.y0],topN=h=>h===CAB.y0?'up to the mirror cabinet ('+h+')':h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
   TAPTXT=['L-size 19967DC1, out of the wall: spout at 168 and lever at 157 from the door wall, middle at '+WALLTAP.yG.toFixed(1)+' high (position assumed); outlet 23 out and 10 above the rim. Drawn with the built-in part 23571000 at its shallowest, 4.5 behind the tile face; the lever then stands 8.6 out',
     'out of the wall: spout at 168 and lever at 156 from the door wall, middle at '+WALLTAP.y.toFixed(1)+' high (position assumed); outlet about 16 out, read from the photo, and 10 above the rim. The part inside the wall takes about 5.5 behind the tile face',
@@ -1603,11 +1603,11 @@ function drawTag(u,cat){const [label,now,next,sw]=OPT[cat].tag(),how=u.src&&u.sr
   u.labT.needsUpdate=true;}
 const _o=new THREE.Vector3(),_d=new THREE.Vector3(),_mp=new THREE.Vector3(),_pm=new THREE.Matrix4(),_fr=new THREE.Frustum();
 // which part of the room a ray has hit: the tiles above the glass (200) are a zone of their own; on the travertine, where nothing else can be
-// clicked, that zone starts 20 lower, so that it is easier to hit
+// clicked, that zone starts 20 lower, so that it is easier to hit. When the travertine ends at the mirror cabinet, the zone starts 20 under that edge
 function zoneOf(hit){const m=hit.object.material,c=m&&m.userData?m.userData.cat||m.userData.hit||null:null,y=hit.point.y/pickRoot.scale.y;
   const R=ROOMS[room],x=hit.point.x/pickRoot.scale.x,z=hit.point.z/pickRoot.scale.z;if(R.door&&R.door(x,y,z))return 'door';   // the downstairs toilet's door, its frame, and the hall seen through it
   if(R.out(x,z))return 'room';   // seen through the open door; downstairs only the floor of the hall
-  return c==='tile'&&y>GH?'toptile':c==='trav'&&y>GH-20?'toptrav':c==='tilewc'?'box':c;}
+  return c==='tile'&&y>GH?'toptile':c==='trav'&&y>Math.min(GH,TOPW[optSel.toptrav])-20?'toptrav':c==='tilewc'?'box':c;}
 // what is under a point of the page's canvas (mouse or finger)
 function catAt(cx,cy){if(xr.isPresenting)return null;const r=cv.getBoundingClientRect();
   _ndc.set((cx-r.left)/r.width*2-1,1-(cy-r.top)/r.height*2);camera.updateMatrixWorld();mray.setFromCamera(_ndc,camera);
