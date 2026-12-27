@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bathroom 1.02 in 3D</title>
-<meta name="claude:search" content="Interactive 3D model of a small bathroom and a separate downstairs toilet, drawn to scale in centimetres; a button switches between the two rooms. Drag to look around, walk with the keys, or enter VR on a headset. It shows a walk-in shower in stick mosaic, travertine tiles, a wall-hung toilet and a wooden counter with a basin; the toilet room has green mosaic to 150 and a small hand basin. Click tiles, toilet, box, taps or the hand basin to switch variants. A room planner and walkthrough.">
+<meta name="claude:search" content="Interactive 3D model of a small bathroom and a separate downstairs toilet, drawn to scale in centimetres; a button switches between the two rooms. Drag to look around, walk with the keys, or enter VR on a headset. It shows a walk-in shower in glossy green wall tiles or blue stick mosaic, travertine tiles, a wall-hung toilet and a wooden counter with a basin; the toilet room has green mosaic to 150 and a small hand basin. Click tiles, toilet, box, taps or the hand basin to switch variants. A room planner and walkthrough.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -84,7 +84,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <button type="button" id="btnVR" disabled>Enter VR</button>
       </div>
     </div>
-    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone, tap = the next tap</div>
+    <div class="hint" id="hint">Drag to look · W A S D or arrows to walk · scroll to step · Shift-drag to slide · click: shower wall = green tile or blue mosaic, tiles near the ceiling = tile height, toilet box = its height, toilet = cover, support bar = down, up or gone, tap = the next tap</div>
   </div>
   <p class="sub" id="vrNote">Checking for a VR headset…</p>
 
@@ -109,7 +109,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>WC</dt><dd>Villeroy &amp; Boch Subway 2.0 in Stone White, 37 × 56, rim 41.5, closed seat 45.7; centre 40 from window wall</dd>
         <dt>Cover</dt><dd><button type="button" class="mos" id="opt-wc"><span class="nm">open</span></button></dd>
         <dt>WC box height</dt><dd><button type="button" class="mos" id="opt-box"><span class="nm">115 high</span></button></dd>
-        <dt>WC box</dt><dd>58.5 wide, 20 deep, mosaic, <span id="boxframe">for the ViConnect frame 92246100 (112 high)</span>; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
+        <dt>WC box</dt><dd>58.5 wide, 20 deep, tiled like the shower, <span id="boxframe">for the ViConnect frame 92246100 (112 high)</span>; stops about 11 before the window wall, with an open niche for the toilet brush beside it</dd>
         <dt>Flush plate</dt><dd>ViConnect 92249069, matt chrome, 25.3 × 14.5, <span id="boxplate">on the front, centre 99 high</span></dd>
         <dt>Support bar</dt><dd><button type="button" class="mos" id="opt-bar"><span class="nm">horizontal</span></button></dd>
         <dt>Bar</dt><dd>Villeroy &amp; Boch ViCare 92172668, white, 85 long, 36 from WC centre, top 79; folded up about 20 out and 158 high (hinge position assumed)</dd>
@@ -157,18 +157,20 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
         <dt>Shower tiles</dt><dd><button type="button" class="mos" id="opt-toptile"><span class="nm">up to the ceiling</span></button></dd>
         <dt>Other wall tiles</dt><dd><button type="button" class="mos" id="opt-toptrav"><span class="nm">up to the ceiling</span></button></dd>
         <dt>Wall rows</dt><dd>34 cut at the floor, 4 whole rows, 18 cut at the ceiling (stopping at 200 the top row is cut to about 32, at 207 to about 39; up to the mirror cabinet, at 123, there are two whole rows, the upper one half a centimetre short), so that joints meet the underside of the window (79) and the top of its right light (212)</dd>
-        <dt>Shower, WC box</dt><dd>stick mosaic, sheets 29.1 × 29.7, sticks upright</dd>
-        <dt>Shower mosaic</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
-        <dt>WC box mosaic</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">light blue-green</span></button></dd>
-        <dt>Mosaic top</dt><dd>15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
+        <dt>Shower</dt><dd><button type="button" class="mos" id="mos-tile"><span class="sw"></span><span class="nm">Dune Meknes Verde</span></button></dd>
+        <dt>WC box</dt><dd><button type="button" class="mos" id="mos-tilewc"><span class="sw"></span><span class="nm">Dune Meknes Verde</span></button></dd>
+        <dt>Green tile</dt><dd>Dune Meknes Verde, loose wall tiles 6.2 × 25 × 0.9, glossy, slightly uneven; upright, straight stack, joints 0.3</dd>
+        <dt>Its rows</dt><dd>shower: 14 cut at the floor, eight whole rows, 14 cut at the ceiling (stopping at 200 the top row is cut to about 8). WC box: whole tiles from the top edge down, 14 cut at the floor (9 with the low box); nine whole tiles fill the front</dd>
+        <dt>Blue mosaic</dt><dd>sheets 29.1 × 29.7, sticks upright; 15 whole sticks to 218, the last row cut to about 13 under the ceiling</dd>
       </dl>
-      <p class="note">Two mosaics are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Near the ceiling a click sets the tile height instead: the shower has two heights, the other walls four. Above the tiles the wall is white plaster; a click on it brings the next height.</p>
+      <p class="note">A green tile and a blue mosaic are in the running. A click on the shower wall switches the shower and the WC box together; the buttons here set each one. Near the ceiling a click sets the tile height instead: the shower has two heights, the other walls four. Above the tiles the wall is white plaster; a click on it brings the next height.</p>
     </section>
     <section class="card">
       <h2>Simplified in this model</h2>
       <ul>
         <li>Veining, glaze and wood grain are drawn after photos, not photographed; screen colours only approximate the real materials.</li>
-        <li>Joint colours are placeholders: tone-on-tone for the travertine, light grey for the mosaic.</li>
+        <li>Joint colours are placeholders: tone-on-tone for the travertine, light grey for the green tile and the mosaic.</li>
+        <li>The colour of the green tile is read from the shop's picture, which the shop itself calls an impression; look at a real tile before choosing.</li>
         <li>Where the tiling starts is my guess; the tiler sets that out.</li>
         <li>Floor slope, the 2 cm skew of the door wall and the WC drain are left out.</li>
         <li>Light is approximate: the ceiling is balanced to three photos of the room, and the strength of the LED disc is a guess.</li>
@@ -183,7 +185,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
       <ul>
         <li>Real size: 1 m in VR is 1 m in the room, at your own eye height.</li>
         <li>You start just inside the door; walk around for real. Clear the floor first: the VR walls are not there.</li>
-        <li>Point either controller and pull the trigger: the shower wall switches the mosaic, the tiles near the ceiling, or the white wall above lower tiles, their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
+        <li>Point either controller and pull the trigger: the shower wall switches between the green tile and the blue mosaic, the tiles near the ceiling, or the white wall above lower tiles, their height, the toilet box its height, the toilet its cover, the support bar down, up or gone (point at the bare wall there to bring it back), the tap the next tap. A tag at the pointer says what the trigger will do.</li>
         <li>To change rooms in VR, point through the open door and pull the trigger. VR starts in the room that is picked on the page.</li>
         <li>After you leave VR, the line under the model says how many frames a second the headset reached.</li>
       </ul>
@@ -230,7 +232,8 @@ function canvasTex(wcm,hcm,ppc,draw){const c=document.createElement('canvas');c.
 function dataTex(t){t.colorSpace=THREE.NoColorSpace;return t;}
 // ---- tiles chosen 2026-12-09 ----
 // Floor AND walls: Aleluia Pure Travertine Ivory, rectified 44.3 x 88.8, matt (vein-cut look: the veins run along the long side).
-// Shower walls + WC box: glazed stick mosaic on 29.1 x 29.7 sheets (2 x 6 sticks), turned so the sticks stand upright.
+// Shower walls + WC box, two choices: loose glazed wall tiles Dune Meknes Verde, 6.2 x 25 x 0.9, upright (2026-12-27; see duneTex), or
+// glazed stick mosaic on 29.1 x 29.7 sheets (2 x 6 sticks), turned so the sticks stand upright.
 const TRAV={L:88.8,W:44.3,J:0.3},MOS={PX:29.7/6,PY:29.1/2,J:0.32};
 // one travertine face in tile-local cm: u along the long side (0..L), v across (0..W)
 function travFace(g,L,W){
@@ -274,19 +277,56 @@ function mosaic(wcm,hcm,o){o=o||{};return dataTex(canvasTex(wcm,hcm,7,(g,w,h)=>{
     g.fillStyle=`rgba(255,255,${B},0.26)`;g.fillRect(x0+0.3,y0+0.3,bw-0.6,0.16);g.fillRect(x0+0.3,y0+0.3,0.16,bh-0.6);                 // pressed edge
     g.fillStyle=`rgba(0,255,${B},0.18)`;g.fillRect(x0+0.3,y0+bh-0.46,bw-0.6,0.16);g.fillRect(x0+bw-0.46,y0+0.3,0.16,bh-0.6);}}));}
 const DEF={grout:'#d9ddd8',floor:'#efe6d5',wall:'#f4f3ef'},GRT=0.70;   // GRT: travertine joints tone-on-tone, a little darker (drawn 3 mm wide so the bond stays readable)
-// the two mosaics in the running (2026-12-09), colours taken from the product photos. k: how strongly the glaze varies
-// from stick to stick and darkens towards the rim; the light one is much calmer (its luminance spread is about 0.6 of the dark one's)
-const MOSV=[{name:'deep blue',tile:'#2b7698',k:1},{name:'light blue-green',tile:'#b2cabd',k:0.55}];
-const MOS0=1;   // the page opens with the light blue-green one (2026-12-22)
-const K1={value:1},mosU=()=>({c:{value:new THREE.Color(MOSV[MOS0].tile)},k:{value:MOSV[MOS0].k}});
+// ---- Dune Meknes Verde (2026-12-27) ----
+// Loose wall tiles of 6.2 x 25, glossy, not rectified, with a slightly uneven hand-made surface. Upright in a straight stack, as in the maker's own picture of a room.
+// Joints 0.3 (the maker asks for at least 0.2). In the shower the rows are centred between floor and ceiling: 14 cut at the floor, eight whole rows, 14 cut at the ceiling
+// (whole tiles from one side would leave a strip of 3). On the WC box the rows are counted from its top edge, and nine whole tiles fill its front.
+// ONE picture, 13 tiles wide and as high as the room, serves every face; each face shows its own part of it (the offsets in tileM), so the graphics memory holds it once.
+// R = glaze shade, G = tile or joint, B and A = how the surface leans along and across the tile (0.5 = flat); that makes the reflections waver without a second texture.
+// It has its own random numbers, so that the drawings after it stay as they were.
+const DUN={W:6.2,L:25,J:0.3,N:13},DPX=DUN.W+DUN.J,DPY=DUN.L+DUN.J,DC0=(RH-8*DPY)/2,DTW=DUN.N*DPX;
+const duneTex=(()=>{const q=8,W=Math.round(DTW*q),H=Math.round(RH*q),px=new Uint8Array(W*H*4),P=new Float32Array(4096);let sd=25062;
+  const r=()=>(sd=(sd*16807)%2147483647)/2147483647,c8=v=>v<0?0:v>255?255:v,ss=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x);};
+  for(let i=0;i<4096;i++)P[i]=r();
+  const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;a*=a*(3-2*a);b*=b*(3-2*b);const k=i*57+j*1131,l=P[k&4095],m=P[(k+1131)&4095];return l+(P[(k+57)&4095]-l)*a+(m-l+(P[(k+1188)&4095]-P[(k+57)&4095]-m+l)*a)*b;};
+  for(let row=-1;row<9;row++)for(let col=0;col<DUN.N;col++){
+    const x0=col*DPX,y0=DC0+row*DPY,tone=(r()+r()-1)*24,sx=r()*900,sy=r()*900,lu=(r()-0.5)*0.03,lv=(r()-0.5)*0.024,pits=[];
+    for(let i=0,n=2+r()*5;i<n;i++)pits.push([0.5+r()*5.2,0.6+r()*23.8,0.05+r()*0.09,14+r()*26]);
+    // two slow waves run through the surface; their slopes are what the light sees
+    const wv=[0,1,2].map(i=>({a:0.020+r()*0.022,k:(i?0.9:0.45)+r()*0.8,m:(i<2?0.25:0.9)+r()*0.5,p:r()*6.283,s:r()<0.5?-1:1}));
+    const X0=Math.round(x0*q),nx=Math.round((x0+DPX)*q)-X0,Y0=Math.max(0,Math.round(y0*q)),Y1=Math.min(H,Math.round((y0+DPY)*q)),rim=e=>e<0.34?0.42*(1-ss(0,0.34,e)):0;
+    // hand-made edges: they wander by about half a millimetre
+    const we=(t,k)=>0.11*(n2(t,k)-0.5),oB=[],oT=[];for(let x=0;x<nx;x++){const u=(X0+x+0.5)/q-x0-DUN.J/2;oB.push(we(u*0.6+sy,5.3));oT.push(we(u*0.6+sy,15.9));}
+    for(let y=Y0;y<Y1;y++){const v=(y+0.5)/q-y0-DUN.J/2,oL=we(v*0.35+sx,3.1),oR=we(v*0.35+sx,9.7);
+      for(let x=0;x<nx;x++){const u=(X0+x+0.5)/q-x0-DUN.J/2,o=(y*W+X0+x)*4,eL=u-oL,eR=DUN.W-u-oR,eB=v-oB[x],eT=DUN.L-v-oT[x];
+        const ex=Math.min(eL,eR),ey=Math.min(eB,eT),d=ex<0.16&&ey<0.16?0.16-Math.hypot(0.16-ex,0.16-ey):Math.min(ex,ey);
+        let R=128+tone+34*(0.6*n2(u*0.42+sx,v*0.17+sy)+0.4*n2(u*1.5+sy,v*0.8+sx)-0.5)+9*(n2(u*5+sx,v*4+sy)-0.5);
+        if(d<0.28)R-=34*(1-ss(0,0.28,d));                              // the glaze runs thin over the rim
+        let a=lu,b=lv;for(const w of wv){const c=w.a*Math.cos(w.k*u+w.s*w.m*v+w.p);a+=c;b+=c*0.6*w.s*w.m/w.k;}
+        a+=rim(eR)-rim(eL);b+=rim(eT)-rim(eB);
+        px[o]=c8(R);px[o+1]=255*ss(-0.07,0.06,d);px[o+2]=c8(128+255*b);px[o+3]=c8(128+255*a);}}
+    for(const [u,v,s,k] of pits){const m=Math.ceil(s*1.6*q),cx=(x0+u+DUN.J/2)*q-0.5,cy=(y0+v+DUN.J/2)*q-0.5;      // small dark specks in the glaze
+      for(let y=Math.max(0,Math.round(cy)-m);y<=Math.min(H-1,Math.round(cy)+m);y++)for(let x=Math.round(cx)-m;x<=Math.round(cx)+m;x++){const e=Math.hypot(x-cx,y-cy)/(s*q*1.6),o=(y*W+x)*4;if(e<1)px[o]=c8(px[o]-k*(1-e));}}}
+  const t=new THREE.DataTexture(px,W,H,THREE.RGBAFormat);t.wrapS=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=ANISO;return dataTex(t);})();
+// the part of the picture for a face of w x h: x0 = where its left edge lies in the picture, y0 = where its bottom lies; turn: the tiles lie down (top of the WC box)
+function duneMap(w,h,x0,y0,turn){const t=duneTex.clone();t.needsUpdate=true;t.repeat.set(w/DTW,h/RH);t.offset.set(x0/DTW,y0/RH);if(turn)t.rotation=Math.PI/2;return t;}
+// the two choices for shower and WC box; the mosaic's colour is taken from its product photo, the tile's from the shop's picture: #9aaf88 there (sw), which is the colour of the button.
+// The warm light and the film curve of this scene would turn that into olive, so tile is the colour that comes out right beside white under the same light (measured at seven
+// places on the walls and the box). k: how strongly the glaze varies from piece to piece and darkens towards the rim; w: 1 = B and A of the picture tell how the surface leans
+const GREENMOS={name:'light blue-green',tile:'#b2cabd',k:0.55,w:0};   // the light mosaic: until 2026-12-27 also in the bathroom, now only in the downstairs toilet
+const MOSV=[{name:'deep blue mosaic',tile:'#2b7698',k:1,w:0},{name:'Dune Meknes Verde',tile:'#88a487',sw:'#9aaf88',k:0.62,w:1}];
+const MOS0=1;   // the page opens with the green one
+const K1={value:1},W0={value:0},mosU=v=>({c:{value:new THREE.Color(v.tile)},k:{value:v.k},w:{value:v.w}});
 // 'tile' = shower walls, 'tilewc' = the WC box: each has its own colour, so they can be compared side by side
-const U={tile:mosU(),tilewc:mosU(),tiledn:mosU(),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)},
+const U={tile:mosU(MOSV[MOS0]),tilewc:mosU(MOSV[MOS0]),tiledn:mosU(GREENMOS),tileGrout:{value:new THREE.Color(DEF.grout)},floor:{value:new THREE.Color(DEF.floor)},floorGrout:{value:new THREE.Color(DEF.floor).multiplyScalar(GRT)},
   // how far up the tiles run, as a fraction of the wall height; 2 = no limit. Above it the same wall is shown as white plaster, so switching costs no extra geometry or draw call
   topTile:{value:2},topTrav:{value:2},plaster:{value:new THREE.Color(DEF.wall)}},NOTOP={value:2};
-function recolourable(mat,cU,gU,cat,kU,topU){mat.userData.cat=cat;
-  mat.onBeforeCompile=sh=>{sh.uniforms.tileColor=cU;sh.uniforms.groutColor=gU;sh.uniforms.tileK=kU||K1;sh.uniforms.tileTop=topU||NOTOP;sh.uniforms.plasterC=U.plaster;
-    sh.fragmentShader='uniform vec3 tileColor;\nuniform vec3 groutColor;\nuniform float tileK;\nuniform float tileTop;\nuniform vec3 plasterC;\n'+sh.fragmentShader.replace('#include <map_fragment>',
-      'vec4 tx=texture2D(map,vMapUv);vec3 tc=tileColor*(1.0+tileK*(1.1*tx.r-0.55));float lu=dot(tc,vec3(0.2126,0.7152,0.0722));tc=mix(vec3(lu),tc,0.82+0.36*tx.b);float pl=clamp((vMapUv.y-tileTop)/max(fwidth(vMapUv.y),1e-5)+0.5,0.0,1.0);diffuseColor.rgb*=mix(mix(groutColor,tc,tx.g),plasterC,pl);')
+function recolourable(mat,cU,gU,cat,kU,topU,wU){mat.userData.cat=cat;
+  mat.onBeforeCompile=sh=>{sh.uniforms.tileColor=cU;sh.uniforms.groutColor=gU;sh.uniforms.tileK=kU||K1;sh.uniforms.tileW=wU||W0;sh.uniforms.tileTop=topU||NOTOP;sh.uniforms.plasterC=U.plaster;
+    sh.fragmentShader='uniform vec3 tileColor;\nuniform vec3 groutColor;\nuniform float tileK;\nuniform float tileW;\nuniform float tileTop;\nuniform vec3 plasterC;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+      'vec4 tx=texture2D(map,vMapUv);vec3 tc=tileColor*(1.0+tileK*(1.1*tx.r-0.55));float lu=dot(tc,vec3(0.2126,0.7152,0.0722));tc=mix(vec3(lu),tc,0.82+0.36*mix(tx.b,0.5,tileW));float pl=clamp((vMapUv.y-tileTop)/max(fwidth(vMapUv.y),1e-5)+0.5,0.0,1.0);diffuseColor.rgb*=mix(mix(groutColor,tc,tx.g),plasterC,pl);')
+    .replace('#include <normal_fragment_maps>',   // along the tile is up on a wall, and away from the wall on the top of the WC box
+      '#include <normal_fragment_maps>\nif(tileW>0.0){vec3 al=viewMatrix[1].xyz;if(abs(dot(normal,al))>0.5)al=-viewMatrix[0].xyz;vec2 le=(tx.ab-0.502)*tileW*(1.0-pl);normal=normalize(normal+le.x*cross(al,normal)+le.y*al);}')
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.92,pl);')
     .replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\n#if defined(USE_ENVMAP) && defined(RE_IndirectDiffuse)\niblIrradiance*=1.0-pl;\n#endif\n#if defined(USE_ENVMAP) && defined(RE_IndirectSpecular)\nradiance*=1.0-pl;\n#endif');};
   mat.customProgramCacheKey=()=>'recolourable-tile';return mat;}
@@ -307,7 +347,9 @@ const TH=RH;   // 2026-12-22: the wall tiles are drawn up to the ceiling; a clic
 // top of the right-hand light (212) and leave 18 under the ceiling. Whole tiles from the floor up would leave a strip of only 8 there.
 const ROW0=WIN0-2*(TRAV.W+TRAV.J);
 const mosMats=[];   // glazed: these get the room reflection map further down
-const tileM=(w,h,o)=>{const wc=!!(o&&o.wc),u=wc?U.tilewc:U.tile,m=recolourable(M({map:mosaic(w,h,o),roughness:0.2}),u.c,U.tileGrout,wc?'tilewc':'tile',u.k,wc?null:U.topTile);mosMats.push(m);return m;};
+// d: where this face starts in the picture of the green tile, as [x0,y0]; every face keeps both pictures, MOSV[i].w says which one is shown
+const tileM=(w,h,d,o)=>{const wc=!!(o&&o.wc),u=wc?U.tilewc:U.tile,maps=[mosaic(w,h,o),o&&o.flat?duneMap(h,w,d[0],d[1],true):duneMap(w,h,d[0],d[1])];
+  const m=recolourable(M({map:maps[MOSV[MOS0].w],roughness:0.2}),u.c,U.tileGrout,wc?'tilewc':'tile',u.k,wc?null:U.topTile,u.w);m.userData.maps=maps;mosMats.push(m);return m;};
 // travertine walls: ONE texture per wall length, every wall piece shows its own part of it, so the joints run on across door and window
 const travWall=W=>recolourable(M({map:travTex(W,TH,5,{long:'x',a0:(W-TRAV.L-TRAV.J)/2,c0:ROW0}),roughness:0.62}),U.floor,U.floorGrout,'trav',null,U.topTrav);   // same tile as the floor, so the same colour
 function wpiece(mat,W,u0,u1,v0,v1,pos,rotY){const m=plane(u1-u0,v1-v0,mat,pos,rotY),uv=m.geometry.attributes.uv;
@@ -404,7 +446,7 @@ const ceilT=canvasTex(4,RD,1,(g,w,h)=>{const gd=g.createLinearGradient(0,0,0,h);
 const ceil=plane(RW,RD,M({color:'#f2efe8',map:ceilT,emissive:'#f1ece1',emissiveIntensity:0.06}),[RW/2,RH,RD/2]);ceil.rotation.x=Math.PI/2;
 // north wall (door wall)
 wpiece(travNS,RW,0,6,0,TH,[3,TH/2,0]);wpiece(travNS,RW,81,GX,0,TH,[(81+GX)/2,TH/2,0]);
-plane(189-GX,TH,tileM(189-GX,TH),[(GX+189)/2,TH/2,0.05]);
+plane(189-GX,TH,tileM(189-GX,TH,[0,0]),[(GX+189)/2,TH/2,0.05]);
 // door frame in white-painted wood, running up to the ceiling as in the photo: transom over the door (201.5-207.5),
 // a fanlight of 20 above it (the pane is added with the other glazing) and a top rail under the ceiling
 const FAN0=207.5,FAN1=RH-3.5;
@@ -524,9 +566,9 @@ box(6,81,-1,0.25,-10.6,0.3,M({color:'#d8d2c6',roughness:0.6}),false);   // thres
   flat(37,14,B('#f7f5f0'),[DE+0.6,152,-150],Math.PI/2);flat(34,11,new THREE.MeshBasicMaterial({map:art,color:hc('#ffffff')}),[DE+1,152,-150],Math.PI/2);}
 }
 // kolf
-plane(19.5,TH,tileM(19.5,TH),[189,TH/2,9.75],-Math.PI/2);plane(18,TH,tileM(18,TH),[198,TH/2,19.5]);
+plane(19.5,TH,tileM(19.5,TH,[3*DPX,0]),[189,TH/2,9.75],-Math.PI/2);plane(18,TH,tileM(18,TH,[8*DPX,0]),[198,TH/2,19.5]);
 // party wall
-plane(SHD-19.5,TH,tileM(SHD-19.5,TH),[RW,TH/2,(19.5+SHD)/2],-Math.PI/2);wpiece(travE,RD,SHD,RD,0,TH,[RW,TH/2,(SHD+RD)/2],-Math.PI/2);
+plane(SHD-19.5,TH,tileM(SHD-19.5,TH,[6*DPX+2,0]),[RW,TH/2,(19.5+SHD)/2],-Math.PI/2);wpiece(travE,RD,SHD,RD,0,TH,[RW,TH/2,(SHD+RD)/2],-Math.PI/2);
 // window wall
 wpiece(travNS,RW,0,RW,0,WIN0,[RW/2,WIN0/2,RD-0.05],Math.PI);wpiece(travNS,RW,RW/2+3,RW,WIN1,RH,[(RW/2-3)/2,(RH+WIN1)/2,RD],Math.PI);   // tiles above the right-hand light; the left one runs up to the ceiling
 // outside: sky dome, ground (house is assumed one storey up, ground 280 below this floor) and a mixed forest
@@ -761,11 +803,13 @@ let tapMesh=null;const chrome=M({color:'#f2f4f6',metalness:1,roughness:0.08,vert
  const b=(w,h,d,x,y,z,turn)=>[place(new THREE.BoxGeometry(w,h,d).translate(x,y,z),turn)];
  tapMesh=dyn([gro,bws,all,old],brushed,[groPick,bwsPick,mergeGeos([b(5,14,5,0,7,0),b(3,11,3,0,18.5,0),b(15,5,3,6.5,22.3,0,true),b(4.4,10,5.5,0,9.3,-4.9)]),mergeGeos([b(5,33,5,0,16.5,0),b(15,8,3,7.5,21,0,true),b(7,4,3,5.6,30.6,0)])],'tap');}
 const boxParts=[],boxGeo=f=>BOXV.map(v=>f(v.h));
-{const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,{wc:true}),top=tileM(20,WBW,{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,{wc:true});
+let boxDune=[];const DBOX=i=>DC0+(i?3:4)*DPY-DUN.J/2-BOXV[i].h;   // the green tiles end whole at the top edge of the box: four rows at 115, three at 85, and a cut row at the floor
+{const WBW=WB1-WB0,ZC=(WB0+WB1)/2,front=tileM(WBW,WBH,[2*DPX,DBOX(0)],{wc:true}),top=tileM(20,WBW,[2*DPX,DC0+6*DPY],{flat:true,wc:true,fromTop:true}),end=tileM(20,WBH,[11*DPX,DBOX(0)],{wc:true});boxDune=[front,end].map(m=>m.userData.maps[1]);
  // the lower box shows the lower part of the same tile picture: the rows are counted from the floor, so only the cut at the top differs
  const cutV=(g,h)=>{const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*h/WBH);return g;};
  boxParts.push(dyn(boxGeo(h=>cutV(new THREE.PlaneGeometry(WBW,h),h).rotateY(-Math.PI/2).translate(187,h/2,ZC)),front));
- boxParts.push(dyn(boxGeo(h=>mergeGeos([[cutV(new THREE.PlaneGeometry(20,h),h).translate(197,h/2,WB1)],[cutV(new THREE.PlaneGeometry(20,h),h).rotateY(Math.PI).translate(197,h/2,WB0)]])),end));
+ const toWall=g=>{const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)-0.5/20);return g;};   // whole tiles at the front corner, the half centimetre that is over at the wall
+ boxParts.push(dyn(boxGeo(h=>mergeGeos([[cutV(new THREE.PlaneGeometry(20,h),h).translate(197,h/2,WB1)],[toWall(cutV(new THREE.PlaneGeometry(20,h),h)).rotateY(Math.PI).translate(197,h/2,WB0)]])),end));
  boxParts.push(dyn(boxGeo(h=>new THREE.PlaneGeometry(20,WBW).rotateX(-Math.PI/2).translate(197,h,ZC)),top));}
 // flush plate V&B ViConnect 92249069 (matt chrome), on the front of the high box or on top of the low one. Sizes from V&B's drawing: 25.3 x 14.5 x 1,
 // corners R2.4; the two buttons, 14.4 and 7.2 wide and 3.6 high with corners R0.6, lie side by side 1.7 in from one long edge. That this is the UPPER edge
@@ -1431,22 +1475,22 @@ new ResizeObserver(resize).observe(stage);
 // ---------- WebXR: walk through the room at 1:1 scale (Meta Quest browser etc.) ----------
 const xr=renderer.xr,S=0.01,Y=new THREE.Vector3(0,1,0);
 const btnVR=document.getElementById('btnVR'),vrNote=document.getElementById('vrNote');
-// ---------- the two mosaics: a click on the shower wall (trigger in VR) switches the shower and the WC box together, the page's buttons each one ----------
+// ---------- the green tile or the blue mosaic: a click on the shower wall (trigger in VR) switches the shower and the WC box together, the page's buttons each one ----------
 const MOSLBL={tile:'Shower',tilewc:'WC box'},mosSel={tile:MOS0,tilewc:MOS0};
 function isMos(c){return c==='tile'||c==='tilewc';}
 function setMosaic(cat,i){if(!isMos(cat))return;const n=MOSV.length;i=((i%n)+n)%n;mosSel[cat]=i;const v=MOSV[i],nx=MOSV[(i+1)%n];
-  U[cat].c.value.set(v.tile);U[cat].k.value=v.k;
+  U[cat].c.value.set(v.tile);U[cat].k.value=v.k;U[cat].w.value=v.w;mosMats.forEach(m=>{if(m.userData.cat===cat)m.map=m.userData.maps[v.w];});
   const b=document.getElementById('mos-'+cat);
-  if(b){b.querySelector('.sw').style.background=v.tile;b.querySelector('.nm').textContent=v.name;
-    b.setAttribute('aria-label',MOSLBL[cat]+' mosaic: '+v.name+'. Switch to '+nx.name+'.');b.title='Switch to '+nx.name;}
+  if(b){b.querySelector('.sw').style.background=v.sw||v.tile;b.querySelector('.nm').textContent=v.name;
+    b.setAttribute('aria-label',MOSLBL[cat]+' tile: '+v.name+'. Switch to '+nx.name+'.');b.title='Switch to '+nx.name;}
   render();}
 function toggleMosaic(cat){setMosaic(cat,mosSel[cat]+1);}
 ['tile','tilewc'].forEach(c=>{const b=document.getElementById('mos-'+c);if(b)b.addEventListener('click',()=>toggleMosaic(c));setMosaic(c,MOS0);});
 // ---------- everything a click or trigger can switch, by the part of the room that is pointed at (see zoneOf) ----------
 const optSel={toptile:0,toptrav:0,box:0,wc:0,bar:0,tap:0,door:0,lampdn:0,tiledn:0,floordn:0};
-// the wall tiles of the downstairs toilet: the bathroom's two mosaics, and the tiles that are there now. Their size: a camera fitted to the joints in a photo and to the measured pipe
+// the wall tiles of the downstairs toilet: two mosaics (the blue one is also in the running for the bathroom), and the tiles that are there now. Their size: a camera fitted to the joints in a photo and to the measured pipe
 // shaft (22.5) gives 14.8 from joint to joint, so 15 x 15. Their colour: from two photos, against the white roll and the white basin (#838c98), made slightly bluer because the camera curve of this page takes colour away
-const TDN=[MOSV[1],MOSV[0],{name:'present 15 × 15, greyish blue',tile:'#7f8b9b',k:0.5,sq:true}];
+const TDN=[GREENMOS,{...MOSV[0],name:'deep blue'},{name:'present 15 × 15, greyish blue',tile:'#7f8b9b',k:0.5,sq:true}];
 const swapDyn=(o,i)=>{const d=o.userData.dyn;o.geometry=d.geos[i];d.mesh.geometry=d.pick[i];};
 const TOPT=[TH,GH],TOPW=[TH,207,GH,CAB.y0],topN=h=>h===CAB.y0?'up to the mirror cabinet ('+h+')':h<TH?'stop at '+h:'up to the ceiling',topV=h=>h<TH?h/TH:2;   // heights to choose from: shower tiles, other wall tiles
 const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door wall (position assumed)',
@@ -1456,10 +1500,10 @@ const TAPSPOT='; where the basin narrows, 7 from the wall and 154 from the door 
 const OPTS={
   toptile:{label:'Shower tiles',names:TOPT.map(topN),apply:i=>{U.topTile.value=topV(TOPT[i]);}},
   toptrav:{label:'Wall tiles',names:TOPW.map(topN),apply:i=>{U.topTrav.value=topV(TOPW[i]);}},
-  box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
+  box:{label:'WC box',names:BOXV.map(v=>v.name),short:BOXV.map(v=>v.short),apply:i=>{boxParts.forEach(o=>swapDyn(o,i));boxDune.forEach(t=>t.offset.y=DBOX(i)/RH);document.getElementById('boxframe').textContent=BOXV[i].frame;document.getElementById('boxplate').textContent=BOXV[i].plate;}},
   wc:{label:'Toilet cover',names:['open','closed'],apply:i=>lids.forEach(o=>swapDyn(o,i))},
   bar:{label:'Support bar',names:['horizontal','folded up','gone'],apply:i=>{swapDyn(barMesh,i);barMesh.visible=i<2;}},
-  tiledn:{label:'Wall tiles',names:TDN.map(t=>t.name),sw:i=>TDN[i].tile,apply:i=>{U.tiledn.c.value.set(TDN[i].tile);U.tiledn.k.value=TDN[i].k;ROOMS.toilet.square(!!TDN[i].sq);LIT.pick();}},   // the downstairs toilet: the same two mosaics as upstairs, chosen apart from them
+  tiledn:{label:'Wall tiles',names:TDN.map(t=>t.name),sw:i=>TDN[i].tile,apply:i=>{U.tiledn.c.value.set(TDN[i].tile);U.tiledn.k.value=TDN[i].k;ROOMS.toilet.square(!!TDN[i].sq);LIT.pick();}},   // the downstairs toilet: chosen apart from the bathroom
   floordn:{label:'Floor',names:['petrol marmoleum','travertine tiles'],apply:i=>{floorDn.mesh.material=floorDn.mats[i];LIT.pick();}},
   door:{label:'Door',names:['open','shut'],apply:i=>{swapDyn(doorT,i);doorT.visible=doorP.visible=i===1;hallShown();LIT.pick();}},
   lampdn:{label:'Lamp',names:['on','off'],apply:i=>{swapDyn(ROOMS.toilet.sw,i);lampI();lampDn.material.color.set(LIT.lamp).multiplyScalar(i?0.22:6);LIT.pick();}},
@@ -1468,7 +1512,7 @@ const OPTS={
 function setOpt(k,i){const o=OPTS[k];if(!o)return;const m=o.names.length;i=((i%m)+m)%m;optSel[k]=i;o.apply(i);
   const b=document.getElementById('opt-'+k),nx=o.names[(i+1)%m];if(b){b.querySelector('.nm').textContent=(o.short||o.names)[i];b.setAttribute('aria-label',o.label+': '+o.names[i]+'. Switch to '+nx+'.');b.title='Switch to '+nx;}
   renderer.shadowMap.needsUpdate=true;mirror.userData.stale();render();}   // in VR the shadow maps are frozen, so ask for one new pass
-const OPT={tile:{tag:()=>{const i=mosSel.tile,v=MOSV[i];return ['Mosaic',v.name,MOSV[(i+1)%MOSV.length].name,v.tile];},next(){const i=mosSel.tile+1;setMosaic('tile',i);setMosaic('tilewc',i);}}};
+const OPT={tile:{tag:()=>{const i=mosSel.tile,v=MOSV[i];return ['Shower tile',v.name,MOSV[(i+1)%MOSV.length].name,v.sw||v.tile];},next(){const i=mosSel.tile+1;setMosaic('tile',i);setMosaic('tilewc',i);}}};
 Object.keys(OPTS).forEach(k=>{const o=OPTS[k];OPT[k]={tag:()=>[o.label,o.names[optSel[k]],o.names[(optSel[k]+1)%o.names.length],o.sw?o.sw(optSel[k]):null],next(){setOpt(k,optSel[k]+1);}};
   const b=document.getElementById('opt-'+k);if(b)b.addEventListener('click',()=>OPT[k].next());setOpt(k,0);});
 
